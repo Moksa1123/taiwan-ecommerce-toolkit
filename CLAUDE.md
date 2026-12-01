@@ -166,6 +166,14 @@ reference / data / 範例 → 跑驗證腳本 → `--update` 記錄新基準，�
 - Node.js 18+ (for CLI)
 - Python 3.x (for scripts, no external dependencies)
 
+## 工作習慣
+
+- 上下文到 20 萬先存進度再 /compact；到 30 萬換新 session。
+- 一個段落做完就 /clear。
+- 結束行程只用自己記下的 PID，不要按名稱一次結束全部。
+- 刪檔進資源回收筒，不直接永久刪除。
+- 改完規則檔（本檔、`taiwan-*/CLAUDE.md`）量 bytes，不可超過 12,000。
+
 ## Git Workflow
 
 Never push directly to `main`. Always:
