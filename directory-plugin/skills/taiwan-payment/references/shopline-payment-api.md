@@ -470,9 +470,9 @@ POST /api/v1/trade/payment/create
 
 結帳交易（Sessions）的 `invoice` 只有 `enabled`、`delayDays`。
 
-發票查詢 `POST /api/v1/trade/invoice/get`：body 帶 `tradeOrderId`；回 `enabled`、`buyer`、`destination`、`delayDays`、`channelId`（發票通道，例 `AMEGO`）、`result.status`（例 `SUCCEEDED`、`FAILED`）、`result.issuedAt`（成功時）、`result.error.code`／`message`（失敗時）。
+發票查詢 `POST /api/v1/trade/invoice/get`：body 帶 `tradeOrderId`；回 `enabled`、`buyer`、`destination`、`delayDays`、`channelId`（電子發票加值服務中心 ID，例 `AMEGO`）、`result.status`（例 `SUCCEEDED`、`FAILED`）、`result.issuedAt`（成功時）、`result.error.code`／`message`（失敗時，代碼見官方「發票開立失敗錯誤碼」頁）。
 
-來源：https://docs.shoplinepayments.com/api/trade/create/ 、https://docs.shoplinepayments.com/api/trade/session/ 、https://docs.shoplinepayments.com/api/trade/invoice/ （查證 2026-11-24）
+來源：https://docs.shoplinepayments.com/api/trade/create/ 、https://docs.shoplinepayments.com/api/trade/session/ 、https://docs.shoplinepayments.com/api/trade/invoice/ （查證 2026-12-07）
 
 ### `confirm` 設定
 

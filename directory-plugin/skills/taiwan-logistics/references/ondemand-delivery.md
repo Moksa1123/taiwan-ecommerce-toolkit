@@ -132,6 +132,8 @@ pandago 屬 Delivery Hero 的 **On Demand Rider（ODR）API**，同一套 API �
 | 外送夥伴位置 | 另設 `location_update_callback` 時，進行中訂單**每 15 秒**推一次座標，body 與狀態回呼相同；可與狀態回呼共用 URL |
 | 退款 | 向營運窗口登記 URL 後啟用；`FULL_REFUND`／`PARTIAL_REFUND`／`COMPENSATION`，金額為貨幣最小單位，`products[].external_id` 對應建單時的商品；非 2xx 最多重送 3 次 |
 
+母品牌（Parent Brand）和底下的 Outlet 設了不同的回呼網址時，該 Outlet 的訂單只送到母品牌的網址。
+
 三種回呼都可向營運窗口申請簽章：header `X-Signature-SHA256` = hex(HMAC-SHA256(secret, 原始 body))。
 
 ## 3. 取消規則與費用

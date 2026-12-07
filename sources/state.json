@@ -1,28 +1,28 @@
 {
  "ai-agentskills-clients": {
-  "sha256": "3a3150a30df766c6873535927054334ffbd45270e0fca530a1734c7dbf415100",
-  "size": 129487,
-  "checked": "2026-11-24"
+  "sha256": "cff83b666ec499d2795b9c8137796e1321e7adbb6cabbb298860ba2f5b224396",
+  "size": 128346,
+  "checked": "2026-12-07"
  },
  "ai-agentskills-spec": {
-  "sha256": "80e96c537317f3c1f1a81dd2c0565af44a4c547ff4da7c04f7e574734470d7a9",
-  "size": 248377,
-  "checked": "2026-11-24"
+  "sha256": "3e796a9f9a66fdb13a86b7d06a2ae4a7804fb54fe07282b4511eb1d3f168f942",
+  "size": 247236,
+  "checked": "2026-12-07"
  },
  "ai-antigravity": {
-  "sha256": "3ba2c2178c373fd596e515acdd3410716cbb5a655e297f88fd48697332febebf",
-  "size": 169907,
-  "checked": "2026-11-24"
+  "sha256": "805be5814dcb49cbd35bd7f9feb1db519179e6b3be7dc9607a5545512c83ffa8",
+  "size": 195180,
+  "checked": "2026-12-07"
  },
  "ai-claude": {
-  "sha256": "6b489747f6cc62ad976b8d4424b2b1def8d868e8bea76196ee7bb2ceb3e25165",
-  "size": 904020,
-  "checked": "2026-11-24"
+  "sha256": "814e8f0d73eda7d8668befac5c2809803940ef4353eec10e1e0d6127990916c5",
+  "size": 767725,
+  "checked": "2026-12-07"
  },
  "ai-cline": {
-  "sha256": "4ce986bccc10bed46ebf33c7081d29015486edcb81afdc78502da16931b6ddcd",
-  "size": 231426,
-  "checked": "2026-11-24"
+  "sha256": "8e777e67fb28f3d43fea80bd08035b54bc0d4a58db7accff250c981d31349472",
+  "size": 216589,
+  "checked": "2026-12-07"
  },
  "ai-codebuddy": {
   "sha256": "14051fa1d305a11c4d8e1f330f02caa8ad70132781eeeeba42820e47414e7bd4",
@@ -30,9 +30,9 @@
   "checked": "2026-11-17"
  },
  "ai-codex": {
-  "sha256": "8c27626b40c88d4659eb5b5e39050c314aa07ea673d3c31be2fcbcee8ece84fe",
-  "size": 441592,
-  "checked": "2026-11-24"
+  "sha256": "21d3682f18b7a02c974ce0e93478978c1f5697a3c9391a80416ad9cd8d4e966d",
+  "size": 438417,
+  "checked": "2026-12-07"
  },
  "ai-continue-cli": {
   "sha256": "8e798e650f2f8c4f164fefc569fc15517706364fe22926898dde939748d18c8b",
@@ -45,14 +45,14 @@
   "checked": "2026-11-17"
  },
  "ai-copilot": {
-  "sha256": "94d2b3c31cd05e89fe4684963745ff6aab7bc62bc1c208f13f6fc24522a3f0c9",
-  "size": 680453,
-  "checked": "2026-11-17"
+  "sha256": "058bca501f5009dc69ad4957879f6103a7a02fa431aab046b3fdb88e9935a027",
+  "size": 688851,
+  "checked": "2026-12-07"
  },
  "ai-copilot-vscode": {
-  "sha256": "066ddccfb3ddf80e1b63f00e3cd5710014fa700ad8befaf3e9cb425fd20184e4",
-  "size": 178841,
-  "checked": "2026-11-24"
+  "sha256": "c7f376aea32a0186fa1c15720a6ca9c23e2722c7b19d7058516eb5db1d621003",
+  "size": 168891,
+  "checked": "2026-12-07"
  },
  "ai-cursor": {
   "sha256": "f7a20b2347fdb265c4090f82c3101da9a84460afd1e5a3a61977b16d19567492",
@@ -65,19 +65,19 @@
   "checked": "2026-11-17"
  },
  "ai-kiro": {
-  "sha256": "be933203b68e0173d6cc215be380e55cc4eb921d85659485d2b75a2314b2eef2",
-  "size": 331190,
-  "checked": "2026-11-24"
+  "sha256": "d8e35f5faa517ad53cbf3e3373f31d355c5564419758e41d9efaf13b390a6305",
+  "size": 344770,
+  "checked": "2026-12-07"
  },
  "ai-opencode": {
-  "sha256": "c5923e50b0bfd12d4fae0ac69105e336e38f8ef5fce4623c42406a2fd8b89e3f",
-  "size": 75099,
-  "checked": "2026-11-17"
+  "sha256": "6c0713e46f987e05debd4f88c231efeccc658faeffa63a39820b7b70fd7cd774",
+  "size": 76176,
+  "checked": "2026-12-07"
  },
  "ai-qoder": {
-  "sha256": "32a1a7f5d14c4241bb532743b3b58b4efe851561030461e29b0fd991b0a6dc73",
-  "size": 829466,
-  "checked": "2026-11-24"
+  "sha256": "fe167e96fa2a208e964691303ddef1a57c05ad09e4f80663d6db9905a1bda11b",
+  "size": 855631,
+  "checked": "2026-12-07"
  },
  "ai-trae": {
   "sha256": "27dfca5487544b16579810ddd2be1399404e322462fe428fa101b7a6b54a422f",
@@ -85,9 +85,9 @@
   "checked": "2026-11-17"
  },
  "ai-windsurf": {
-  "sha256": "b629c446f7c99f23339b04bcaf41b601c40c33b6e2e910abf495bb78d5b0fbc8",
-  "size": 516013,
-  "checked": "2026-11-24"
+  "sha256": "f3480bc3921b34721ec9e969f206b9b42751f63f9945afd11172572eb45bee49",
+  "size": 517285,
+  "checked": "2026-12-07"
  },
  "amego-api-doc": {
   "sha256": "860ddd3a645e34701da917c84b1d02a73553387de096dc4503916c89ac2434b6",
@@ -375,9 +375,9 @@
   "checked": "2026-11-17"
  },
  "ecpay-aio-2885": {
-  "sha256": "003397384fe52df253a8ac9f6c74aff80ab6ebf1599a8d2f39997e18af9250b8",
-  "size": 6908,
-  "checked": "2026-11-17"
+  "sha256": "a32b5ff608b52263ae2009281ada1c285a89c1217d8585a034f76c1532546a8e",
+  "size": 6913,
+  "checked": "2026-12-07"
  },
  "ecpay-aio-2890": {
   "sha256": "727137b6f030d3d8059c143ee01e7451a181934ba7caf04d17f0ba68c731bff1",
@@ -390,9 +390,9 @@
   "checked": "2026-11-17"
  },
  "ecpay-aio-2894": {
-  "sha256": "b2f48ae43fce87dd7b7255ac0ba2b4182df8f9288358786b8b1d5dc90b47617a",
-  "size": 7265,
-  "checked": "2026-11-17"
+  "sha256": "8187849f9509859c2902052b9e6e0d1d5c70b13cf8da181ff34c27ebc9cab3df",
+  "size": 7275,
+  "checked": "2026-12-07"
  },
  "ecpay-aio-2896": {
   "sha256": "d156d01d96ca246cd4bb4002a2a1f3ff7cecb32d43c67ca4a6f70e79ae3e9a71",
@@ -775,9 +775,9 @@
   "checked": "2026-11-17"
  },
  "ecpay-invoice-24286": {
-  "sha256": "81b6ca5ed9303bf9f4e5d67f867c66b5b54f3f628e307b6f81274b5327db961e",
-  "size": 7296,
-  "checked": "2026-11-17"
+  "sha256": "beac877be730c81aaadedac1326188bf77811836733a153ee176bb0d1c0773f5",
+  "size": 7328,
+  "checked": "2026-12-07"
  },
  "ecpay-invoice-24291": {
   "sha256": "7d2c49353fd06ba00f6e1d9b012349e3728d342ea9616b84001351df8a181240",
@@ -890,9 +890,9 @@
   "checked": "2026-11-17"
  },
  "ecpay-invoice-64067": {
-  "sha256": "185f9a7c44ac4abe7f6bf63768361e7f1b333481dca61b8f8413358b084608c6",
-  "size": 7400,
-  "checked": "2026-11-17"
+  "sha256": "ea169197b8c2051ae97bd3afadb4cab26562e527b2f5e60db2aa5b4121ae6e94",
+  "size": 7555,
+  "checked": "2026-12-07"
  },
  "ecpay-invoice-64079": {
   "sha256": "cc93497df48a1e834308425ef67b8f74196418ae9396683b3b60a5b90bdd644e",
@@ -1075,9 +1075,9 @@
   "checked": "2026-11-17"
  },
  "ecpay-woocommerce-plugin": {
-  "sha256": "5b99f60f218a3e88a2f3af68da46055fc45dc69f34e36c7ed976102710ae1515",
-  "size": 183021,
-  "checked": "2026-11-24"
+  "sha256": "45b872b29054d490ff292bd083e457ba50b7c44615b491ef1fcedda8fad7b34e",
+  "size": 161639,
+  "checked": "2026-12-07"
  },
  "ecpay-woocommerce-plugin-logistics": {
   "sha256": "643de8c4ad98df477a0a4800a1cfb45616b80238f711718d5275fb4d44219075",
@@ -1395,9 +1395,9 @@
   "checked": "2026-11-17"
  },
  "mof-download-business": {
-  "sha256": "e6aa39cf0c4a041a8527cb04afb2062be4389b52c90f7ef051dd27610b9f3c16",
-  "size": 3376,
-  "checked": "2026-11-17"
+  "sha256": "6cb8fdf2f7976a50ae24871d88b0a6541ab3ca2d9ecd40b1a0d014d1011ee84a",
+  "size": 3374,
+  "checked": "2026-12-07"
  },
  "mof-einvoice-api-spec-v1-9": {
   "sha256": "c777ceb00f80abc210e36beba0c11f1cbdfa290058afe30d98a332c1b6f444f4",
@@ -1580,9 +1580,9 @@
   "checked": "2026-11-17"
  },
  "pandago-odr-docs": {
-  "sha256": "f2dbfda9e8f53d01f8343e00af54365cdf9e192f1d327d80fa124a4c40ae1cf4",
-  "size": 787562,
-  "checked": "2026-11-17"
+  "sha256": "5971ce3c80cd4f552aeff225b52b3baf53e4dcf983809cec7cddbe0b35a1cdf5",
+  "size": 787830,
+  "checked": "2026-12-07"
  },
  "pandago-tw": {
   "sha256": "b4840f35a9deadae9f05e3c9c89b62612651801cdfc1923f6734f1d5cccae924",
@@ -1910,9 +1910,9 @@
   "checked": "2026-11-17"
  },
  "payuni-click-to-pay": {
-  "sha256": "4f79f9d68ea33652df0e4b9f57d41e1a54213b265520ea683f8af45a77b94a3b",
-  "size": 2570,
-  "checked": "2026-11-18"
+  "sha256": "6dd9c444723e248aac0dd1f2765c16bc35fef5971acf557f47b92fd128a1aa5a",
+  "size": 2557,
+  "checked": "2026-12-07"
  },
  "payuni-errors-156": {
   "sha256": "1f03dd606bdc3c5938965b07408f8d4a08c0f73935784621a5d292617215f26e",
@@ -2375,9 +2375,9 @@
   "checked": "2026-11-17"
  },
  "post-api-spec-hardware": {
-  "sha256": "a5cbc312ba6c3081304647b053369566dabc7252eb870538bbbdffd25332131d",
-  "size": 189015,
-  "checked": "2026-11-24"
+  "sha256": "184318da6bb3a2666b62c052ce0409e6125ddfc76d1305419dd5e60c18f59b85",
+  "size": 189392,
+  "checked": "2026-12-07"
  },
  "post-open-api-notice": {
   "sha256": "e6c03e8d8481a2d9d86d5c9ba44793abe2d42a201e79e70e1c3202aad6154b2b",
@@ -2385,14 +2385,14 @@
   "checked": "2026-11-17"
  },
  "shopline-api-event": {
-  "sha256": "5b0ddbcdcab484a13e05d901f7e4e1264ba88d14d68a463c00657e6848c22484",
+  "sha256": "a37a2fdcf222efe812cae347621f84553ea9fcee40d1aedd23fc51769f7571f7",
   "size": 13885,
-  "checked": "2026-11-24"
+  "checked": "2026-12-07"
  },
  "shopline-api-event-model": {
-  "sha256": "d39ad36560ac03a0ae70d24e12c9c5a15654f95a7ffbf9a1b079dce34db1e0ba",
+  "sha256": "696bafa010e97c5d3066a0a0153f3661b081beda6453418deecfce00495f0190",
   "size": 54457,
-  "checked": "2026-11-24"
+  "checked": "2026-12-07"
  },
  "shopline-api-event-query": {
   "sha256": "07cd6f63c3e621441fcceebb78d898564b494bcd5b4296c31746f80c4d95274d",
@@ -2400,14 +2400,14 @@
   "checked": "2026-11-17"
  },
  "shopline-api-trade-cancel": {
-  "sha256": "2d96c3d40140c74d124d54db532af67a254ca1562d04a94717822a08d6ad6f97",
+  "sha256": "ed3ffcdb0b3047abcf35d83a263b0da5f568ae2a3270b5d9ef23cecb49acf360",
   "size": 45981,
-  "checked": "2026-11-24"
+  "checked": "2026-12-07"
  },
  "shopline-api-trade-capture": {
-  "sha256": "8e1dc8b25be8538682acafeee1756b682be98775052dee4dca5877a4f117748f",
+  "sha256": "f52fa56e33fda870a84da1c24abfb2fe3c911251c21467d8f03e798a96e634de",
   "size": 48153,
-  "checked": "2026-11-24"
+  "checked": "2026-12-07"
  },
  "shopline-api-trade-create": {
   "sha256": "497f6681ec0700fe3d0f7cea8568f895f8e0b967ab4f434486078678690f5371",
@@ -2415,34 +2415,34 @@
   "checked": "2026-11-24"
  },
  "shopline-api-trade-invoice": {
-  "sha256": "50cd804fca1f0fd1fbd95db190f86e0b509ce78c01eed23181263c7abd4f320a",
-  "size": 48094,
-  "checked": "2026-11-24"
+  "sha256": "d6e44be2b9a73fe0f47bd1fd664b1c59e97e17991a777900a3a806cea887aed7",
+  "size": 48690,
+  "checked": "2026-12-07"
  },
  "shopline-api-trade-query": {
-  "sha256": "8660b5980b382de5e201461d44ea3274be681cb6bf7651d9fc6870f030c3c0c0",
+  "sha256": "c78a73799eb54150985f775f4e6792c6cfdcf5207bba6430a20b3b80568ce801",
   "size": 67088,
-  "checked": "2026-11-24"
+  "checked": "2026-12-07"
  },
  "shopline-api-trade-refund": {
-  "sha256": "dd69b608b013adbe52856420bcff49e520e50b15f297222c42ffa9014be304b9",
-  "size": 52857,
-  "checked": "2026-11-24"
+  "sha256": "e7a6b1d724b3d6f87162325e62381049eeae1836e0c2cad666216f81fea1c999",
+  "size": 52871,
+  "checked": "2026-12-07"
  },
  "shopline-api-trade-refundquery": {
-  "sha256": "0bfc7db4065ddc0e2ed775403f2172b0e53aa48a0263d700002f46877a964ae7",
-  "size": 48434,
-  "checked": "2026-11-24"
+  "sha256": "c6f862da6af144d5ecb140f96136481e11eb04658c72528411b0831084cd87f3",
+  "size": 48403,
+  "checked": "2026-12-07"
  },
  "shopline-api-trade-session": {
-  "sha256": "79c9e377475f25810fd1283aeefcbc50efa450eb957efdd4c9988303955f3651",
-  "size": 125216,
-  "checked": "2026-11-24"
+  "sha256": "a19e1ef3fdf937d9c28b47ea57b513202ff7746ba34fa6d17674a7dab2a76a55",
+  "size": 125235,
+  "checked": "2026-12-07"
  },
  "shopline-api-trade-sessionquery": {
-  "sha256": "60488be746a12864da350e64db1c88ac42274849daf97f40d37a0a39c722dd7a",
+  "sha256": "5b60f42ed2c229b45801f7de0b7cb1788e6d36de05c93475c12248140a282091",
   "size": 47466,
-  "checked": "2026-11-24"
+  "checked": "2026-12-07"
  },
  "shopline-appendix-errorcode": {
   "sha256": "afc510e8a69c239f98bf69c97719a50c5a18a584ae7cb28ce5a29a1de4ed0c1b",
@@ -2485,9 +2485,9 @@
   "checked": "2026-11-17"
  },
  "shopline-sitemap": {
-  "sha256": "780489a4af2cf2af1252a319cb979f2438e054166591c024ec5baba6c5836b18",
-  "size": 14259,
-  "checked": "2026-11-24"
+  "sha256": "d28a1c97bf540a40ff28d5fbe133cf6c0732db95b1ce59ad8de32534c6d621ff",
+  "size": 14392,
+  "checked": "2026-12-07"
  },
  "shopline-supported-creditcard": {
   "sha256": "ebe6fe9b67599e0e2ebc1f8c0fb54a3dff4fee3dd16c31dbb26e27181ecf325f",
@@ -2506,8 +2506,8 @@
  },
  "smilepay-test-card-page": {
   "sha256": "fe9874e002c07cf98996a9aa92592eefa9b3a6a82084298a5c4901c6163bf9c5",
-  "size": 653,
-  "checked": "2026-11-17"
+  "size": 651,
+  "checked": "2026-12-07"
  },
  "sunpay-developers": {
   "sha256": "235e0f2508cda899a5e06ef527d536cdd888b86c76adf2325271bfed8157ce1d",

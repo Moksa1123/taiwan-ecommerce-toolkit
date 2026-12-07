@@ -19,7 +19,10 @@
    "taiwan-logistics/SKILL.md"
   ],
   "notes": "frontmatter 欄位規則與通用 .agents/skills/ 路徑",
-  "min_line_length": 40
+  "min_line_length": 40,
+  "ignore": [
+   "(?m)^\\{\"(?:docsConfig|page)\":.*$"
+  ]
  },
  {
   "id": "ai-agentskills-spec",
@@ -41,7 +44,10 @@
    "taiwan-logistics/SKILL.md"
   ],
   "notes": "frontmatter 欄位規則與通用 .agents/skills/ 路徑",
-  "min_line_length": 40
+  "min_line_length": 40,
+  "ignore": [
+   "(?m)^\\{\"(?:docsConfig|page)\":.*$"
+  ]
  },
  {
   "id": "ai-antigravity",
@@ -85,7 +91,10 @@
    "CLAUDE.md"
   ],
   "notes": "skill 目錄慣例；變動時核對各 CLI 的平台設定 folderStructure",
-  "min_line_length": 40
+  "min_line_length": 40,
+  "ignore": [
+   "(?m)^\\{\"(?:docsConfig|page)\":.*$"
+  ]
  },
  {
   "id": "ai-cline",
@@ -107,7 +116,10 @@
    "CLAUDE.md"
   ],
   "notes": "skill 目錄慣例；變動時核對各 CLI 的平台設定 folderStructure",
-  "min_line_length": 40
+  "min_line_length": 40,
+  "ignore": [
+   "(?m)^\\{\"(?:docsConfig|page)\":.*$"
+  ]
  },
  {
   "id": "ai-codebuddy",
@@ -391,7 +403,10 @@
    "CLAUDE.md"
   ],
   "notes": "skill 目錄慣例；變動時核對各 CLI 的平台設定 folderStructure",
-  "min_line_length": 40
+  "min_line_length": 40,
+  "ignore": [
+   "(?m)^\\{\"(?:docsConfig|page)\":.*$"
+  ]
  },
  {
   "id": "amego-api-doc",
@@ -4775,7 +4790,11 @@
    "taiwan-invoice/data/providers.csv",
    "taiwan-invoice/data/carrier-types.csv"
   ],
-  "notes": "SPA；清單 API：POST https://service-mc.einvoice.nat.gov.tw/ptl/portal/api/ptl003w/getFileDownloadList?fileLanguage=0&categoryId=AC20000002（回 fileSubject、fileId、lastModifiedDate），規格改版看這裡"
+  "notes": "SPA；清單 API：POST https://service-mc.einvoice.nat.gov.tw/ptl/portal/api/ptl003w/getFileDownloadList?fileLanguage=0&categoryId=AC20000002（回 fileSubject、fileId、lastModifiedDate），規格改版看這裡",
+  "ignore": [
+   "瀏覽人數\\s+\\d+",
+   "最近更新日期\\s+\\d{4}年\\d{1,2}月\\d{1,2}日"
+  ]
  },
  {
   "id": "mof-einvoice-api-spec-v2-1",
