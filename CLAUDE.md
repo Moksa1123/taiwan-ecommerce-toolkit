@@ -134,7 +134,7 @@ Continue 的官方文件只列出 rules / prompts / MCP，也不在 [Agent Skill
 
 ### 通用 fallback 路徑
 
-Copilot、Gemini CLI、OpenCode、Windsurf 的文件都額外接受 **`.agents/skills/`** 作為跨工具通用路徑（Agent Skills 標準已由 Anthropic 捐給 Linux Foundation 旗下的 AAIF）。目前 CLI 未輸出此路徑，可考慮作為新平台的預設 fallback。
+Copilot、Gemini CLI、OpenCode、Windsurf、Kiro（CLI 3.7.1 起；同名時 `.kiro/skills/` 優先，見 kiro.dev/docs/skills，2026-12-07 查核）的文件都額外接受 **`.agents/skills/`** 作為跨工具通用路徑（Agent Skills 標準已由 Anthropic 捐給 Linux Foundation 旗下的 AAIF）。目前 CLI 未輸出此路徑，可考慮作為新平台的預設 fallback。
 
 ## 官方來源與更新流程
 

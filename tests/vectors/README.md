@@ -47,6 +47,9 @@ docker run --rm -v "$PWD:/w" \
   php:8.2-cli php -d display_errors=stderr /w/ecpay.php > ../../tests/vectors/ecpay.json
 ```
 
+綠界官方外掛 ecpay-ecommerce-for-woocommerce 自 2026-12-04 起在 WordPress.org 暫停下載（頁面寫「closure is temporary, pending a full review」），
+重新產生時請用本機已存的 1.1.2603230 原始碼；已產生的 `ecpay.json` 不受影響。
+
 產生器內建自我檢查（官方 roundtrip、與規格書範例結果比對、與綠界官方向量交叉比對），
 任一不符會以非零狀態結束，不會寫出錯誤的標準答案。
 

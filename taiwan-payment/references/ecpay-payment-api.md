@@ -37,8 +37,8 @@
 | 查詢 ATM/CVS/BARCODE 取號結果 | `https://payment-stage.ecpay.com.tw/Cashier/QueryPaymentInfo` | `https://payment.ecpay.com.tw/Cashier/QueryPaymentInfo` | /5615 |
 | 信用卡定期定額訂單查詢 | `https://payment-stage.ecpay.com.tw/Cashier/QueryCreditCardPeriodInfo` | `https://payment.ecpay.com.tw/Cashier/QueryCreditCardPeriodInfo` | /2892 |
 | 信用卡定期定額訂單作業 | `https://payment-stage.ecpay.com.tw/Cashier/CreditCardPeriodAction` | `https://payment.ecpay.com.tw/Cashier/CreditCardPeriodAction` | /2900 |
-| 信用卡請退款 | **無**（測試環境無實際授權） | `https://payment.ecpay.com.tw/CreditDetail/DoAction` | /2885 |
-| 查詢信用卡單筆明細 | **無** | `https://payment.ecpay.com.tw/CreditDetail/QueryTrade/V2` | /2894 |
+| 信用卡請退款 | `https://payment-stage.ecpay.com.tw/CreditDetail/DoAction` | `https://payment.ecpay.com.tw/CreditDetail/DoAction` | /2885 |
+| 查詢信用卡單筆明細 | `https://payment-stage.ecpay.com.tw/CreditDetail/QueryTrade/V2` | `https://payment.ecpay.com.tw/CreditDetail/QueryTrade/V2` | /2894 |
 | 下載特店對帳媒體檔 | `https://vendor-stage.ecpay.com.tw/PaymentMedia/TradeNoAio` | `https://vendor.ecpay.com.tw/PaymentMedia/TradeNoAio` | /2896 |
 | 下載信用卡撥款對帳檔 | **無** | `https://payment.ecpay.com.tw/CreditDetail/FundingReconDetail` | /2898 |
 
@@ -347,7 +347,7 @@
 
 ## 信用卡請退款
 
-`POST /CreditDetail/DoAction`，**僅正式環境**（/2885）。先用 `QueryTrade/V2` 取得交易狀態再決定動作。
+`POST /CreditDetail/DoAction`（/2885）。測試環境原本不提供，官方頁 2026-12 起列出 `payment-stage` 網址。先用 `QueryTrade/V2` 取得交易狀態再決定動作。
 
 | 參數 | 型別 | 說明 |
 |------|------|------|
