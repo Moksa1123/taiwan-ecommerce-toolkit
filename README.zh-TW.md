@@ -191,7 +191,7 @@ python3 taiwan-logistics/scripts/recommend.py "超商取貨 溫控配送 冷凍�
 | **Lalamove** | 即時配送 | HMAC-SHA256 | 同城即時配送（台灣市場） |
 | **pandago** | 即時配送 | OAuth 2.0（STS token） | 同城即時配送；`/quotes` 一次回費用與時間 |
 
-沒有商家 API 的業者（黑貓、嘉里大榮、宅配通、中華郵政、7-11、全家、萊爾富、OK、蝦皮店到店、紅陽物流）列在 `taiwan-logistics/references/carrier-direct-access.md`，並附經聚合商的串接方式。
+沒有商家 API 的業者（黑貓、宅配通、中華郵政、7-11、全家、萊爾富、OK、蝦皮店到店、紅陽物流）列在 `taiwan-logistics/references/carrier-direct-access.md`，並附經聚合商的串接方式。嘉里大榮（EDI）、順豐（IUOP）沒有公開規格，但簽約客戶可取得，見 `kerrytj-edi-api.md`、`sf-iuop-logistics-api.md`。
 
 ---
 

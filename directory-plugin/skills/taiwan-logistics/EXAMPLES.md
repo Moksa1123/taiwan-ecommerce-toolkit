@@ -1304,6 +1304,8 @@ export function decryptPAYUNi(encryptInfo: string, hashKey: string, hashIV: stri
 
 ### 2. Create Shipment（在交易 API 內建立）
 
+> 2026-09 前開通的商店另可用舊版獨立建單 API（`/logistics/trade`、`/home_delivery/trade`），欄位見 `references/payuni-logistics-api.md`「舊版獨立建單 API」；新開通的商店只能用本範例的方式。
+
 ```typescript
 const BASE = 'https://sandbox-api.payuni.com.tw/api';
 

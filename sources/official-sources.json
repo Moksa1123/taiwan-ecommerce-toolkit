@@ -4416,6 +4416,201 @@
   ]
  },
  {
+  "id": "kerrytj-edi-spec",
+  "provider": "kerrytj",
+  "skills": [
+   "logistics"
+  ],
+  "title": "嘉里大榮 EDI API 規格書 V1.0.0（2026-11-06）",
+  "format": "pdf",
+  "fetch": "manual",
+  "access": "confidential",
+  "covers": [
+   "taiwan-logistics/references/kerrytj-edi-api.md",
+   "taiwan-logistics/references/carrier-direct-access.md",
+   "taiwan-logistics/data/providers.csv"
+  ],
+  "notes": "簽約客戶向嘉里大榮業務申請取得（含測試帳號）；簽約機密，內容不進 repo、不自動下載；reference 只寫串接重點，不抄欄位表與完整代碼表"
+ },
+ {
+  "id": "sf-iuop-guide-env",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：接入指南（環境、沙盒）",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=GUIDE&secondMenu=171",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md",
+   "taiwan-logistics/data/providers.csv",
+   "taiwan-logistics/references/carrier-direct-access.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-guide-cred",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：接入指南（憑證、IUOP 後台）",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=GUIDE&secondMenu=172",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-msgtype-list",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：附錄 1 業務接口編碼列表（msgType）",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=60",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-create-order",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：創建物流訂單（IUOP_CREATE_ORDER）",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=77",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-query-order",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：查詢物流訂單",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=78",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-label",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：獲取發貨面單",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=79",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-cancel-order",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：取消物流訂單",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=80",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-track-push",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：運單軌跡推送（sign 簽章、推送 IP）",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=92",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-crypto-sample",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：加解密樣例代碼",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=106",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-opcode",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：附錄 14 路由操作碼",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=132",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-route-query",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：路由查詢",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=145",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
   "id": "lalamove-api-examples",
   "provider": "lalamove",
   "skills": [

@@ -10,7 +10,7 @@ Taiwan Logistics Skill is an AI-powered toolkit for Taiwan logistics integration
 
 **即時／同城配送（`ondemand`）:** `lalamove`、`pandago` 兩家。此分類與批次物流（超取／宅配）的資料模型不同——報價有效期短、以「趟」為單位、司機有即時座標。見 `references/ondemand-delivery.md`。
 
-**No public API（僅列於 providers.csv 供查詢，`api_available=false`）:** 黑貓 t-cat、嘉里大榮、宅配通、中華郵政、7-11 交貨便/賣貨便、全家好賣+、萊爾富、OK、蝦皮店到店。原因與替代路徑見 `references/carrier-direct-access.md`。
+**No public API（僅列於 providers.csv 供查詢，`api_available=false`）:** 黑貓 t-cat、嘉里大榮、宅配通、中華郵政、7-11 交貨便/賣貨便、全家好賣+、萊爾富、OK、蝦皮店到店、順豐。原因與替代路徑見 `references/carrier-direct-access.md`。其中嘉里大榮（EDI，`kerrytj-edi-api.md`）、順豐（IUOP，`sf-iuop-logistics-api.md`）簽約後有 API，reference 只收重點、多數標推論。
 
 ## Available Scripts
 
@@ -43,12 +43,14 @@ taiwan-logistics/                   # Source of Truth
 │   ├── paynow-logistics-api.md     # Logistic_service 產品線, 3DES/ECB
 │   ├── ezship-logistics-api.md
 │   ├── hct-logistics-api.md        # HCT 直連 carrier API
+│   ├── kerrytj-edi-api.md          # 嘉里大榮 EDI（簽約機密規格，只收重點）
+│   ├── sf-iuop-logistics-api.md    # 順豐國際開放平台 IUOP（台灣件）
 │   ├── lalamove-logistics-api.md
 │   ├── ondemand-delivery.md
 │   └── carrier-direct-access.md    # 無公開 API 的物流業者
 ├── examples/                       # 可執行範例（CI 以官方測試向量驗證）
 └── data/                           # Data-driven CSVs
-    ├── providers.csv               # 10 可串接 + 10 僅供查詢（含 doc_access 分級）
+    ├── providers.csv               # 10 可串接 + 11 僅供查詢（含 doc_access 分級）
     ├── operations.csv              # cross-provider API operations
     ├── logistics-types.csv         # 各家實際參數值（子類型／溫層／代收上限）
     ├── status-codes.csv            # vendor-specific status codes
@@ -133,6 +135,8 @@ When modifying files:
 | PChomePay支付連 | HTTP Basic Auth → 8h pcpay-token；Notify 須 3 秒內回 `success` | Same as payment side |
 | PayNow 立吉富 | **3DES (TripleDES) / ECB / Zero-Padding → Base64** | Key = `1234567890` + Password + `123456`（24 bytes）；ECB 不使用 IV；PassCode = SHA1；**不同於金流端的動態 AES-256** |
 | HCT 直連 | 自訂加密（金鑰申請後提供） | C# sample code only |
+| 順豐 IUOP | AES-256-CBC（WXBizMsgCrypt 格式，PKCS7 補到 32）＋ SHA-256 簽章；推送 Base64(MD5(key+body+key)) | 加解密已用官方範例密文驗過 |
+| 嘉里大榮 EDI | HTTP Basic Auth，無報文加密 | 依規格書 |
 
 ## Git Workflow
 

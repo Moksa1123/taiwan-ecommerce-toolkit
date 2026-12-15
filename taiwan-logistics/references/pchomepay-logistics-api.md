@@ -1108,7 +1108,7 @@ def pchomepay_notify():
 
 | 比較項目 | PChomePay | ECPay | PayUni |
 |---------|-----------|-------|--------|
-| 物流獨立串接 | ❌ 必須先建金流訂單 | ✅ 物流可獨立串接 | ❌ 須在交易 API 一併建立（2026-09-09 起） |
+| 物流獨立串接 | ❌ 必須先建金流訂單 | ✅ 物流可獨立串接 | ❌ 新開通商店須在交易 API 一併建立（2026-09-09 起）；9 月前開通的商店舊版獨立建單 API 仍可用（待實測） |
 | 支援超商 | 7-11 / 全家 / 萊爾富 | 見 `ecpay-logistics-api.md` | 7-11 + 黑貓 |
 | 認證方式 | Basic Auth → token | CheckMacValue (MD5) | AES-256-GCM + SHA256 HashInfo |
 | 物流類型 | C2C 店到店 | C2C / B2C | B2C / C2C / 黑貓宅配 |
