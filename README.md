@@ -30,7 +30,7 @@
 
 ## Overview
 
-Agent skills for integrating Taiwan e-invoice, payment and logistics APIs, built from each provider's official documentation. The repository is one Claude plugin (`taiwan-ecommerce`) bundling three skills that cover **33 providers** (9 invoice + 14 payment + 10 integrable logistics), plus 10 logistics carriers that have no merchant API, listed with the route to use instead.
+Agent skills for integrating Taiwan e-invoice, payment and logistics APIs, built from each provider's official documentation. The repository is one Claude plugin (`taiwan-ecommerce`) bundling three skills that cover **33 providers** (9 invoice + 14 payment + 10 integrable logistics), plus 11 logistics carriers that have no merchant API, listed with the route to use instead.
 
 <table>
 <tr>
@@ -191,7 +191,7 @@ python3 taiwan-logistics/scripts/recommend.py "超商取貨 溫控配送 冷凍�
 | **Lalamove** | On-demand | HMAC-SHA256 | Same-city delivery (TW market) |
 | **pandago** | On-demand | OAuth 2.0 (STS token) | Same-city delivery; `/quotes` for price and time |
 
-Carriers without a merchant API (Black Cat, Kerry TJ, Pelican, Chunghwa Post, 7-ELEVEN, FamilyMart, Hi-Life, OK, Shopee stores, SunPay logistics) are listed in `taiwan-logistics/references/carrier-direct-access.md` with the aggregator route.
+Carriers without a merchant API (Black Cat, Pelican, Chunghwa Post, 7-ELEVEN, FamilyMart, Hi-Life, OK, Shopee stores, SunPay logistics) are listed in `taiwan-logistics/references/carrier-direct-access.md` with the aggregator route. Kerry TJ (EDI) and SF Express (IUOP) have no public spec but give one to contract customers; see `kerrytj-edi-api.md` and `sf-iuop-logistics-api.md`.
 
 ---
 

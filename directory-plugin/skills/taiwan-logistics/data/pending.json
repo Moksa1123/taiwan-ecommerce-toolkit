@@ -234,6 +234,27 @@
    "why_not_found": "物流 API 文件未寫；reference 的 service@paynow.com.tw 無物流文件出處",
    "asked_by": "taiwan-toolkit（官方文件稽核 2026-11-17）",
    "status": "open"
+  },
+  {
+   "date": "2026-12-15",
+   "question": "PAYUNi 2026-09 前開通的商店，舊版獨立建單 API（/logistics/trade、/home_delivery/trade、call_cat、refund、update）是否全部仍可用？",
+   "why_not_found": "實際客戶回報還能用但尚未實測；官方 2026-09-09 已從文件目錄移除",
+   "asked_by": "客戶 ERP 串接回報（2026-12-15）",
+   "status": "open"
+  },
+  {
+   "date": "2026-12-15",
+   "question": "順豐 IUOP 台灣本島件的產品代碼、token 失效碼、已取消訂單的查單回應",
+   "why_not_found": "沙盒尚未開通（回 1005）；公開文件沒寫",
+   "asked_by": "客戶 ERP 串接回報（2026-12-15）",
+   "status": "open"
+  },
+  {
+   "date": "2026-12-15",
+   "question": "嘉里大榮 EDI 各 API 欄位長度不一致以哪個為準；正式環境退件訊息是否與測試環境相同",
+   "why_not_found": "規格書 V1.0.0 本身不一致；只有測試環境紀錄",
+   "asked_by": "客戶 ERP 串接回報（2026-12-15）",
+   "status": "open"
   }
  ]
 }

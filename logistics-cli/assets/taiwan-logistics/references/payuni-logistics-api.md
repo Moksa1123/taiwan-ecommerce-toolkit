@@ -1,6 +1,10 @@
 # PAYUNi 物流 API
 
-統一金流 (PAYUNi) 物流：7-ELEVEN 大宗寄倉 (B2C)／店到店 (C2C)、黑貓宅配 (HOME)；退貨便 (C2B) 僅能查詢與接收貨態，要號 API 已移除。
+統一金流 (PAYUNi) 物流：7-ELEVEN 大宗寄倉 (B2C)／店到店 (C2C)、黑貓宅配 (HOME)。
+
+> **先分清楚商店開通時間**：2026-09-09 官方文件移除了獨立建物流單的 API。**新開通的商店只能隨交易建單**；
+> **2026-09 前就開通的商店，舊版獨立建單 API 還能用**（實際客戶回報，待實測）——欄位與流程見 [舊版獨立建單 API](#舊版獨立建單-api2026-09-前開通的商店)。
+> 不要一律說「已移除、不能用」。
 
 來源：PAYUNi 官方文件 <https://docs.payuni.com.tw/web/#/7>（頁碼即網址 `#/7/{page}`：UPP 34、ATM 36、CVS 37、信用卡 Token 522、門市地圖 103、出貨單列印 123、物流單查詢 124、黑貓 269／270、超商貨態 Notify 291、黑貓貨態 Notify 274、物流貨態狀態碼 120、物流錯誤代碼 119、修改記錄 25）。
 加解密另以官方外掛 PAYUNi_for_WooCommerce 1.2.8 與官方 PHP SDK 逐位元組比對（`tests/vectors/payuni.json`；1.2.9 的 `Encrypt`／`Decrypt`／`HashInfo` 與 1.2.8 相同）。
@@ -12,6 +16,7 @@
 1. [API 一覽](#api-一覽)
 2. [加密機制](#加密機制)
 3. [建立物流單](#建立物流單)
+   - [舊版獨立建單 API（2026-09 前開通的商店）](#舊版獨立建單-api2026-09-前開通的商店)
 4. [門市地圖](#門市地圖)
 5. [物流單查詢](#物流單查詢)
 6. [列印](#列印)
@@ -146,7 +151,8 @@ class PayuniEncryption:
 
 ## 建立物流單
 
-官方文件的建立方式是**在交易 API 一併建立**，成功後回傳 `ShipTradeNo`（UNi 物流序號），後續查詢、列印、通知都用它。
+現行官方文件的建立方式是**在交易 API 一併建立**，成功後回傳 `ShipTradeNo`（UNi 物流序號），後續查詢、列印、通知都用它。
+2026-09 前開通的商店另可用舊版獨立建單 API（本節最後）。
 
 ### 整合式支付頁 UPP（Version 2.0）
 
@@ -186,9 +192,117 @@ EncryptInfo 加入：
 
 有物流時 `UsrMail` 必填（視為收件人信箱）。
 
-> 官方已於 2026-09-09 移除獨立的「建立超商物流單」「退貨便要號」「店到店物流單轉宅配資料提供」「建立宅配單」「呼叫黑貓」API，
-> 「物流單修改」也一併從目錄移除（修改記錄 page 25），現行只能如上在交易 API 一併建立；改取件門市用門市地圖 `Tag=4`。第三方外掛 wpbr-payuni-shipping 1.6.4 使用的
-> `/logistics/trade`、`/home_delivery/trade` 屬已移除的流程，不要再用。
+> 官方已於 2026-09-09 從文件目錄移除獨立的「建立超商物流單」「退貨便要號」「店到店物流單轉宅配資料提供」「建立宅配單」「呼叫黑貓」API，
+> 「物流單修改」也一併移除（修改記錄 page 25）。**新開通的商店**只能如上在交易 API 一併建立；改取件門市用門市地圖 `Tag=4`。
+> **2026-09 前開通的商店**舊版 API 還能用，見下一節。
+
+### 舊版獨立建單 API（2026-09 前開通的商店）
+
+> **信任程度**：欄位與流程＝**官方文件**（官方頁備份 `_studies/payuni/pages/web_#_7_{122,125,129,268,271,272}`，2026-05 擷取，
+> 備份不進 repo）；「9 月前開通的商店還能用」＝**實際客戶回報，待實測**，ERP 實測結果出來再更新本節。
+> 新開通的商店不要用這組。第三方外掛 wpbr-payuni-shipping 1.6.4 用的 `/logistics/trade`、`/home_delivery/trade` 就是這組。
+
+共通：幕後 HTTP POST，header 帶 `User-Agent: payuni`；外層 `MerID`、`Version`、`EncryptInfo`、`HashInfo`（加解密同本文件）。
+**使用前要在 PAYUNi 後台開通物流服務，並申請【物流幕後 API 服務】與設定 IP，審核通過才能呼叫。** 不綁 PAYUNi 金流也能建單（純物流）。
+
+| 功能 | 路徑 | Version | 官方頁 |
+|---|---|---|---|
+| 建立超商物流單（7-11 B2C／C2C） | `/logistics/trade` | `1.3` | 122 |
+| 退貨便要號（7-11 C2B） | `/logistics/refund` | `1.0` | 125 |
+| 物流單修改（未列印出貨單前） | `/logistics/update` | `1.1` | 129 |
+| 建立宅配單（黑貓） | `/home_delivery/trade` | `1.2` | 268 |
+| 呼叫黑貓（預約到府收件） | `/home_delivery/call_cat` | `1.0` | 271 |
+| 建立宅配退貨單（黑貓） | `/home_delivery/refund` | `1.0` | 272 |
+
+#### 建立超商物流單 `/logistics/trade`（1.3）
+
+EncryptInfo：
+
+| 欄位 | 必填 | 說明 |
+|---|---|---|
+| `MerID`、`Timestamp` | Y | `Timestamp` 為 `time()` |
+| `MerTradeNo` | Y | ≤25，`[A-Za-z0-9_-]`，10 分鐘內不可重複 |
+| `GoodsType` | Y | `1` 常溫、`2` 冷凍 |
+| `LgsType` | Y | `B2C` 大宗寄倉、`C2C` 店到店 |
+| `ShipType` | Y | `1` 7-ELEVEN |
+| `TradeAmt` | Y | 取貨付款金額，上限 20,000；`ServiceType=3` 時為商品價值（遺失賠償依據） |
+| `ServiceType` | Y | `1` 取貨付款、`3` 取貨不付款 |
+| `StoreID` | Y | 取件門市代碼（6 碼） |
+| `Consignee` | Y | 長度 10：最長 5 中文字、最短 2 中文字或 4 英文字，真實姓名 |
+| `ConsigneeMobile` | Y | `09` 開頭手機 |
+| `ConsigneeMail` | C | |
+| `RefundStoreID`、`SenderName`、`SenderMobile` | C | 僅 C2C；退貨門市與退貨收件人，`SenderName`／`SenderMobile` 要一起帶；沒帶就用開通 C2C 時填的資料 |
+| `NotifyURL` | C | 取貨付款完成取件通知（僅 80／443 port） |
+| `CarrierType`、`CarrierInfo`、`InvBuyerName`、`ProdDesc`、`UsrMail` | Y/C | 要開發票才帶 |
+
+回傳（EncryptInfo）：`Status`、`Message`、`MerTradeNo`、`TradeNo`、`TradeAmt`、`TradeStatus`（固定 0）、`PaymentType`（`5` 取貨付款；取貨不付款為 0）、
+`PartnerId`、`GoodsType`、`LgsType`、`ShipType`、**`ShipTradeNo`**、`ShipAmt`、`StoreID`／`StoreName`／`StoreAddr`、`Consignee`、`ConsigneeMobile`、`ConsigneeMail`（有帶退貨門市／退貨人才回對應欄位）。
+取貨付款完成會打 `NotifyURL`：`TradeStatus=1`、`ShipTradeNo`、`Odno`（8 碼出貨單編號）、`ShipAmt`、`PayTime` 等。
+
+#### 建立宅配單 `/home_delivery/trade`（1.2）
+
+使用前確認後台黑貓宅配已啟用；狀態「審核中」要再確認寄件人地址（地址錯取不到郵號就不能用）。
+
+| 欄位 | 必填 | 說明 |
+|---|---|---|
+| `MerID`、`Timestamp`、`MerTradeNo` | Y | 同上 |
+| `GoodsType` | Y | `1` 常溫、`2` 冷凍、`3` 冷藏 |
+| `LgsType`／`ShipType` | Y | 固定 `HOME`／`2`（黑貓） |
+| `TradeAmt` | Y | 30–20,000；`ServiceType=3` 時為商品價值 |
+| `ServiceType` | Y | `1` 取貨付款、`3` 取貨不付款 |
+| `DeliveryTimeTag` | Y | `01` 13 時前、`02` 14–18 時、`04` 不指定 |
+| `Consignee` | Y | 長度 30（英數 1 位、中文／全形 2 位） |
+| `ConsigneeMobile` | Y | `09` 開頭 |
+| `ConsigneeTelAreaCode`／`ConsigneeTel` | C | 區碼 2–3 碼、號碼 ≤8 碼 |
+| `ConsigneeAddress` | Y | ≤120，縣市＋鄉鎮市區＋路街＋號(＋樓) |
+| `ProdDesc` | Y | 商品名稱 ≤20 位 |
+| `NotifyURL` | C | 宅配到付完成取件通知 |
+| 發票欄位 | Y/C | 同超商 |
+
+回傳：`TradeNo`、`TradeStatus`（0）、`PaymentType=10`、`Gateway=1`（幕後 API）、`TradeType=1`（正物流）、**`ShipTradeNo`**、`GoodsType`、`ServiceType`、`ShipAmt`、
+`Consignee`、`ConsigneeMobile`、`ConsigneeTel`（有帶回 `00-00000000`，沒帶回 `-`）、`ConsigneeAddress`、`DeliveryTimeTag`、`ProductTypeId`、`ProdDesc`。
+到付完成 Notify 帶 `Odno`（12 碼）。貨態變更走本文件的黑貓貨態通知。
+
+**黑貓出貨流程**：建宅配單 → 用 `ShipTradeNo` 產託運單 PDF（`/home_delivery/get_obt_number_pdf`，見「列印」）貼上包裹 → 出貨日呼叫黑貓。
+
+#### 呼叫黑貓 `/home_delivery/call_cat`（1.0）
+
+15:00 前預約，司機兩日內（通常 15:00–18:00）到指定地址收件。已是黑貓契約客戶、有約定收件時間的不用呼叫。
+
+| 欄位 | 必填 | 說明 |
+|---|---|---|
+| `ContactName` | Y | ≤30 位 |
+| `ContactMobile` 或 `ContactTelAreaCode`＋`ContactTel`（＋`ContactTelExt`） | 二擇一 | 區碼 2–4 碼、號碼與分機各 ≤8 碼 |
+| `ContactAddress` | Y | ≤120 位 |
+| `NormalQuantity`／`ColdQuantity`／`FreezeQuantity` | Y | 常溫／冷藏／冷凍件數；總和 >0，**一次只能有一個溫層 >0** |
+| `IsContact`、`IsTrolley` | Y | 是否事先電聯、是否需推車（`Y`／`N`） |
+| `Memo` | C | ≤100 位 |
+
+回傳：`ErrorMsg`（成功回 `-`）、`CallTime`。
+
+#### 退貨便要號 `/logistics/refund`（1.0）
+
+僅開通 7-11 大宗寄倉 B2C 常溫的商店可用。帶 `ShipTradeNo` 或 `TradeNo`（對原單退貨）、`GoodsType=1`、`LgsType=C2B`、`ShipType=1`、`TradeAmt`（1–20,000）、
+`ServiceType`（`4` 退貨付款，`ShipAmt` 1–999／`5` 退貨不付款，`ShipAmt=0`）、`ShopperName`（無 `ShipTradeNo` 時必填）、`ProcessType=1`。
+回傳 `RefundODNO`（8 碼）＋`ValidationNo`（4 碼）＝ibon 退貨便代碼 12 碼，另有 `DeadlineDate`（逾期訂單取消）、`ShipTradeNo`。
+
+#### 物流單修改 `/logistics/update`（1.1）
+
+尚未列印出貨單的單才能改；退貨便與黑貓退貨單不支援。帶 `LgsType`（`B2C`／`C2C`／`HOME`）、`ShipTradeNo`，選填 `Consignee`、`ConsigneeMobile`、
+`ConsigneeMail`（僅超商）、`ConsigneeAddress`（僅黑貓）。回傳修改前後的值（`Original*`）。
+
+#### 建立宅配退貨單 `/home_delivery/refund`（1.0）
+
+黑貓司機於 `ShipDate` 到退貨人地址收件。對原宅配單退貨帶 `ShipTradeNo`；不是原單則帶新的 `MerTradeNo`。
+必填：`GoodsType`、`LgsType=HOME`、`ShipType=2`、`ServiceType=3`、`DeliveryTimeTag`、`Consignee`／`ConsigneeMobile`／`ConsigneeAddress`（收件人，會自動代入開通時的聯絡資訊）、
+`Consignor`／`ConsignorMobile`／`ConsignorAddress`（退貨人＝取件地址）、`ProdDesc`、`Spec`（`1` 60cm、`2` 90cm、`3` 120cm、`4` 150cm，低溫不支援 4）、
+`ShipDate`（YYYYMMDD，D+1～D+7；16:25 後申請至少 D+2）。回傳 `TradeType=2`、`ShipTradeNo`、`OBTNumber`（退貨編號）等。
+（2026-09-09 移除公告沒有列這支，但現行目錄也沒有；同樣視為舊版、待實測。）
+
+> **ERP 使用情境提醒**：訂單在別處付款、由 ERP 出貨的系統（POS 結帳、手動建單、另一家金流收款）——
+> - **2026-09 前開通的商店**：ERP 可以用上面的舊版 API 自己開 7-11／黑貓單（實際客戶回報，待實測）。
+> - **新開通的商店**：沒有獨立建單 API，ERP 自己開不了單，只能拿交易建立時回傳的 `ShipTradeNo` 做查詢、列印、收貨態通知；
+>   要自己開單就改用可獨立建單的聚合商（ECPay、PayNow、SmilePay 等）或直連物流商（新竹物流、嘉里大榮 EDI、順豐 IUOP，見 `carrier-direct-access.md`）。
 
 ---
 

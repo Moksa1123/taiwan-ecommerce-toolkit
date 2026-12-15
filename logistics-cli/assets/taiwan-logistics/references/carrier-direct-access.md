@@ -9,7 +9,8 @@
 |---|---|---|
 | 新竹物流 HCT | 有直連 API，需申請 | 已收錄 [hct-logistics-api.md](hct-logistics-api.md) |
 | 黑貓宅急便 t-cat | 無公開規格 | 走聚合商，或簽約後取得 |
-| 嘉里大榮 KTJ | 無公開規格 | 走聚合商 |
+| 嘉里大榮 KTJ | 無公開規格；**簽約後提供 EDI API** | 簽約客戶見 [kerrytj-edi-api.md](kerrytj-edi-api.md)；沒簽約走聚合商 |
+| 順豐 SF | 有開放平台；台灣件走**國際開放平台 IUOP**（不是豐橋），帳號向順豐台灣申請 | 見 [sf-iuop-logistics-api.md](sf-iuop-logistics-api.md) |
 | 宅配通 Pelican | 無公開規格 | 走聚合商 |
 | 中華郵政 | 無：**物流面完全沒有 Open API** | 走聚合商（ECPay 有郵政宅配） |
 | 7-ELEVEN 交貨便／賣貨便 | 無：賣家自助平台，無對外 API | 走聚合商 |
@@ -37,11 +38,19 @@
 
 ## 2. 嘉里大榮 KTJ
 
-**現況**：官網 https://www.kerrytj.com/zh/checking 僅提供**貨態查詢網頁**（先選常溫或低溫，一次最多 5 筆託運單號，只查一個月內），未見公開 API 規格。
+**現況**：官網 https://www.kerrytj.com/zh/checking 只公開**貨態查詢網頁**（先選常溫或低溫，一次最多 5 筆託運單號，只查一個月內），沒有公開 API 規格。
+
+**但簽約客戶有 EDI API**（2026-12-15 更正：原本寫「只能走聚合商」已過時）。嘉里大榮會提供 EDI API 規格書（V1.0.0，2026-11-06）與測試帳號，可上傳託運資料、修改、常溫三方取件、印標籤與明細表、查貨況；託運單號由嘉里核發區間、客戶自己配。規格書是機密文件，重點整理在 [kerrytj-edi-api.md](kerrytj-edi-api.md)。
 
 **替代**：第三方追蹤聚合服務（17TRACK 等）可查貨態，但那是爬取/合作資料，不是官方 API，不建議用於正式出貨流程。
 
-**實務路徑**：走聚合商，或簽約後洽業務取得規格。
+**實務路徑**：已簽約 → 向業務索取 EDI 規格書直連；沒簽約 → 走聚合商。
+
+## 2.5 順豐 SF Express
+
+**現況**：順豐有兩個開放平台。公開文件看起來台灣島內件要走豐橋（open.sf-express.com），但**順豐台灣業務窗口發的是國際開放平台 IUOP 帳號**，技術窗口 2026-12-15 回信確認台灣本島件也走 IUOP「國際快遞業務場景」（推論：來源是窗口回信，不是公開文件）。
+
+**實務路徑**：向順豐台灣申請契約帳號，照 [sf-iuop-logistics-api.md](sf-iuop-logistics-api.md) 接；沙盒要請順豐開通。
 
 ## 3. 宅配通 Pelican
 
@@ -102,7 +111,7 @@
 
 ## 8. 有直連 API 的：新竹物流 HCT
 
-目前本 skill 唯一收錄的直連 carrier。
+本 skill 收錄的直連 carrier 之一（另有簽約後才有規格的嘉里大榮 EDI、順豐 IUOP，見第 2、2.5 節）。
 
 - 端點：`https://hctapiweb.hct.com.tw`
 - 支援 XML / JSON / DataSet 三種變體
@@ -124,12 +133,14 @@
 | `doc_url` | URL | 文件入口 |
 | `doc_verified` | YYYY-MM-DD | 最後查證日期 |
 
-`doc_access=contract`（黑貓、嘉里、宅配通：規格不公開，須簽約洽業務）與 `doc_access=none`（中華郵政物流、超商賣家平台）者一律 `api_available=false`，並在 `features` 欄註明替代路徑。
+`doc_access=contract`（黑貓、嘉里、宅配通：規格不公開，須簽約洽業務；嘉里簽約後有 EDI API，但規格書機密、本 skill 只收重點，仍標 `api_available=false`）與 `doc_access=none`（中華郵政物流、超商賣家平台）者一律 `api_available=false`，並在 `features` 欄註明替代路徑。
 
 ## 10. 來源
 
 - 黑貓 ezcat — https://www.t-cat.com.tw/contract/ezcat.aspx
 - 嘉里大榮貨態查詢 — https://www.kerrytj.com/zh/checking
+- 嘉里大榮 EDI API 規格書 V1.0.0（2026-11-06）— 簽約後由業務提供，機密，不公開
+- 順豐國際開放平台文件 — https://openapi-portal.sf.global/document?firstMenu=GUIDE&secondMenu=171
 - 中華郵政 Open API 合作公告 — https://www.post.gov.tw/post/internet/Message/index.jsp?ID=1584329354372
 - 中華郵政 API 規格書（郵儲窗口周邊設備，非物流）— https://www.post.gov.tw/post/internet/Message/index.jsp?ID=15021202
 - 綠界物流更新歷程（OK 店到店終止）— https://developers.ecpay.com.tw/36099/

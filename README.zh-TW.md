@@ -30,7 +30,7 @@
 
 ## 專案概覽
 
-台灣電子發票、金流、物流 API 串接用的 agent skill，內容依各家服務商的官方文件整理。整個 repo 是一個 Claude plugin（`taiwan-ecommerce`），內含三個 skill，共收錄 **33 個服務商**（9 家發票 + 14 家金流 + 10 家可串接物流），另收錄 10 家**沒有商家 API** 的物流業者與替代路徑。
+台灣電子發票、金流、物流 API 串接用的 agent skill，內容依各家服務商的官方文件整理。整個 repo 是一個 Claude plugin（`taiwan-ecommerce`），內含三個 skill，共收錄 **33 個服務商**（9 家發票 + 14 家金流 + 10 家可串接物流），另收錄 11 家**沒有商家 API** 的物流業者與替代路徑。
 
 <table>
 <tr>
@@ -191,7 +191,7 @@ python3 taiwan-logistics/scripts/recommend.py "超商取貨 溫控配送 冷凍�
 | **Lalamove** | 即時配送 | HMAC-SHA256 | 同城即時配送（台灣市場） |
 | **pandago** | 即時配送 | OAuth 2.0（STS token） | 同城即時配送；`/quotes` 一次回費用與時間 |
 
-沒有商家 API 的業者（黑貓、嘉里大榮、宅配通、中華郵政、7-11、全家、萊爾富、OK、蝦皮店到店、紅陽物流）列在 `taiwan-logistics/references/carrier-direct-access.md`，並附經聚合商的串接方式。
+沒有商家 API 的業者（黑貓、宅配通、中華郵政、7-11、全家、萊爾富、OK、蝦皮店到店、紅陽物流）列在 `taiwan-logistics/references/carrier-direct-access.md`，並附經聚合商的串接方式。嘉里大榮（EDI）、順豐（IUOP）沒有公開規格，但簽約客戶可取得，見 `kerrytj-edi-api.md`、`sf-iuop-logistics-api.md`。
 
 ---
 
