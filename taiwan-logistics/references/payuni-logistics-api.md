@@ -3,7 +3,7 @@
 統一金流 (PAYUNi) 物流：7-ELEVEN 大宗寄倉 (B2C)／店到店 (C2C)、黑貓宅配 (HOME)。
 
 > **先分清楚商店開通時間**：2026-09-09 官方文件移除了獨立建物流單的 API。**新開通的商店只能隨交易建單**；
-> **2026-09 前就開通的商店，舊版獨立建單 API 還能用**（實際客戶回報，待實測）——欄位與流程見 [舊版獨立建單 API](#舊版獨立建單-api2026-09-前開通的商店)。
+> **2026-09 前就開通的商店，舊版獨立建單 API 還能用**（使用者確認，實際使用中）——欄位與流程見 [舊版獨立建單 API](#舊版獨立建單-api2026-09-前開通的商店)。
 > 不要一律說「已移除、不能用」。
 
 來源：PAYUNi 官方文件 <https://docs.payuni.com.tw/web/#/7>（頁碼即網址 `#/7/{page}`：UPP 34、ATM 36、CVS 37、信用卡 Token 522、門市地圖 103、出貨單列印 123、物流單查詢 124、黑貓 269／270、超商貨態 Notify 291、黑貓貨態 Notify 274、物流貨態狀態碼 120、物流錯誤代碼 119、修改記錄 25）。
@@ -199,7 +199,7 @@ EncryptInfo 加入：
 ### 舊版獨立建單 API（2026-09 前開通的商店）
 
 > **信任程度**：欄位與流程＝**官方文件**（官方頁備份 `_studies/payuni/pages/web_#_7_{122,125,129,268,271,272}`，2026-05 擷取，
-> 備份不進 repo）；「9 月前開通的商店還能用」＝**實際客戶回報，待實測**，ERP 實測結果出來再更新本節。
+> 備份不進 repo）；「9 月前開通的商店還能用」＝**使用者確認（實際使用中）**。
 > 新開通的商店不要用這組。第三方外掛 wpbr-payuni-shipping 1.6.4 用的 `/logistics/trade`、`/home_delivery/trade` 就是這組。
 
 共通：幕後 HTTP POST，header 帶 `User-Agent: payuni`；外層 `MerID`、`Version`、`EncryptInfo`、`HashInfo`（加解密同本文件）。
@@ -297,10 +297,10 @@ EncryptInfo：
 必填：`GoodsType`、`LgsType=HOME`、`ShipType=2`、`ServiceType=3`、`DeliveryTimeTag`、`Consignee`／`ConsigneeMobile`／`ConsigneeAddress`（收件人，會自動代入開通時的聯絡資訊）、
 `Consignor`／`ConsignorMobile`／`ConsignorAddress`（退貨人＝取件地址）、`ProdDesc`、`Spec`（`1` 60cm、`2` 90cm、`3` 120cm、`4` 150cm，低溫不支援 4）、
 `ShipDate`（YYYYMMDD，D+1～D+7；16:25 後申請至少 D+2）。回傳 `TradeType=2`、`ShipTradeNo`、`OBTNumber`（退貨編號）等。
-（2026-09-09 移除公告沒有列這支，但現行目錄也沒有；同樣視為舊版、待實測。）
+（2026-09-09 移除公告沒有列這支，但現行目錄也沒有；同樣屬舊版，9 月前開通的商店可用。）
 
 > **ERP 使用情境提醒**：訂單在別處付款、由 ERP 出貨的系統（POS 結帳、手動建單、另一家金流收款）——
-> - **2026-09 前開通的商店**：ERP 可以用上面的舊版 API 自己開 7-11／黑貓單（實際客戶回報，待實測）。
+> - **2026-09 前開通的商店**：ERP 可以用上面的舊版 API 自己開 7-11／黑貓單（使用者確認）。
 > - **新開通的商店**：沒有獨立建單 API，ERP 自己開不了單，只能拿交易建立時回傳的 `ShipTradeNo` 做查詢、列印、收貨態通知；
 >   要自己開單就改用可獨立建單的聚合商（ECPay、PayNow、SmilePay 等）或直連物流商（新竹物流、嘉里大榮 EDI、順豐 IUOP，見 `carrier-direct-access.md`）。
 
