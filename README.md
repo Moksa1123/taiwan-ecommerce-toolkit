@@ -30,7 +30,7 @@
 
 ## Overview
 
-Agent skills for integrating Taiwan e-invoice, payment and logistics APIs, built from each provider's official documentation. The repository is one Claude plugin (`taiwan-ecommerce`) bundling three skills that cover **33 providers** (9 invoice + 14 payment + 10 integrable logistics), plus 10 logistics carriers that have no merchant API, listed with the route to use instead.
+Agent skills for integrating Taiwan e-invoice, payment and logistics APIs, built from each provider's official documentation. The repository is one Claude plugin (`taiwan-ecommerce`) bundling three skills that cover **33 providers** (9 invoice + 14 payment + 10 integrable logistics), plus 11 logistics carriers that have no merchant API, listed with the route to use instead.
 
 <table>
 <tr>

@@ -30,7 +30,7 @@
 
 ## 專案概覽
 
-台灣電子發票、金流、物流 API 串接用的 agent skill，內容依各家服務商的官方文件整理。整個 repo 是一個 Claude plugin（`taiwan-ecommerce`），內含三個 skill，共收錄 **33 個服務商**（9 家發票 + 14 家金流 + 10 家可串接物流），另收錄 10 家**沒有商家 API** 的物流業者與替代路徑。
+台灣電子發票、金流、物流 API 串接用的 agent skill，內容依各家服務商的官方文件整理。整個 repo 是一個 Claude plugin（`taiwan-ecommerce`），內含三個 skill，共收錄 **33 個服務商**（9 家發票 + 14 家金流 + 10 家可串接物流），另收錄 11 家**沒有商家 API** 的物流業者與替代路徑。
 
 <table>
 <tr>
