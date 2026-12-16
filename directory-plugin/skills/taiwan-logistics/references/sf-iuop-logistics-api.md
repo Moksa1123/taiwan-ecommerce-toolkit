@@ -106,10 +106,10 @@ sign = Base64( MD5( key + 原始 body + key ) )
 
 | msgType | 用途 | 重點 |
 |---|---|---|
-| `IUOP_CREATE_ORDER` | 建單 | 回 `sfWaybillNo`、可能有 `labelUrl` |
+| `IUOP_CREATE_ORDER` | 建單 | 回 `sfWaybillNo`、`labelUrl`；`labelUrl` 直接下載就是 PDF，不必再走非同步列印（實測，ERP 沙盒＋正式 2026-12-16） |
 | `IUOP_QUERY_ORDER` | 查單 | 用 `customerOrderNo` 或 `sfWaybillNo`；**回應沒有訂單狀態欄位** |
 | `IUOP_CANCEL_ORDER` | 取消 | 文件沒列業務錯誤碼；**冪等**，對同一張連打兩次都回 `0`；取消後 `customerOrderNo` 會被改成「原號`_CANCEL_`時間戳」（實測，正式環境＋沙盒 2026-12-16） |
-| `IUOP_ASYN_PRINT_ORDER` → `IUOP_ASYN_PRINT_RESULT` | 非同步列印面單 | 先拿 `printRequestId`，等幾秒再查結果拿 PDF 網址；`labelModeSize` 預設 1＝100×150（另有 0＝100×210），實測出來是 100×150 mm（ERP 沙盒 2026-12-16）；同步版 `IUOP_PRINT_ORDER` 另支援 ZPL |
+| `IUOP_ASYN_PRINT_ORDER` → `IUOP_ASYN_PRINT_RESULT` | 非同步列印面單 | 先拿 `printRequestId`，再查結果拿 PDF 網址。處理中回 `302028`；查太頻繁（間隔不到約 60 秒）回 `302027`；送出後約 2 分鐘才拿到網址。沙盒拿到的網址（`ibu-print.sit…`）下載回 404 HTML，正式環境未驗證（實測，沙盒 2026-12-16）。所以建單回應有 `labelUrl` 就用它；`labelModeSize` 預設 1＝100×150（另有 0＝100×210），實測出來是 100×150 mm（ERP 沙盒 2026-12-16）；同步版 `IUOP_PRINT_ORDER` 另支援 ZPL |
 | `GTS_QUERY_TRACK` | 查路由（貨況，「通用查詢路由」） | 要帶**收件人手機末 4 碼**（`phoneNo`）、一次最多 10 張；正式環境要先在開放平台「關聯 API」送審核（官方文件／順豐業務回信）；平常靠路由推送 |
 
 完整 msgType 清單在「附錄 1. 業務接口編碼列表」（2026-12-15 核對過上表名稱都在）；另有 `IUOP_QUERY_TRACK`（快遞查詢路由）、`IUOP_PRINT_ORDER`（同步打印面單），本次實作沒用。
@@ -170,8 +170,7 @@ sign = Base64( MD5( key + 原始 body + key ) )
 - 產品代碼：`INT0005` 實測可用（4.1），順豐尚未正式回覆台灣本島件該用哪個代碼。
 - 開放平台上客戶編碼顯示國別 CN 是否正確。
 - 路由推送沒回成功時，順豐會不會重推、重推幾次（官方文件沒寫）。
-- 面單網址需不需要登入。
-- 已解決：token 失效碼（第 3 節，官方附錄 13）；每日額度依 appKey 分開算、推送 sign key 綁客戶編碼（第 2.3、3 節，依順豐業務回信）；取消後的查單行為（第 4 節，實測）；`GTS_QUERY_TRACK` 開通方式（sf-iuop-fields.md 6.1）。
+- 已解決：token 失效碼（第 3 節，官方附錄 13）；每日額度依 appKey 分開算、推送 sign key 綁客戶編碼（第 2.3、3 節，依順豐業務回信）；取消後的查單行為（第 4 節，實測）；`GTS_QUERY_TRACK` 開通方式（sf-iuop-fields.md 6.1）；建單回的 `labelUrl` 不需登入、直接下載就是 PDF（第 4 節，實測）。
 
 ## 8. 官方來源
 

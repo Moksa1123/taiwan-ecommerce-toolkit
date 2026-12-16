@@ -244,8 +244,8 @@
   },
   {
    "date": "2026-12-15",
-   "question": "順豐 IUOP 台灣本島件的正式產品代碼、路由推送失敗時是否重推、面單網址是否需登入",
-   "why_not_found": "INT0005 已實測可用（ERP 正式環境 2026-12-16）但順豐尚未正式回覆；token 失效碼已由官方附錄 13 解決（500 Access denied token invalid）；重推規則與面單網址官方文件沒寫",
+   "question": "順豐 IUOP 台灣本島件的正式產品代碼、路由推送失敗時是否重推",
+   "why_not_found": "INT0005 已實測可用（ERP 正式環境 2026-12-16）但順豐尚未正式回覆；token 失效碼已由官方附錄 13 解決（500 Access denied token invalid）；建單回的 labelUrl 不需登入已實測（2026-12-16）；重推規則官方文件沒寫",
    "asked_by": "客戶 ERP 串接回報（2026-12-15、12-16）",
    "status": "open"
   },

@@ -33,5 +33,5 @@ date,question,why_not_found,asked_by,status
 2026-11-17,PayNow /api/Orderapi/ReturnPaymentno 應用 PUT 還是 POST？,711Bulk V2.4 寫 PUT、FamilyBulk V2.4 寫 POST,taiwan-toolkit（官方文件稽核 2026-11-17）,open
 2026-11-17,PayNow 物流測試帳號（testlogistic）如何申請？,物流 API 文件未寫；reference 的 service@paynow.com.tw 無物流文件出處,taiwan-toolkit（官方文件稽核 2026-11-17）,open
 2026-12-15,PAYUNi 2026-09 前開通的商店，舊版獨立建單 API（/logistics/trade、/home_delivery/trade、call_cat、refund、update）是否全部仍可用？,實際客戶回報還能用但尚未實測；官方 2026-09-09 已從文件目錄移除,客戶 ERP 串接回報（2026-12-15）,已解決 2026-12-15（使用者確認可用）
-2026-12-15,順豐 IUOP 台灣本島件的正式產品代碼、路由推送失敗時是否重推、面單網址是否需登入,INT0005 已實測可用（ERP 正式環境 2026-12-16）但順豐尚未正式回覆；token 失效碼已由官方附錄 13 解決（500 Access denied token invalid）；重推規則與面單網址官方文件沒寫,客戶 ERP 串接回報（2026-12-15、12-16）,open
+2026-12-15,順豐 IUOP 台灣本島件的正式產品代碼、路由推送失敗時是否重推,INT0005 已實測可用（ERP 正式環境 2026-12-16）但順豐尚未正式回覆；token 失效碼已由官方附錄 13 解決（500 Access denied token invalid）；建單回的 labelUrl 不需登入已實測（2026-12-16）；重推規則官方文件沒寫,客戶 ERP 串接回報（2026-12-15、12-16）,open
 2026-12-15,嘉里大榮 EDI 各 API 欄位長度不一致以哪個為準；正式環境退件訊息是否與測試環境相同,規格書 V1.0.0 本身不一致；只有測試環境紀錄,客戶 ERP 串接回報（2026-12-15）,open
