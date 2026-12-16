@@ -4478,7 +4478,8 @@
   "fetch": "browser",
   "access": "public",
   "covers": [
-   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+   "taiwan-logistics/references/sf-iuop-logistics-api.md",
+   "taiwan-logistics/references/sf-iuop-fields.md"
   ],
   "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
  },
@@ -4494,7 +4495,8 @@
   "fetch": "browser",
   "access": "public",
   "covers": [
-   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+   "taiwan-logistics/references/sf-iuop-logistics-api.md",
+   "taiwan-logistics/references/sf-iuop-fields.md"
   ],
   "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
  },
@@ -4510,7 +4512,8 @@
   "fetch": "browser",
   "access": "public",
   "covers": [
-   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+   "taiwan-logistics/references/sf-iuop-logistics-api.md",
+   "taiwan-logistics/references/sf-iuop-fields.md"
   ],
   "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
  },
@@ -4526,7 +4529,8 @@
   "fetch": "browser",
   "access": "public",
   "covers": [
-   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+   "taiwan-logistics/references/sf-iuop-logistics-api.md",
+   "taiwan-logistics/references/sf-iuop-fields.md"
   ],
   "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
  },
@@ -4542,7 +4546,8 @@
   "fetch": "browser",
   "access": "public",
   "covers": [
-   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+   "taiwan-logistics/references/sf-iuop-logistics-api.md",
+   "taiwan-logistics/references/sf-iuop-fields.md"
   ],
   "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
  },
@@ -4558,7 +4563,8 @@
   "fetch": "browser",
   "access": "public",
   "covers": [
-   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+   "taiwan-logistics/references/sf-iuop-logistics-api.md",
+   "taiwan-logistics/references/sf-iuop-fields.md"
   ],
   "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
  },
@@ -4590,7 +4596,8 @@
   "fetch": "browser",
   "access": "public",
   "covers": [
-   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+   "taiwan-logistics/references/sf-iuop-logistics-api.md",
+   "taiwan-logistics/references/sf-iuop-fields.md"
   ],
   "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
  },
@@ -4606,9 +4613,176 @@
   "fetch": "browser",
   "access": "public",
   "covers": [
-   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+   "taiwan-logistics/references/sf-iuop-logistics-api.md",
+   "taiwan-logistics/references/sf-iuop-fields.md"
   ],
   "notes": "Vue 單頁應用，curl 只拿到殼，要用瀏覽器渲染（2026-12-15 Playwright 核對過內容）"
+ },
+ {
+  "id": "sf-iuop-product-code",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：附錄 2 國際件產品映射碼",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=61",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md",
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
+ },
+ {
+  "id": "sf-iuop-domestic-product-code",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：附錄 3 海外本地件產品映射碼（不含台灣）",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=201",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md",
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
+ },
+ {
+  "id": "sf-iuop-value-added",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：附錄 6 增值服務聲明",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=64",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
+ },
+ {
+  "id": "sf-iuop-response-code",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：附錄 13 響應碼",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=72",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md",
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
+ },
+ {
+  "id": "sf-iuop-localization",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：附錄 16 本地化參數",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=229",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
+ },
+ {
+  "id": "sf-iuop-token",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：Access Token 接口",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=DOC&secondMenu=75",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md",
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
+ },
+ {
+  "id": "sf-iuop-common-errors",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：國際快遞常見異常響應",
+  "url": "https://openapi-portal.sf.global/question?secondMenu=169",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md",
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
+ },
+ {
+  "id": "sf-iuop-related-api",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：關聯 API 指引（GTS_QUERY_TRACK 開通）",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=GUIDE&secondMenu=181",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
+ },
+ {
+  "id": "sf-iuop-async-print",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：異步打印面單",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=89",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md",
+   "taiwan-logistics/references/sf-iuop-logistics-api.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
+ },
+ {
+  "id": "sf-iuop-async-print-result",
+  "provider": "sf_express",
+  "skills": [
+   "logistics"
+  ],
+  "title": "順豐國際開放平台：異步打印面單結果查詢",
+  "url": "https://openapi-portal.sf.global/document?firstMenu=API&secondMenu=90",
+  "format": "html",
+  "fetch": "browser",
+  "access": "public",
+  "covers": [
+   "taiwan-logistics/references/sf-iuop-fields.md"
+  ],
+  "notes": "Vue 單頁應用，要用瀏覽器渲染；內容也可從免登入接口 /openapi/console/noLogin/online/doc/<id>/zh-CN 取得（2026-12-16 核對）"
  },
  {
   "id": "lalamove-api-examples",

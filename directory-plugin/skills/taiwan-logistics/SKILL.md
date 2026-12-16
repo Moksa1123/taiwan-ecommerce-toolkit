@@ -80,7 +80,7 @@ After the data, read the provider's reference for flows, encryption and field de
 | ezShip 台灣便利配 | `references/ezship-logistics-api.md` |
 | HCT 新竹物流 (direct) | `references/hct-logistics-api.md` |
 | Kerry TJ 嘉里大榮 EDI (contract) | `references/kerrytj-edi-api.md` |
-| SF Express 順豐 IUOP (contract) | `references/sf-iuop-logistics-api.md` |
+| SF Express 順豐 IUOP (contract) | `references/sf-iuop-logistics-api.md`; field/code tables `references/sf-iuop-fields.md` |
 | Lalamove | `references/lalamove-logistics-api.md` |
 | pandago and on-demand overview | `references/ondemand-delivery.md` |
 | Carriers without a public API | `references/carrier-direct-access.md` |
