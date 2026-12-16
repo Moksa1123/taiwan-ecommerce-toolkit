@@ -109,7 +109,7 @@
 | 欄位 | 說明 |
 |---|---|
 | `customerOrderNo`、`sfWaybillNo` | 訂單號、運單號 |
-| `labelUrl` | 運單列印網址 |
+| `labelUrl` | 運單列印網址；直接下載就是 PDF，沙盒、正式都拿得到（實測，ERP 2026-12-16）。沙盒的主機是 `iuop-uat.sit.sf-express.com:9000`（官方範例也是；實測，沙盒 2026-12-16） |
 | `invoiceUrl`、`identityUploadUrl`、`customsDeclarationUrl` | 發票列印、證件上傳、線上申報（跨境用） |
 | `childWaybillNoList`、`childInfoList` | 子單（子母件才有） |
 | `routeLabelInfoList` | `destRouteLabel`（路由標籤）、`twoDimensionCode`、`codingMapping`；建單帶 `isReturnRouteLabel=1` 才回 |
@@ -143,6 +143,8 @@
 - `printWaybillNoDtoList` 每筆：`sfWaybillNo`、`isPrintSubParent`（0 否、1 印全部子母單；非子母單傳 1）、`singlePrintWaybillNoList`（`isPrintSubParent=0` 時必填）。
 - `labelModeSize`：0＝100×210、1＝100×150（運單預設）、2／5／7／8＝100×45（BBD、參考編號用）。
 - 實測：PDF 每頁一張，100×150 mm（MediaBox 284×426 pt）（ERP 沙盒 2026-12-16）。一般 A4 印表機要縮放，熱感標籤機選 100×150 紙（推論）。
+- **建單回應已帶 `labelUrl`**，直接下載就是 PDF，一般不必另外取面單（實測，ERP 沙盒＋正式 2026-12-16）。
+- 非同步列印實測（沙盒 2026-12-16）：查結果時處理中回 `302028`；兩次查詢間隔不到約 60 秒回 `302027`（太頻繁）；送出後約 2 分鐘才拿到網址；沙盒拿到的網址（`ibu-print.sit.sf-express.com`）下載回 404 HTML 而不是 PDF，正式環境未驗證。
 
 ## 5. 代碼
 
