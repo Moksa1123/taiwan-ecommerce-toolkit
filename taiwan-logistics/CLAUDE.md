@@ -45,6 +45,7 @@ taiwan-logistics/                   # Source of Truth
 │   ├── hct-logistics-api.md        # HCT 直連 carrier API
 │   ├── kerrytj-edi-api.md          # 嘉里大榮 EDI（簽約機密規格，只收重點）
 │   ├── sf-iuop-logistics-api.md    # 順豐國際開放平台 IUOP（台灣件）
+│   ├── sf-iuop-fields.md           # 順豐 IUOP 欄位與代碼表（官方＋實測）
 │   ├── lalamove-logistics-api.md
 │   ├── ondemand-delivery.md
 │   └── carrier-direct-access.md    # 無公開 API 的物流業者
