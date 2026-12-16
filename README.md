@@ -106,7 +106,7 @@ Other AI coding tools, or one skill only (npx with a pinned version):
 ```bash
 npx taiwan-invoice-skill@2.9.14 init     # e-invoice
 npx taiwan-payment-skill@1.5.19 init     # payment
-npx taiwan-logistics-skill@1.4.16 init   # logistics
+npx taiwan-logistics-skill@1.4.17 init   # logistics
 ```
 
 Manual copy: put a skill folder where your assistant loads skills, e.g. `cp -r taiwan-payment ~/.claude/skills/`.
