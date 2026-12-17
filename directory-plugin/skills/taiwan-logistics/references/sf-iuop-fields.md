@@ -41,7 +41,7 @@
 | `parcelTotalLength`／`Width`／`Height`、`parcelVolumeUnit` | Decimal／String | N | 尺寸，台灣用 CM |
 | `declaredCurrency` | String(10) | Y | 申報幣別，台灣件 `TWD`（推論；官方範例有 TWD） |
 | `declaredValue` | — | — | **已下線**，申報價值改以 `parcelInfoList` 的 `amount × quantity` 為準 |
-| `pickupType` | String(2) | N | 0 服務點自寄或自行聯繫收派員、1 上門收件 |
+| `pickupType` | String(2) | N | 0 服務點自寄或自行聯繫收派員、1 上門收件；帶 1 時收派員可在現場列印面單，不必自己印，但一次取件數十到上百票時業務不建議（現場太慢）（順豐業務回信 2026-12-17，未實測） |
 | `pickupAppointTime`／`pickupAppointTimeZone` | String | 條件 | `pickupType=1` 時必填，格式 `yyyy-MM-dd HH:mm` |
 | `remark` | String(200) | N | 運單備註 |
 | `paymentInfo` | 物件 | Y | 見 2.2 |
@@ -143,6 +143,7 @@
 - `printWaybillNoDtoList` 每筆：`sfWaybillNo`、`isPrintSubParent`（0 否、1 印全部子母單；非子母單傳 1）、`singlePrintWaybillNoList`（`isPrintSubParent=0` 時必填）。
 - `labelModeSize`：0＝100×210、1＝100×150（運單預設）、2／5／7／8＝100×45（BBD、參考編號用）。
 - 實測：PDF 每頁一張，100×150 mm（MediaBox 284×426 pt）（ERP 沙盒 2026-12-16）。一般 A4 印表機要縮放，熱感標籤機選 100×150 紙（推論）。
+- 不想自己印：建單帶 `pickupType=1`，收派員上門時現場列印；大量取件不建議（順豐業務回信 2026-12-17，未實測）。
 - **建單回應已帶 `labelUrl`**，直接下載就是 PDF，一般不必另外取面單（實測，ERP 沙盒＋正式 2026-12-16）。
 - 非同步列印實測（沙盒 2026-12-16）：查結果時處理中回 `302028`；兩次查詢間隔不到約 60 秒回 `302027`（太頻繁）；送出後約 2 分鐘才拿到網址；沙盒拿到的網址（`ibu-print.sit.sf-express.com`）下載回 404 HTML 而不是 PDF，正式環境未驗證。
 
@@ -272,9 +273,10 @@ body：JSON 陣列，一次最多 20 筆；同一次可能混不同運單，而�
 
 接收端建議：
 - 測試 key 簽的只記錄、回成功，不寫入貨況；正式 key 簽的才套用；聯調結束就移除測試 key（推論，客戶 ERP 採用）。
-- 自測時用正確簽章、測試 key 簽章、錯誤簽章各打一次自己的接收端，確認三種結果分得開（客戶 ERP 2026-12-16 在自己的接收端這樣測過；順豐那邊的推送**尚未聯調**，第一筆真實推送還沒驗證）。
+- 自測時用正確簽章、測試 key 簽章、錯誤簽章各打一次自己的接收端，確認三種結果分得開（客戶 ERP 2026-12-16 在自己的接收端這樣測過）。
+- 聯調實測：順豐從測試環境推一筆（測試環境運單號、測試 key 簽章），客戶 ERP 接收端驗簽通過、回 200（實測 2026-12-17）。正式環境的第一筆真實貨況推送還沒驗證。
 
-**沒回成功時順豐會不會重推、重推幾次：官方文件沒寫，待順豐確認。**
+**重推**：接收端沒回成功時，順豐每 10 分鐘重推一次，最多 6 次（官方文件沒寫；順豐業務回信 2026-12-17）。接收端要能處理重複推送，用 `trackUniqueId` 去重（推論）。
 
 ### 6.3 路由操作碼 opCode 全表（附錄 14，secondMenu=132）
 
