@@ -43,7 +43,7 @@
 ## 基本說明
 
 PayNow（立吉富）為臺灣本土的全方位電商金流／物流／發票整合服務商。傳統版走 `www.paynow.com.tw`，現代版 REST API 走 `api.paynow.com.tw`（測試 `sandboxapi.paynow.com.tw`）。
-`paynow-co.github.io/paynow-guideline` 與 `owlting.github.io/paynow-guideline` 是同一份舊版 Docusaurus 文件的兩個鏡像（2026-11-17 皆可連線、PDF 連結相同），主要文件站為 `docs.paynow.com.tw/developer/`。
+舊版 Docusaurus 文件在 `paynow-co.github.io/paynow-guideline`（原本的鏡像 `owlting.github.io/paynow-guideline` 2026-12 起改為「PayNow 文件已搬遷」轉址頁），主要文件站為 `docs.paynow.com.tw/developer/`。
 
 ### 服務範疇
 
@@ -1742,7 +1742,7 @@ PayNow 傳統版使用首字母區分模組：
 - **開發者文件**：https://docs.paynow.com.tw/developer/（現代版 apidoc、背景資訊、傳統版 apipdf）
 - **Component SDK 文件**：https://docs.paynow.com.tw/component/
 - **現代版 API**：https://api.paynow.com.tw（測試 https://sandboxapi.paynow.com.tw）
-- **傳統版 PDF 下載頁**：https://paynow-co.github.io/paynow-guideline/docs/api-reference/（同內容鏡像 owlting.github.io/paynow-guideline）；
+- **傳統版 PDF 下載頁**：https://paynow-co.github.io/paynow-guideline/docs/api-reference/（舊鏡像 owlting.github.io/paynow-guideline 已改為轉址頁）；
   PDF 本體在 `https://paynow-public.s3.ap-northeast-1.amazonaws.com/docs/`（技術文件 FV1.7.1.1、RefundAPI FV1.6、DoubleCheck FV1.1、ApplePay v1.0.5）
 - **測試平台**：https://test.paynow.com.tw
 - **正式平台**：https://www.paynow.com.tw

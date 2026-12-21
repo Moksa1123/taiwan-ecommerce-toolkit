@@ -18,7 +18,7 @@
    "mof_endpoint": "不可開立(僅查驗)",
    "required_fields": "MerchantID,RelateNumber,Items,SalesAmount",
    "notes": "B2C/B2B 端點不同(ECPay) ezPay統一端點以Category=B2B區分 PayNow JWT認證 | 歐付寶 O'Pay 路徑與綠界相同僅換網域;紅陽 SunPay B2C 與 B2B 為兩支獨立端點;財政部 MOF 不可開立僅供查驗",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -36,7 +36,7 @@
    "mof_endpoint": "不可開立(僅查驗)",
    "required_fields": "InvoiceNo,InvoiceDate,Reason",
    "notes": "SmilePay 需帶 CancelReason | 紅陽 SunPay 作廢原因 cancelReason 限 20 碼",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -54,7 +54,7 @@
    "mof_endpoint": "不可開立(僅查驗)",
    "required_fields": "InvoiceNo,AllowanceAmount,Items",
    "notes": "折讓金額不可超過發票金額 | 紅陽 SunPay 折讓的 unitPrice 帶含稅金額會導致申報無法扣抵營業稅",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -72,7 +72,7 @@
    "mof_endpoint": "不可開立(僅查驗)",
    "required_fields": "AllowanceNo,Reason",
    "notes": "ezPay 此端點為 camelCase",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -90,7 +90,7 @@
    "mof_endpoint": "查詢發票開立情形",
    "required_fields": "RelateNumber|InvoiceNo",
    "notes": "ECPay用RelateNumber 其他用InvoiceNo PayNow 用 GET /api/invoices（InvoiceNumber 或 OrderNo）",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -198,7 +198,7 @@
    "mof_endpoint": "N/A",
    "required_fields": "merchantId,quantity",
    "notes": "PayNow 專屬 POS 流程 | 歐付寶 O'Pay 支援自動分段供多台 POS;紅陽 SunPay 離線發票的號碼與隨機碼由商店自行帶入",
-   "doc_url": "https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },

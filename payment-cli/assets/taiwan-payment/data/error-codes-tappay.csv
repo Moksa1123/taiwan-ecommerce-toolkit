@@ -113,7 +113,7 @@ tappay,88014,,Total amount couldn’t be displayed if there is only pending item
 tappay,88015,,isAmountPending must be true if the amount of payment item is pending.,sdk,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
 tappay,88016,,paymentItem amount could’t not be 0.00,sdk,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
 tappay,2,,End of list,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
-tappay,4,,IP mismatch,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
+tappay,4,,IP mismatch,api,error,IPv4、IPv6 來源都會檢查，到 Portal 的 Backend APIs Allowed IP 設定加入伺服器 IP（2026-12 官方補充）；見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
 tappay,43,,Card unauthorized access,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
 tappay,61,,Merchant not found or removed,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
 tappay,66,,Not a line pay merchant,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
@@ -177,6 +177,11 @@ tappay,548,,Invalid arguments : filters > merchant_id,api,error,見 TapPay Docs�
 tappay,549,,Invalid arguments : filters > record_status,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
 tappay,550,,Invalid arguments : order_by > attribute,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
 tappay,551,,Invalid arguments : order_by > is_descending,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
+tappay,552,,Invalid arguments : filters > tip_amount > upper_limit,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-12-21,官方文件
+tappay,553,,Invalid arguments : filters > tip_amount > lower_limit,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-12-21,官方文件
+tappay,554,,Out of range : filters > tip_amount > upper_limit,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-12-21,官方文件
+tappay,555,,Out of range : filters > tip_amount > lower_limit,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-12-21,官方文件
+tappay,556,,filters > tip_amount > lower_limit can’t more than the upper_limit,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-12-21,官方文件
 tappay,559,,Out of range : records_per_page,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
 tappay,560,,Out of range : page,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件
 tappay,561,,Out of range : filters > time > start_time,api,error,見 TapPay Docs「Error」頁（docs.tappaysdk.com/tutorial/en/error.html）；同一代碼在不同 API 意義可能不同,https://docs.tappaysdk.com/,2026-08-08,官方文件

@@ -255,7 +255,7 @@ class PayuniEncryption:
 | `MerTradeNo` | string | ● | 商店訂單編號，長度 25，`[A-Za-z0-9_-]`，10 分鐘內不可重複 |
 | `TradeAmt` | int | ● | 訂單金額（整數），各支付工具上下限見下表 |
 | `Timestamp` | int | ● | `time()`（Unix 秒） |
-| `ProdDesc` | string | ● | 商品說明，長度 550（超出自動截斷），可用半形 `;` 分隔多項 |
+| `ProdDesc` | string | ● | 商品說明，長度 550（超出自動截斷），可用半形 `;` 分隔多項；UPP 搭配黑貓物流時不可含「文件、標單、明信片、郵簡、信函、資料、發票、訴訟文件、公文、身分證明文件、報名表、申請書、帳單、訂單、報價單、繳費單、通知單、保險單、文書」（page 34，2026-12） |
 | `NotifyURL` | string | 否 | 背景通知網址，完整網址，僅限 80 與 443 port |
 | `ReturnURL` | string | 否 | 前景返回網址（Form Post）；交易結果以 NotifyURL 為準 |
 | `UsrMail` | string | 條件 | 消費者信箱；開啟物流時必填，電子發票 `CarrierType=amego` 時必填 |
@@ -270,6 +270,7 @@ class PayuniEncryption:
 | AFTEE | 20～49,999 元 |
 | 超商取貨付款 | 1～20,000 元 |
 | 黑貓宅配到付 | 30～20,000 元 |
+| 分期趣（GoGoPay） | 單期最低 33 元，最高 40,000 元（實際以分期趣審核為準） |
 | icash Pay／LINE Pay／街口支付 | 依各錢包公告 |
 
 ### 回應格式
@@ -340,17 +341,18 @@ POST https://api.payuni.com.tw/api/upp           # 正式
 | `Status` / `Message` | 狀態代碼與說明 |
 | `MerTradeNo` / `TradeNo` / `TradeAmt` | 商店訂單編號／UNi 序號／金額 |
 | `TradeStatus` | `0` 取號成功、`1` 已付款、`2` 付款失敗、`3` 付款取消、`8` 訂單待確認 |
-| `PaymentType` | `1` 信用卡、`2` ATM、`3` 超商代碼、`5` 超商取貨付款、`6` 愛金卡、`7` AFTEE、`9` LINE Pay、`10` 宅配到付、`11` 街口支付 |
+| `PaymentType` | `1` 信用卡、`2` ATM、`3` 超商代碼、`5` 超商取貨付款、`6` 愛金卡、`7` AFTEE、`9` LINE Pay、`10` 宅配到付、`11` 街口支付、`13` 分期趣 |
 | `Gateway` | 固定 `2`（UPP） |
-| 信用卡 | `Card6No`、`Card4No`、`CardInst`、`FirstAmt`、`EachAmt`、`ResCode`、`AuthCode`、`AuthBank`、`AuthType`（`1` 一次、`2` 分期、`4` Apple Pay、`5` Google Pay、`6` Samsung Pay、`7` 銀聯；`8` 見 Click to Pay 說明）、`AuthDay`、`AuthTime`、`CreditHash`、`CreditLife`、`CardBank`、`CoBrandCode` |
+| 信用卡 | `Card6No`、`Card4No`、`CardInst`、`FirstAmt`、`EachAmt`、`ResCode`、`AuthCode`、`AuthBank`、`AuthType`（`1` 一次、`2` 分期、`4` Apple Pay、`5` Google Pay、`6` Samsung Pay、`7` 銀聯、`8` Click to Pay）、`AuthDay`、`AuthTime`、`CreditHash`、`CreditLife`、`CardBank`、`CoBrandCode` |
 | ATM | `BankType`、`PayNo`、`PaySet`、`ExpireDate`（`YYYY-MM-DD HH:II:SS`） |
 | 超商代碼 | `Store`、`PayNo`、`ExpireDate` |
+| 分期趣（`PaymentType=13`） | `ProjectCode`、`GoGoPayInst`、`GoGoPayPeriodAmount`（每期金額）、`TotalAmountWithInterest`（消費者預計支付總額含利息，僅供參考）、`OrderExpirationTime`、`OrderCreateTime`、`OrderUrlToken`（審核頁網址）、`StatusCode`；見[分期趣](#分期趣-gogopay) |
 
 `UNKNOWN`：60 秒未收到銀行回應；之後有結果會 Notify，或 15 分鐘後以交易查詢確認。
 
 ### 支援的付款方式
 
-信用卡（一次付清、分期 3/6/9/12/18/24/30 期、銀聯）、Apple Pay、Google Pay、Samsung Pay、Click to Pay、ATM 虛擬帳號（僅一次性帳號）、超商代碼、icash Pay、AFTEE、LINE Pay、街口支付、超商取貨付款、黑貓宅配到付。
+信用卡（一次付清、分期 3/6/9/12/18/24/30 期、銀聯）、Apple Pay、Google Pay、Samsung Pay、Click to Pay、ATM 虛擬帳號（僅一次性帳號）、超商代碼、icash Pay、AFTEE、分期趣、LINE Pay、街口支付、超商取貨付款、黑貓宅配到付。
 信用卡紅利折抵已於 2025-09-01 下架。
 
 ### PHP 範例
@@ -515,7 +517,7 @@ POST /api/cvs             # Version 1.3
 | 支付 | 路徑 | Version | 主要回應欄位 | 錯誤代碼 page |
 |------|------|---------|-------------|------|
 | LINE Pay（page 326） | `linepay` | `1.2` | `TradeStatus`（`0` 建立、`1` 成功、`2` 失敗）、`PaymentType=9`、`PayNo`、`MethodCode`（`BALANCE`/`CREDIT_CARD`/`POINT`）、`QRToken`（導頁網址）、`QRExpiredTime` | 325 |
-| AFTEE（page 350） | `aftee_direct` | `1.1` | `Status`：`SUCCESS` 付款成功、`OK` 審核通過（不代表付款成功）、`UNAPPROVED` 待確認；可帶 `BuyerHash`、`CustName`、`PhoneNo`、`ItemName` 等 | 81 |
+| AFTEE（page 350；2026-12-16 修改記錄：新增 `UserNo` 付款人識別碼，並補運費、折扣、點數、優惠券的金額檢核說明，本 reference 未逐欄收錄） | `aftee_direct` | `1.1` | `Status`：`SUCCESS` 付款成功、`OK` 審核通過（不代表付款成功）、`UNAPPROVED` 待確認；可帶 `BuyerHash`、`CustName`、`PhoneNo`、`ItemName` 等 | 81 |
 | 街口支付（page 386） | `jkopay` | `1.1` | `TradeStatus`（`0`/`1`/`2`）、`PaymentType=11`、`JKoTradeNo`、`JKoStrCupAmt`、`JKoChannel`（`account`/`bank`/`creditcard`） | 387 |
 
 愛金卡（icash Pay）沒有幕後建立 API，經 UPP（`ICash=1`）付款；退款見下節。
@@ -583,6 +585,7 @@ POST /api/trade/query     # Version 2.0（1.0 仍可用）
 | `9` | LINE Pay |
 | `10` | 宅配到付 |
 | `11` | 街口支付 |
+| `13` | 分期趣（GoGoPay） |
 
 #### CloseStatus 請款狀態（信用卡）
 
@@ -594,7 +597,8 @@ POST /api/trade/query     # Version 2.0（1.0 仍可用）
 | `7` | 請款處理中 |
 | `9` | 未申請 |
 
-`AuthType`：`1` 一次、`2` 分期、`3` 紅利（2025-09-01 起不支援）、`4` Apple Pay、`5` Google Pay、`6` Samsung Pay、`7` 銀聯；`8` 見 Click to Pay 說明。
+`AuthType`：`1` 一次、`2` 分期、`3` 紅利（2025-09-01 起不支援）、`4` Apple Pay、`5` Google Pay、`6` Samsung Pay、`7` 銀聯、`8` Click to Pay。
+分期趣（`PaymentType=13`，page 164）另回 `Channel`／`PayChannel`（固定 `GoGoPay`）、`GoGoPayInst`、`StatusCode`、`GoGoPayPeriodAmount`、`TotalAmountWithInterest`、`OrderCreateTime`、`CloseStatus`（`9` 未申請、`4` 請款申請中、`1` 請款成功、`3` 請款失敗）、`RefundType`（`1` 未申請、`4` 退款申請中、`2` 退款成功、`3` 退款失敗）。注意代碼意義與信用卡不同。
 `RefundStatus`（信用卡）：`1` 退款申請中、`2` 退款成功、`3` 退款取消、`8` 退款處理中；只提供最後一筆退款紀錄。
 
 ### PHP 範例
@@ -903,15 +907,35 @@ UPP 以「付款方式名稱 = 1」的旗標啟用付款方式（例如 `Credit=
 | `LinePay` | LINE Pay |
 | `JKoPay` | 街口支付 |
 | `Ship` | 超商取貨付款（搭配物流參數） |
+| `ClickToPay` | Click to Pay（Mastercard、Visa） |
+| `GoGoPay` | 分期趣；啟用時 `ProjectCode`、`GoGoPayInst` 必填 |
 
 信用卡紅利（`CreditRed`）已於 2025-09-01 下架，官方 page 34 已不列此欄（官方外掛 1.2.9 的 `$paymentArr` 仍保留）。
 
-#### Click to Pay（API 文件已撤下）
+#### Click to Pay
 
-- 官網介紹頁仍提供 Click to Pay，目前支援 Mastercard 與 Visa。
-- API 文件 2026-11-18 曾加入 UPP 參數 `ClickToPay=1` 與 `AuthType=8`（page 34、164、172、53），2026-11-24 全部移除，修改記錄（page 25）的該筆也刪除。
-- 實測（測試環境，2026-11-24，只開到付款頁未付款）：文件撤下後 UPP 仍接受 `ClickToPay=1`。與 `Credit=1` 併用時付款頁多一個「Click to Pay（Mastercard、VISA）」選項；只帶 `ClickToPay=1` 也不會被擋，付款頁只剩 Click to Pay。em925 正式環境 2026-11-19 也有成功交易。
-- 未驗證：付款完成後回傳是否為 `AuthType=8`（測試環境的測試卡回「此卡片不支援此ClickToPay交易」，手動輸入卡號回「模擬環境不提供此功能服務」）；商店需先由 PAYUNi 開通。
-- 參數目前可用但已不在官方文件，PAYUNi 可能再調整；處理回傳時對未列出的 `AuthType` 值要能容錯，不要當成錯誤。上線前向 PAYUNi 確認。
+- UPP 帶 `ClickToPay=1`（未帶任何支付工具旗標時依商店後台預設）；付款完成回 `AuthType=8`（交易查詢 page 164、UPP 回應 page 34）。目前支援 Mastercard 與 Visa，商店需先由 PAYUNi 開通。
+- 文件沿革：2026-11-18 加入，2026-11-24 曾全部撤下，2026-12 重新公布（修改記錄 page 25 的 11-18 那筆也恢復）。
+- 實測（測試環境，2026-11-24，只開到付款頁未付款）：與 `Credit=1` 併用時付款頁多一個「Click to Pay（Mastercard、VISA）」選項；只帶 `ClickToPay=1` 時付款頁只剩 Click to Pay。em925 正式環境 2026-11-19 有成功交易。測試環境的測試卡回「此卡片不支援此ClickToPay交易」，無法在測試環境走完付款。
 
-來源：https://www.payuni.com.tw/click-to-pay 、https://docs.payuni.com.tw/web/#/7/34 、https://docs.payuni.com.tw/web/#/7/25 （查證 2026-11-24）
+來源：https://www.payuni.com.tw/click-to-pay 、https://docs.payuni.com.tw/web/#/7/34 、https://docs.payuni.com.tw/web/#/7/25 （查證 2026-12-21）
+
+#### 分期趣 GoGoPay
+
+2026-12-02 加入（修改記錄 page 25）。需透過 PAYUNi 申請開通。
+
+| UPP 參數 | 說明 |
+|---|---|
+| `GoGoPay` | `1` 啟用 |
+| `ProjectCode` | 啟用時必填，手續費負擔：`1` 商店、`2` 商店與消費者分擔、`3` 消費者 100% |
+| `GoGoPayInst` | 啟用時必填，期數，可多組（如 `1,3,6,9,12,18,24,30,36,48`）；`ProjectCode=3` 時以上游設定為準，傳入值無效 |
+
+流程：建立訂單 → UPP 回 `Message=(GoGoPay)建立成功`、`OrderUrlToken` → 商店引導消費者到該網址申辦審核（超過 `OrderExpirationTime` 失效、分期趣主動取消）→ 審核通過即核准 → 消費者當下不付款，商店請款或出貨後消費者收到繳費通知，到超商或 ATM 繳款。
+
+`StatusCode`：`000` 已建立、`200` 核准、`130` 待客戶補件、`901` 分期趣取消、`902` 審核未通過、`903` 特店取消。
+
+測試環境要模擬核准：登入測試區，在交易動態明細按「模擬核准」。請退款另有「交易請退款（分期趣 | GoGoPay）」Ver1.0（page 535），本 reference 未收錄欄位。
+
+錯誤代碼：`UPP02122`～`UPP02127`（開關、ProjectCode、GoGoPayInst 格式與金額不可用）、`UPP03047`（期數錯誤），見 `data/error-codes-payuni-1.csv`。
+
+來源：https://docs.payuni.com.tw/web/#/7/34 、/7/164 、/7/170 、/7/44 （查證 2026-12-21）

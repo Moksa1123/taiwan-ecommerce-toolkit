@@ -22,7 +22,7 @@
    "settlement_days": "2-3",
    "fee_type": "percentage",
    "notes": "一次付清",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://www.opay.tw/Content/files/O_Pay_011.pdf https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/ https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://www.opay.tw/Content/files/O_Pay_011.pdf https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/ https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -44,7 +44,7 @@
    "settlement_days": "依期數",
    "fee_type": "percentage",
    "notes": "ECPay 3/6/12/18/24 期（閘道商另 5/8/9/10；永豐 30 期 30N 已於 2026-11-02 自官方文件移除，/2870、/35196）；O'Pay CreditInstallment 3/6/12/18/24 期（O_Pay_011 p.18）；NewebPay 輸入用 InstFlag(值=1或3,6,12)，回傳通知 PaymentType=INST",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://www.opay.tw/Content/files/O_Pay_011.pdf https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/ https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://www.opay.tw/Content/files/O_Pay_011.pdf https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/ https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -176,7 +176,7 @@
    "settlement_days": "1-3",
    "fee_type": "fixed",
    "notes": "產生繳費帳號",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://www.opay.tw/Content/files/O_Pay_011.pdf https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/ https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://www.opay.tw/Content/files/O_Pay_011.pdf https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/ https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -198,7 +198,7 @@
    "settlement_days": "1-3",
    "fee_type": "fixed",
    "notes": "至超商繳費；SmilePay 細分 ibon/FamiPort",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://www.opay.tw/Content/files/O_Pay_011.pdf https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/ https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://www.opay.tw/Content/files/O_Pay_011.pdf https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/ https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -242,7 +242,7 @@
    "settlement_days": "2-3",
    "fee_type": "percentage",
    "notes": "PayNow 現代版 ApplePay + ApplePayDeferred (延遲扣款)；session 端點 v2 請求、v1 確認",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://owlting.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://www.sunpay.com.tw/developers/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -264,7 +264,7 @@
    "settlement_days": "2-3",
    "fee_type": "percentage",
    "notes": "PayNow 現代版獨家；先授權後扣款",
-   "doc_url": "https://owlting.github.io/paynow-guideline/docs/api-reference/",
+   "doc_url": "https://paynow-co.github.io/paynow-guideline/docs/api-reference/",
    "retrieved_on": "2026-08-08",
    "trust": "官方文件"
   },
@@ -318,7 +318,7 @@
    "method_en": "Click to Pay",
    "ecpay_code": "",
    "newebpay_code": "",
-   "payuni_code": "",
+   "payuni_code": "ClickToPay",
    "opay_code": "",
    "smilepay_code": "",
    "pchomepay_code": "",
@@ -329,9 +329,9 @@
    "max_amount": "",
    "settlement_days": "",
    "fee_type": "",
-   "notes": "EMVCo 線上快速結帳；PAYUNi 官網提供（目前支援 Mastercard、Visa），API 文件 2026-11-24 已移除 ClickToPay 參數與 AuthType=8，但測試環境實測 UPP 仍接受 ClickToPay=1，上線前向 PAYUNi 確認",
+   "notes": "EMVCo 線上快速結帳；PAYUNi UPP 帶 ClickToPay=1，回傳 AuthType=8（目前支援 Mastercard、Visa；2026-11-24 文件曾撤下，2026-11-18 的修改記錄於 2026-12 重新公布）；商店需先由 PAYUNi 開通",
    "doc_url": "https://www.payuni.com.tw/click-to-pay https://docs.payuni.com.tw/web/#/7/34",
-   "retrieved_on": "2026-11-24",
+   "retrieved_on": "2026-12-21",
    "trust": "官方文件"
   },
   {
@@ -352,7 +352,7 @@
    "settlement_days": "2-3",
    "fee_type": "percentage",
    "notes": "NewebPay 直送 LINEPAY；PAYUNi 直送 LinePay；PayNow 現代版分線上/線下；ECPay DigitalPayment 不含（官方僅 Jkopay、iPASS）",
-   "doc_url": "https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://owlting.github.io/paynow-guideline/docs/api-reference/",
+   "doc_url": "https://www.newebpay.com/website/Page/download_file?name=%E7%B7%9A%E4%B8%8A%E4%BA%A4%E6%98%93%E2%94%80%E5%B9%95%E5%89%8D%E6%94%AF%E4%BB%98%E6%8A%80%E8%A1%93%E4%B8%B2%E6%8E%A5%E6%89%8B%E5%86%8A_NDNF-1.2.6.pdf https://docs.payuni.com.tw/ https://paynow-co.github.io/paynow-guideline/docs/api-reference/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -374,7 +374,7 @@
    "settlement_days": "2-3",
    "fee_type": "percentage",
    "notes": "PayNow 現代版獨家",
-   "doc_url": "https://owlting.github.io/paynow-guideline/docs/api-reference/",
+   "doc_url": "https://paynow-co.github.io/paynow-guideline/docs/api-reference/",
    "retrieved_on": "2026-08-08",
    "trust": "官方文件"
   },
@@ -927,6 +927,28 @@
    "doc_url": "",
    "retrieved_on": "",
    "trust": "推論"
+  },
+  {
+   "method_code": "gogopay",
+   "method_zh": "分期趣",
+   "method_en": "GoGoPay",
+   "ecpay_code": "",
+   "newebpay_code": "",
+   "payuni_code": "GoGoPay",
+   "opay_code": "",
+   "smilepay_code": "",
+   "pchomepay_code": "",
+   "ezpay_code": "",
+   "paynow_code": "",
+   "sunpay_code": "",
+   "min_amount": "",
+   "max_amount": "40000",
+   "settlement_days": "依方案",
+   "fee_type": "percentage",
+   "notes": "PAYUNi UPP 帶 GoGoPay=1＋ProjectCode（手續費負擔 1 商店／2 分擔／3 消費者）＋GoGoPayInst（期數）；回傳 PaymentType=13，消費者到 OrderUrlToken 審核，商店請款或出貨後收繳費通知、於超商或 ATM 繳款；金額單期最低 33 元、最高 40,000 元，實際以分期趣審核為準（page 170）；需透過 PAYUNi 申請開通",
+   "doc_url": "https://docs.payuni.com.tw/web/#/7/34",
+   "retrieved_on": "2026-12-21",
+   "trust": "官方文件"
   }
  ]
 }

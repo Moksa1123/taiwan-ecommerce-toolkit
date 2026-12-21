@@ -230,6 +230,8 @@ function decryptData(encryptedData, hashKey, hashIV) {
 
 綠界稅額算法：一般發票 `(發票金額 / 1.05) × 0.05` 四捨五入；混稅發票以應稅品項小計總和計算（/7896）。
 
+載具建議（/7896，2026-12 新增）：結帳頁預設選項建議設為手機條碼（`CarrierType=3`）；綠界電子發票載具（`CarrierType=1`）作為消費者沒有手機條碼時的備選，選它時要加註提醒消費者到財政部平台做載具歸戶，以保障中獎兌領權益。只有綠界載具的發票中獎後可在 ibon 列印領取。
+
 #### 回應
 
 外層：`MerchantID`、`RpHeader.Timestamp`、`TransCode`（`1` 為傳輸成功）、`TransMsg`、`Data`（AES 加密）。

@@ -408,7 +408,7 @@
    "decision_rules": "has_pos=true AND need_logistics=true",
    "anti_patterns": "公開文件稀疏 需申請",
    "use_cases": "門市 POS 金物流發票整合",
-   "doc_url": "https://owlting.github.io/paynow-guideline/",
+   "doc_url": "https://paynow-co.github.io/paynow-guideline/",
    "retrieved_on": "2026-08-08",
    "trust": "推論"
   },

@@ -272,9 +272,9 @@ newebpay,16,請確認匯款帳號,,returning,RetId 貨態代碼，官方分類�
 payuni,91,未處理,,pending,尚未取得出貨單編號,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,92,處理中,,pending,僅超商物流有此貨態；出貨單編號傳送至上游物流服務廠商確認中,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,98,處理中(已接收),,pending,僅超商物流-大宗寄倉有此貨態；已配出貨單編號，待傳送至物流中心,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
-payuni,21,待出貨,,pending,等待商店出貨,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
-payuni,22,物流驗收,,in_transit,僅超商物流有此貨態；物流中心驗收中,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
-payuni,31,配送中,,in_transit,安排出貨中；(超商物流有可能於此貨態階段發生門市關轉，需要重選門市的狀況),物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
+payuni,21,待出貨,,pending,等待商店出貨(僅大宗超商物流),物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-12-21,官方文件
+payuni,22,物流驗收,,in_transit,僅大宗超商物流有此貨態；物流中心驗收中,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-12-21,官方文件
+payuni,31,配送中,,in_transit,安排出貨中；(超商物流有可能於此貨態階段發生門市關轉，需要重選門市的狀況；門市更新後從81變更至31，待超商通知後續貨態更新),物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-12-21,官方文件
 payuni,32,待取貨,,at_store,僅超商物流有此貨態；包裹配達門市(PPS101)；包裹補配達門市(PPS102)；包裹今日23:59後將退回物流中心,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,33,異常訂單,,error,配送過程異常,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,11,已取貨,,picked_up,消費者已取貨,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
@@ -282,9 +282,9 @@ payuni,41,已取消,,cancelled,訂單已被商店取消,物流貨態狀態碼（
 payuni,43,賠償訂單,,error,物流中心/黑貓宅配確認賠償訂單產生,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,44,包裹遺失,,error,超商門市/物流中心將包裹弄丟，經18天協尋後無法找到包裹，後續將走遺失賠償流程,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,46,包裹拋棄,,returned,僅超商物流-店到店有此貨態；賣家未取包裹退回物流中心暫時保管後，商店未於期限內提供宅配收件資料，物流中心依流程將逾期未轉宅配退回包裹拋棄處理。,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
-payuni,51,一般退貨,,returning,退貨便/黑貓退貨,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
+payuni,51,一般退貨,,returning,店到店退貨/退貨便/黑貓退貨,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-12-21,官方文件
 payuni,52,買家未取,,returning,因買家超過取貨期限未取件，產生退貨(取貨期限請以買家實際收到簡訊截止日為準,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
-payuni,53,廠退,,returning,僅超商物流有此貨態；包裹退回物流中心/黑貓集貨所,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
+payuni,53,廠退,,returning,僅超商物流-大宗寄倉有此貨態；包裹退回物流中心/黑貓集貨所,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-12-21,官方文件
 payuni,55,賣家未取,,returning,僅超商物流-店到店有此貨態；買家未取包裹配達退貨門市後，商店未於期限內至退貨門市領取包裹。,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,56,已轉宅配退回,,returning,僅超商物流-店到店有此貨態；商店提供宅配收件資料後，物流中心將賣家未取包裹交付黑貓宅配退回指定收件地址(運費貨到付款)。,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,81,門市關轉,,status,取件/退貨(僅C2C)門市因門市裝修、搬遷、改店號等狀況導致門市暫歇，需要在期限內重新選擇其他可以配達的門市,物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）,https://docs.payuni.com.tw/,2026-08-08,官方文件

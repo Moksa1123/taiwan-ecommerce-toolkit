@@ -253,7 +253,7 @@
           "/api/invoices/pos/invoice-numbers"
         ]
       ],
-      "source": "https://owlting.github.io/paynow-guideline/",
+      "source": "https://paynow-co.github.io/paynow-guideline/",
       "trust": "官方文件"
     }
   ]

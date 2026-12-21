@@ -19,7 +19,7 @@
    "required_b2c": "Y",
    "required_b2b": "Y",
    "notes": "ECPay 10碼 SmilePay 帳號 Amego 統編 ezPay 後綴底線 PayNow 用 Bearer Token",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -38,7 +38,7 @@
    "required_b2c": "Y",
    "required_b2b": "Y",
    "notes": "不可重複 ECPay 50字 SmilePay 50字 Amego 40字 ezPay 30字",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -57,7 +57,7 @@
    "required_b2c": "N",
    "required_b2b": "Y",
    "notes": "8碼數字 無統編填空(ECPay/SmilePay/ezPay)或0000000000(Amego/PayNow)",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -76,7 +76,7 @@
    "required_b2c": "N",
    "required_b2b": "Y",
    "notes": "B2C用Name B2B用CompanyName (SmilePay)",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -95,7 +95,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "多組用分號區隔",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -114,7 +114,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -133,7 +133,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -152,7 +152,7 @@
    "required_b2c": "Y",
    "required_b2b": "Y",
    "notes": "ECPay: 07一般/08特種 SmilePay: 07/08 Amego: 1-4/9 ezPay 用 Category=B2C/B2B",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -171,7 +171,7 @@
    "required_b2c": "Y",
    "required_b2b": "Y",
    "notes": "1應稅 2零稅率 3免稅 9混合",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -190,7 +190,7 @@
    "required_b2c": "Y",
    "required_b2b": "Y",
    "notes": "B2C含稅 B2B未稅",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -209,7 +209,7 @@
    "required_b2c": "N",
    "required_b2b": "Y",
    "notes": "B2C: ECPay 選填由綠界計算 Amego 帶0；B2B需計算",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -228,7 +228,7 @@
    "required_b2c": "N",
    "required_b2b": "Y",
    "notes": "SalesAmount + TaxAmount",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -247,7 +247,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "手機條碼: ECPay=3 SmilePay=3J0002 Amego=3J0002 ezPay=0/1/2",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -266,7 +266,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "手機條碼以/開頭共8碼",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -285,7 +285,7 @@
    "required_b2c": "Y",
    "required_b2b": "N",
    "notes": "ECPay/SmilePay: 0不捐1捐 Amego/ezPay 直接填愛心碼",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -304,7 +304,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "捐贈時必填 3-7碼",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -323,7 +323,7 @@
    "required_b2c": "Y",
    "required_b2b": "N",
    "notes": "ECPay/ezPay 0不列印 1列印 B2B固定1",
-   "doc_url": "https://developers.ecpay.com.tw/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -342,7 +342,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "ECPay B2C 不可指定 B2B InvoiceTime 只收過去6天 SmilePay B2C 48hr B2B 168hr",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -361,7 +361,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "SmilePay/Amego/ezPay/PayNow 專用 HH:MM:SS",
-   "doc_url": "https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -380,7 +380,7 @@
    "required_b2c": "Y",
    "required_b2b": "Y",
    "notes": "ECPay 500字 SmilePay 256字 Amego 256字 ezPay 30字 (字串以 | 分隔多項)",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -399,7 +399,7 @@
    "required_b2c": "Y",
    "required_b2b": "Y",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -418,7 +418,7 @@
    "required_b2c": "Y",
    "required_b2b": "Y",
    "notes": "B2C含稅 B2B未稅",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -437,7 +437,7 @@
    "required_b2c": "Y",
    "required_b2b": "Y",
    "notes": "ItemCount * ItemPrice",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -456,7 +456,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "6字以內",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -475,7 +475,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "ECPay ItemRemark 120字 Amego Remark 120字",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -494,7 +494,7 @@
    "required_b2c": "N",
    "required_b2b": "N",
    "notes": "開立成功後回傳 列印時需要",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://owlting.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.smilepay.net/ https://invoice.amego.tw/api_doc/ https://inv.ezpay.com.tw/Invoice_index/download https://paynow-co.github.io/paynow-guideline/ https://developers.opay.tw/download/document https://www.sunpay.com.tw/developers/ https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   }
