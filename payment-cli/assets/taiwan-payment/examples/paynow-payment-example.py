@@ -514,20 +514,19 @@ class PayNowLegacyService:
     BOOTSTRAP_KEY = 'paynowencryptpaynowcomtw28229955'   # 32 bytes
     BOOTSTRAP_IV = 'encrypt282299550'                    # 16 bytes
 
-    def __init__(self, web_no: str, apicode: str, merchant_password: str,
+    def __init__(self, web_no: str, merchant_password: str,
                  is_production: bool = False) -> None:
         self.web_no = web_no
-        self.apicode = apicode
         self.merchant_password = merchant_password
         self.url = self.LEGACY_PROD_URL if is_production else self.LEGACY_TEST_URL
 
     @staticmethod
     def generate_passcode_request(
-        web_no: str, order_no: str, total_price: int, apicode: str
+        web_no: str, order_no: str, total_price: int, merchant_password: str
     ) -> str:
-        """訂單建立 PassCode = SHA1(WebNo + OrderNo + TotalPrice + apicode)"""
+        """訂單建立 PassCode = SHA1(WebNo + OrderNo + TotalPrice + 商家交易密碼)（技術文件 V1.7.1.1 第 7 頁）"""
         import hashlib as _hashlib
-        raw = f'{web_no}{order_no}{total_price}{apicode}'
+        raw = f'{web_no}{order_no}{total_price}{merchant_password}'
         return _hashlib.sha1(raw.encode('utf-8')).hexdigest().upper()
 
     @staticmethod
@@ -714,7 +713,7 @@ def example_legacy_passcode() -> None:
         web_no='28229955',
         order_no='ORD20260507001',
         total_price=1500,
-        apicode='YOUR_API_CODE',
+        merchant_password='YOUR_MERCHANT_PASSWORD',
     )
     print(f'  PassCode (送出): {passcode[:40]}...')
     timestr = PayNowLegacyService.generate_timestr()
