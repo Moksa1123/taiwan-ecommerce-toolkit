@@ -161,11 +161,20 @@ PayNow 不公開像 ECPay 那樣的固定測試金鑰，所有測試帳號需至
 **訂單建立 (送出時)**：
 
 ```
-PassCode_raw = WebNo + OrderNo + TotalPrice + apicode
+PassCode_raw = WebNo + OrderNo + TotalPrice + 商家交易密碼
 PassCode     = SHA-1(PassCode_raw).hex().upper()
 ```
 
-說明：`apicode` 為 PayNow 後台核發的「API code」（非賣場交易密碼）。串接組合不含任何分隔符號（`+` 僅為文字描述）。
+說明：串接組合不含任何分隔符號（`+` 僅為文字描述）。兩份官方文件寫法不一致：
+
+| 官方文件 | 第 4 段 |
+|---|---|
+| [技術文件 PDF V1.7.1.1](https://paynow-public.s3.ap-northeast-1.amazonaws.com/docs/PayNow+%E6%8A%80%E8%A1%93%E6%96%87%E4%BB%B6+FV1.7.1.1.pdf)（第 7 頁） | 「商家交易密碼」，並註明商家交易碼皆為「賣場網站交易密碼」 |
+| [線上文件「網路商店購物車金流串接」](https://docs.paynow.com.tw/developer/docs/apipdf/cashflow/cashflow-online-shopping-car)（標 V1.7.1.0） | `apicode`（頁內未說明 apicode 是什麼；同頁也註明商家交易碼皆為賣場網站交易密碼） |
+
+本文採版本較新、且附算例的 PDF V1.7.1.1：第 10 頁官方算例 `28229955` + `z00012345` + `500` + 商家交易碼 `9999`
+→ `2FC3805A8BEEC525F2EDF74B75E7FCE83C980856`（可自行驗算）。若測試平台回 PassCode 錯誤，再向 PayNow 確認後台是否另有 API code。
+`apicode` 確定是**物流** API 的參數（見 taiwan-logistics 的 PayNow 物流文件），金流不要混用。
 
 **訂單回傳驗證 (收到回呼時)**：
 
@@ -185,9 +194,9 @@ PassCode2 = SHA-1(PassCode + ReceiverEmail).hex().upper()
 ```python
 import hashlib
 
-def generate_paynow_passcode_request(web_no, order_no, total_price, apicode):
-    """訂單建立 PassCode（送出方向）"""
-    raw = f"{web_no}{order_no}{total_price}{apicode}"
+def generate_paynow_passcode_request(web_no, order_no, total_price, <帳密欄位>):
+    """訂單建立 PassCode（送出方向；技術文件 V1.7.1.1 用商家交易密碼）"""
+    raw = f"{web_no}{order_no}{total_price}{<帳密欄位>}"
     return hashlib.sha1(raw.encode("utf-8")).hexdigest().upper()
 
 
@@ -862,7 +871,7 @@ Content-Type: application/x-www-form-urlencoded
 | 參數 | 類型 | 長度 | 必填 | 說明 |
 |------|------|------|------|------|
 | `WebNo` | string | 10 | ● | 賣家登入帳號 (統編 / 身分證；身分證開頭請大寫) |
-| `PassCode` | string | - | ● | `SHA1(WebNo + OrderNo + TotalPrice + apicode)`，hex upper |
+| `PassCode` | string | - | ● | `SHA1(WebNo + OrderNo + TotalPrice + 商家交易密碼)`，hex upper（線上文件寫 apicode，見上方說明） |
 | `ReceiverName` | string | 20 | ● | 消費者姓名（不可為純數字）|
 | `ReceiverID` | string | 50 | ● | 消費者身分證 / Email / 手機 |
 | `ReceiverTel` | string | 20 | ● | 消費者電話 |
@@ -871,12 +880,12 @@ Content-Type: application/x-www-form-urlencoded
 | `ECPlatform` | string | 100 | ● | EC 平台名稱 |
 | `TotalPrice` | string | - | ● | 整數；最低 30 元，最高 999,999,999 元 |
 | `OrderInfo` | string | 200 | ● | 交易內容（5–200 字元） |
-| `Note1` / `Note2` | string | 200 | ● | 商家自訂備註 |
+| `Note1` / `Note2` | string | 200 | △ | 商家自訂備註，通知時原值帶回（PDF V1.7.1.1 未標必填、線上文件標 Y；建議一律帶，可為空字串） |
 | `PayType` | string | 2 | ● | 付款方式代碼（見下方對照） |
 | `AtmRespost` | string | 1 | 否 | `0` / `1`，是否需要導頁回傳；預設 `0` |
 | `DeadLine` | string | 1 | 否 | 繳款期限（限數字） |
 | `PayEN` | string | 1 | 否 | `0` 中文 / `1` 英文 |
-| `CodeType` | string | 1 | ● if 05 | 代碼繳費類別：`0` ibon / `1` FamiPort / `2` icash |
+| `CodeType` | string | 1 | 05 時帶 | 代碼繳費類別：`0` ibon / `1` FamiPort / `2` icash；未帶預設 `0`（PDF V1.7.1.1） |
 | `EPT` | string | 1 | ● | 固定 `1` |
 
 #### `PayType` 對照表 (傳統版)
@@ -1668,7 +1677,7 @@ PayNow 傳統版使用首字母區分模組：
 **檢查項目**：
 1. **WebNo 是否大寫**：身分證開頭字母請以大寫傳送（例 `A123456789`）
 2. **金額型態**：`TotalPrice` 串接時直接以整數字串拼接（不能含小數點）
-3. **賣場交易密碼 / apicode**：訂單建立時用 `apicode`，回呼驗證用「賣場交易密碼」，兩者不同
+3. **商家交易密碼**：PDF V1.7.1.1 建單與回呼都用「賣場網站交易密碼」（線上文件建單寫 `apicode`，兩份不一致；先用交易密碼，被拒再向 PayNow 確認）
 4. **SHA-1 hex 大小寫**：PayNow 期望大寫 (`hex.upper()`)
 5. **特殊字元**：`OrderNo` 不可為中文
 
