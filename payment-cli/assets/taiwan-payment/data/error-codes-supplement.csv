@@ -1,0 +1,41 @@
+provider,code,message_zh,message_en,category,severity,solution,doc_url,retrieved_on,trust
+smilepay,-3002,DCVC 商家帳號已過期,The DCVC account has expired,auth,error,向速買配確認商家帳號效期或改用有效沙盒／正式帳號（來源：實測：沙盒實測 SPPayment.asp（Dcvc=107））,https://www.smilepay.net/,2026-12-18,實測
+smilepay,-2003,付款方式代碼（Pay_zg）錯誤,Pay_zg Error,validation,error,檢查並帶入有效的 Pay_zg 付款方式代碼（2/3/4/6 等）（來源：taiwan-payment/references/smilepay-payment-api.md:L760）,https://www.smilepay.net/,2026-11-17,實測
+opay,1,交易成功,,result,info,驗證 CheckMacValue 與金額後更新訂單狀態並回傳 1|OK（來源：taiwan-payment/references/opay-payment-api.md:L381）,https://developers.opay.tw/download/document,2026-12-19,官方文件
+shopline,80001,發票通道的 API 憑證無效或有誤,The API credentials for the invoice gateway channel are invalid or incorrect.,auth,error,,https://docs.shoplinepayments.com/appendix/errorCode/,2026-12-19,官方文件
+shopline,80002,發票字軌不足,Insufficient invoice serial number quota (invoice number track is insufficient).,business,error,,https://docs.shoplinepayments.com/appendix/errorCode/,2026-12-19,官方文件
+shopline,80003,發票通道系統錯誤,Invoice gateway system error.,system,error,,https://docs.shoplinepayments.com/appendix/errorCode/,2026-12-19,官方文件
+shopline,80004,email 為空,Invoice email is empty.,validation,error,,https://docs.shoplinepayments.com/appendix/errorCode/,2026-12-19,官方文件
+shopline,80005,載具或捐贈碼不存在,The carrier or donation code is invalid.,validation,error,,https://docs.shoplinepayments.com/appendix/errorCode/,2026-12-19,官方文件
+shopline,1026,不支援瀏覽器,Browser version old,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1027,SDK 內部錯誤,Inner error,system,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1029,SDK 未完成呈現，呼叫了其他 API,Render not finish,api,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1101,載入通路 JS 出錯,Loadding payment method js error,system,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1102,介面回應入參出錯，配置出錯,API request parameter error,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1105,當前環境為非 HTTPS,Https needed,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1106,建立訂單時脫離使用者操作,Payment method instance user action needed,api,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1107,其他建立實例未識別到的錯誤,Paymen tmethod instance other error,api,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1108,初始化 SDK 逾時,Over time,system,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1109,網路錯誤,Network erorr,system,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1111,載入內部 JS 出錯,Loadding inner js error,system,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,4110,建立通道實例失敗,Failed to create PaySession instance,api,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,4111,nextAction 入參出錯,nextAction input parameter error,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,4206,該 API 不支援該付款方式,The API does not support the payment method,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,4207,呈現 dom 不存在,The current transaction requires dom elements,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,4208,SDK 入參出錯,Init data erorr,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,4205,交易異常（交易狀態未知）,Transaction abnormal,system,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1112,顧客輸入錯誤,Incorrect user input,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1100,當前裝置環境不支援該付款方式,Device not support,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,1028,初始化呈現失敗（兜底錯誤碼）,Init error,system,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43000,目前卡的卡組不支援,The scheme of your credit card is not currently supported,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43001,目前卡的發卡銀行不支援,The issuing bank of your credit card is not currently supported,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43002,當前卡的卡類型不支援,The type of your credit card is not currently supported,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43003,目前卡片的發卡國家不支援,The issuing country of your credit card is not currently supported,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43004,當前卡的卡等級不支援,The category of your credit card is not currently supported,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43005,目前卡片的卡片系列不支援(即卡bin不支援),The series of your credit card is not currently supported,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43006,目前分期期數不支援,The period of installments is not supported,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43007,暫不支援該付款方式（目前特店ID不支援）,This payment method is not currently supported (current merchant ID is not supported),validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43008,暫不支援此金額進行交易,This amount of transactions is not currently supported,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43009,目前付款方式正在維護中,The payment method is under maintenance,system,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43010,身分資訊核驗異常,Please enter a valid Number,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+shopline,43011,超出身分資訊核驗次數,"The identity information has been wrong 3 times today, please try again tomorrow",validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件

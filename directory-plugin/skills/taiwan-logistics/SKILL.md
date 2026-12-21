@@ -58,8 +58,8 @@ key column (code, field name, operation), and cite `doc_url` in the answer.
 | `data/pending.json` | 36 | — | `date`, `question`, `why_not_found`, `asked_by`, `status` |
 | `data/providers.json` | 21 | provider | `provider`, `name_zh`, `name_en`, `type`, `api_available`, `test_merchant_id` |
 | `data/status-codes-1.json` | 496 | status | `provider`, `code`, `status_zh`, `status_en`, `category`, `description` |
-| `data/status-codes-2.json` | 455 | status | `provider`, `code`, `status_zh`, `status_en`, `category`, `description` |
-| `data/status-codes-3.json` | 24 | status | `provider`, `code`, `status_zh`, `status_en`, `category`, `description` |
+| `data/status-codes-2.json` | 424 | status | `provider`, `code`, `status_zh`, `status_en`, `category`, `description` |
+| `data/status-codes-3.json` | 171 | status | `provider`, `code`, `status_zh`, `status_en`, `category`, `description` |
 
 Files with a number suffix (`error-codes-1.json`, …) are one data set split by provider to stay
 under the directory's file-size limit; look through all of them.

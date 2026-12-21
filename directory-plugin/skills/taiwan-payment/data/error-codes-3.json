@@ -2,6 +2,7 @@
  "source_files": [
   "data/error-codes-payuni-1.csv",
   "data/error-codes-payuni-2.csv",
+  "data/error-codes-supplement.csv",
   "data/error-codes-tappay.csv",
   "data/error-codes.csv"
  ],

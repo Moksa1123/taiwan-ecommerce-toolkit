@@ -55,7 +55,7 @@ key column (code, field name, operation), and cite `doc_url` in the answer.
 | File | Rows | Search domain (full edition) | First columns |
 |---|---|---|---|
 | `data/carrier-types.json` | 4 | — | `carrier_type`, `carrier_type_zh`, `code`, `format`, `example`, `validation_regex` |
-| `data/error-codes.json` | 294 | error | `provider`, `code`, `message_zh`, `message_en`, `category`, `solution` |
+| `data/error-codes.json` | 321 | error | `provider`, `code`, `message_zh`, `message_en`, `category`, `solution` |
 | `data/field-mappings.json` | 26 | field | `field_name`, `description`, `ecpay_name`, `smilepay_name`, `amego_name`, `ezpay_name` |
 | `data/operations.json` | 13 | operation | `operation`, `operation_zh`, `ecpay_b2c_endpoint`, `ecpay_b2b_endpoint`, `smilepay_endpoint`, `amego_endpoint` |
 | `data/pending.json` | 22 | — | `date`, `question`, `why_not_found`, `asked_by`, `status` |
