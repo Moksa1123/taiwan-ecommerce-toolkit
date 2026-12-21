@@ -59,8 +59,8 @@ key column (code, field name, operation), and cite `doc_url` in the answer.
 | `data/error-codes-4.json` | 39 | error | `provider`, `code`, `message_zh`, `message_en`, `category`, `severity` |
 | `data/error-codes-5.json` | 477 | error | `provider`, `code`, `message_zh`, `message_en`, `category`, `severity` |
 | `data/error-codes-6.json` | 317 | error | `provider`, `code`, `message_zh`, `message_en`, `category`, `severity` |
-| `data/error-codes-7.json` | 451 | error | `provider`, `code`, `message_zh`, `message_en`, `category`, `severity` |
-| `data/error-codes-8.json` | 278 | error | `provider`, `code`, `message_zh`, `message_en`, `category`, `severity` |
+| `data/error-codes-7.json` | 363 | error | `provider`, `code`, `message_zh`, `message_en`, `category`, `severity` |
+| `data/error-codes-8.json` | 406 | error | `provider`, `code`, `message_zh`, `message_en`, `category`, `severity` |
 | `data/field-mappings.json` | 19 | field | `field_name`, `field_zh`, `ecpay_name`, `newebpay_name`, `payuni_name`, `smilepay_name` |
 | `data/operations.json` | 25 | operation | `operation`, `operation_zh`, `ecpay_endpoint`, `newebpay_endpoint`, `payuni_endpoint`, `smilepay_endpoint` |
 | `data/payment-methods.json` | 42 | payment_method | `method_code`, `method_zh`, `method_en`, `ecpay_code`, `newebpay_code`, `payuni_code` |
