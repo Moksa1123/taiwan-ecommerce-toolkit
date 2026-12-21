@@ -41,7 +41,7 @@
 |---|---|
 | 服務商 | 涵蓋 7 家有物流 API 的聚合商、1 家直連物流 API（新竹物流）、2 家即時配送（Lalamove、pandago） |
 | 簽章與加密 | MD5 CheckMacValue、AES-256-CBC、AES-256-GCM、3DES，附可執行的 Python 範例 |
-| 離線資料 | `scripts/search.py` 離線查詢 1127 筆：服務商、API 操作、物流類型、欄位對照、貨態代碼 |
+| 離線資料 | `scripts/search.py` 離線查詢 1243 筆：服務商、API 操作、物流類型、欄位對照、貨態代碼 |
 | 產生器 | `scripts/generate-logistics-service.py` 輸出服務模組；`scripts/recommend.py` 依白話需求推薦物流商 |
 | 物流流程 | 超商取貨（7-11、全家、萊爾富、OK）、宅配、冷鏈、電子地圖選店、取貨付款、物流追蹤 |
 

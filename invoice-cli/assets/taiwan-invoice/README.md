@@ -41,7 +41,7 @@ This is an unofficial project. It is not affiliated with or endorsed by ECPay, S
 |---|---|
 | Providers | 7 e-invoice value-added service providers that can issue invoices, plus the Ministry of Finance (MOF) E-Invoice platform for queries |
 | Encryption | Each provider's request format and encryption (AES-128-CBC, AES-256-CBC, MD5, JWT), with runnable Python examples |
-| Offline data | `scripts/search.py` searches 424 rows: error codes, API operations, field mappings, tax rules, troubleshooting notes, selection advice |
+| Offline data | `scripts/search.py` searches 451 rows: error codes, API operations, field mappings, tax rules, troubleshooting notes, selection advice |
 | Generators | `scripts/generate-invoice-service.py` writes a service skeleton; `scripts/recommend.py` suggests a provider from plain-language requirements |
 | Invoice flows | B2C and B2B invoices, void, allowance, printing, mobile barcode carriers, donation codes, POS batch number allocation |
 

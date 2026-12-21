@@ -293,3 +293,30 @@ ezPay,CLC10002,欄位資料格式錯誤,,捐贈碼,見 ezPay 手機條碼／捐�
 ezPay,CLC10003,異常終止,,捐贈碼,見 ezPay 手機條碼／捐贈碼驗證手冊 BDV 1.0.0 第六章,https://inv.ezpay.com.tw/Invoice_index/download,2026-08-08,官方文件
 ezPay,CLC10004,財政部大平台網路連線異常,,捐贈碼,見 ezPay 手機條碼／捐贈碼驗證手冊 BDV 1.0.0 第六章,https://inv.ezpay.com.tw/Invoice_index/download,2026-08-08,官方文件
 ezPay,INV10002,欄位資料格式錯誤,,查詢,折讓與作廢查詢 API：依訊息提示的欄位修正格式,https://inv.ezpay.com.tw/dw_files/info_api/ezpay_invoice_allowance_void_manual_standard_V1_0_1.pdf,2026-11-17,官方文件
+OPay,1,成功,,result,繼續後續流程（來源：taiwan-invoice/references/OPAY_API_REFERENCE.md:L126）,https://developers.opay.tw/download/document,2026-12-19,官方文件
+OPay,4000003,延後開立成功（到期才開）,,result,等待到期開立，勿誤判為錯誤（來源：taiwan-invoice/references/OPAY_API_REFERENCE.md:L127）,https://developers.opay.tw/download/document,2026-12-19,官方文件
+OPay,4000004,開立發票成功（觸發立即開立）,,result,紀錄開立結果，勿誤判為錯誤（來源：taiwan-invoice/references/OPAY_API_REFERENCE.md:L128）,https://developers.opay.tw/download/document,2026-12-19,官方文件
+MOF,200,執行成功,,result,讀回應資料,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,429,請求次數逾最大次數／短時間請求頻率過快，請稍後再試,,business,依流量管制作業注意事項降低頻率後再試,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,500,系統執行錯誤,,system,稍後再試,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,900,建立 JSON 物件失敗,,system,稍後再試，持續就聯絡財資中心,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,901,無此期別資料,,not_found,確認期別（民國年雙數月）是否已開獎,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,902,期別錯誤,,validation,invTerm 用民國年 yyyMM 且月份為雙數月,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,903,參數錯誤,,validation,檢查參數名稱大小寫與格式,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,904,錯誤的查詢種類,,validation,type 只能 QRCode 或 Barcode（大小寫有別）,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,907,捐贈失敗，捐贈碼不存在,,not_found,確認 npoBan 捐贈碼或受捐贈機關統編,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,908,捐贈失敗，此發票已被捐贈,,business,此發票不可再捐贈,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,910,查無手機條碼,,not_found,確認手機條碼或手機號碼與驗證碼,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,913,捐贈失敗，此發票開立予營業人或機關團體，不能捐贈,,business,營業人或機關團體發票不可捐贈,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,915,查無此發票詳細資料,,not_found,確認發票號碼、日期與隨機碼,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,919,參數驗證碼錯誤,,validation,確認 cardEncrypt／驗證碼,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,950,超過最大查詢次數,,business,降低查詢頻率,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,951,連線逾時,,system,稍後再試,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,952,卡片(QR 碼)有效存續時間已過（過期憑證）,,validation,重新產生時間戳記（timeStamp 為現在加 10 至 180 秒）,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,953,卡片檢查碼有誤（偽造卡片）,,validation,確認載具驗證碼,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,954,簽名有誤（偽造之訊息、傳遞不完整）,,auth,參數依名稱升冪排序、用 URL 編碼前的值做 HMAC-SHA256 再 Base64,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,996,查詢發票筆數超過上限，請縮小查詢日期區間或以載具分頁功能接續查詢下一頁,,business,調整 page 續查下一頁或縮小區間,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,997,UUID 不符合規定（黑名單）,,auth,該 UUID 已被停用,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,998,AppID 不符合規定（被停權或從未申請）,,auth,確認 AppID 已核發且未停權,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,999,未知錯誤,,api,聯絡財資中心,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件
+MOF,611,參數錯誤（載具代碼不符）,,validation,營業人應用 API：確認 cardType 載具代碼,https://www.einvoice.nat.gov.tw/download/ptl003w/AC20000002,2025-04-23,官方文件

@@ -974,3 +974,119 @@ ezship,E02,su_id 帳號無網站串接權限,,error,貨況查詢回傳,貨況查
 ezship,E03,sn_id 店到店編號有誤,,error,貨況查詢回傳,貨況查詢回傳（ezship_status_api.pdf／ezship_status_api_byorder.pdf）,https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702,2026-08-08,官方文件
 ezship,E04,su_id 帳號與 sn_id 店到店編號無法對應,,error,貨況查詢回傳,貨況查詢回傳（ezship_status_api.pdf／ezship_status_api_byorder.pdf）,https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702,2026-08-08,官方文件
 ezship,E99,系統錯誤,,error,貨況查詢回傳,貨況查詢回傳（ezship_status_api.pdf／ezship_status_api_byorder.pdf）,https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702,2026-08-08,官方文件
+lalamove,ERR_CANCELLATION_FORBIDDEN,不允許取消訂單,Cancellation is forbidden,error,僅 ASSIGNING_DRIVER 或轉 ON_GOING 未滿 5 分鐘可取消,改走客服處理，勿重複呼叫取消（來源：taiwan-logistics/references/lalamove-logistics-api.md:L85）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ERR_INSUFFICIENT_CREDIT,錢包餘額不足,Insufficient credit,error,官方常見錯誤：須先至 Partner Portal 儲值,儲值 Lalamove 錢包餘額後再重送（來源：taiwan-logistics/references/lalamove-logistics-api.md:L117）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ERR_INVALID_QUOTATION_ID,報價 ID 無效或已過期,Invalid or expired quotation ID,error,報價單效期為 5 分鐘,重新呼叫 POST /v3/quotations 取得新 quotationId（來源：taiwan-logistics/references/lalamove-logistics-api.md:L117）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ERR_OUT_OF_SERVICE_AREA,超出服務範圍,Out of service area,error,取件或送件座標不在 Lalamove 支援區域,確認取送件地址是否在服務城市（台北／台中／台南／高雄）內（來源：taiwan-logistics/references/lalamove-logistics-api.md:L117）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ERR_INVALID_SERVICE_TYPE,無效的車型服務代碼,Invalid service type,error,須依 GET /v3/cities 回傳之 serviceType 傳入,先呼叫 GET /v3/cities 確認該市場可用 serviceType（來源：taiwan-logistics/references/lalamove-logistics-api.md:L117）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ERR_INVALID_PHONE_NUMBER,電話號碼格式錯誤,Invalid phone number,error,電話須為 E.164 格式（例如 +886...）,修正電話號碼為 E.164 格式後重送（來源：taiwan-logistics/references/lalamove-logistics-api.md:L117）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ERR_RATE_LIMIT_EXCEEDED,超過 API 頻率限制,Rate limit exceeded,error,正式每分鐘 100/300 次；Sandbox 30/50 次,退避等待後重試，下單建議每秒不超過 2 筆（來源：taiwan-logistics/references/lalamove-logistics-api.md:L117）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ERR_INVALID_MARKET,不支援的市場代碼,Invalid market,error,台灣須帶 Header Market: TW,修正 Market header（台灣為 TW）（來源：taiwan-logistics/references/lalamove-logistics-api.md:L152）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ERR_INSUFFICIENT_STOPS,stops 數量不足或 body 結構錯誤,Insufficient stops,error,"POST／PATCH body 須包在 {""data"": {...}} 外層",確認 request body 包裝於 data 內且 stops 含 2–16 個點（來源：taiwan-logistics/references/audit-20261117.md:L15）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ASSIGNING_DRIVER,媒合司機中,Assigning driver,建立,司機拒單亦會退回此狀態重新媒合,等待司機接單（來源：taiwan-logistics/references/lalamove-logistics-api.md:L107）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,ON_GOING,司機已接單前往取件,On going,運送中,僅限此時且未取件可 PATCH 修改送件點一次,追蹤司機位置與抵達狀態（來源：taiwan-logistics/references/lalamove-logistics-api.md:L107）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,PICKED_UP,司機已取件配送中,Picked up,運送中,,等待送達完成（來源：taiwan-logistics/references/lalamove-logistics-api.md:L107）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,COMPLETED,配送完成,Completed,送達,,結案（來源：taiwan-logistics/references/lalamove-logistics-api.md:L107）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,CANCELED,訂單已取消,Canceled,取消,,紀錄訂單取消（來源：taiwan-logistics/references/lalamove-logistics-api.md:L107）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,REJECTED,司機接單後拒單達上限（視同取消）,Rejected,異常,需重新下單,重新報價並下單（來源：taiwan-logistics/references/lalamove-logistics-api.md:L107）,https://developers.lalamove.com/,2026-12-19,官方文件
+lalamove,EXPIRED,超過 2 小時無司機接單已逾期,Expired,異常,立即單與預約單（scheduleAt 後）皆為 2 小時,視需求重新報價下單（來源：taiwan-logistics/references/lalamove-logistics-api.md:L107）,https://developers.lalamove.com/,2026-12-19,官方文件
+pchomepay,10001,APPID 和 Secret 錯誤,invalid user password,error,認證／通用錯誤（物流文件 §錯誤代碼）,核對 APPID 與 Secret 設定（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1014）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,10002,不被允許的 IP 位址,Server IP not allow,error,認證／通用錯誤（物流文件 §錯誤代碼）,將伺服器對外 IP 加入後台白名單（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1015）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,10003,token 錯誤,invalid token,error,認證／通用錯誤（物流文件 §錯誤代碼）,重新取得並帶入正確 access token（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1016）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,10004,token 逾期,token expired,error,認證／通用錯誤（物流文件 §錯誤代碼）,重新換發 token 後重送（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1017）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,10006,未設定 notifyURL 或 returnURL,api client has not set notifyURL or returnURL yet,error,認證／通用錯誤（物流文件 §錯誤代碼）,先至商家後台設定 notifyURL 與 returnURL（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1018）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,10007,會員帳號無法使用功能服務,"you are temporarily unable to perform this function, please contact customer service",error,認證／通用錯誤（物流文件 §錯誤代碼）,聯繫 PChomePay 客服確認帳號權限狀態（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1019）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,20001,訂單編號不可重複,order id duplicate,error,訂單相關錯誤（物流文件 §錯誤代碼）,改用未重複的 order_id（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1025）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,20002,訂單不存在,order not exists,error,訂單相關錯誤（物流文件 §錯誤代碼）,確認 order_id 是否存在於該商家帳號（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1026）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,20003,付款類別錯誤,pay type not support,error,訂單相關錯誤（物流文件 §錯誤代碼）,確認訂單付款方式是否支援超商取貨物流（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1027）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,20005,參數錯誤,params is not valid,error,訂單相關錯誤（物流文件 §錯誤代碼）,依 API 規格檢查各請求欄位格式與型別（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1028）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,20007,目前無法查詢當日資料,It not allow to check today's data,error,訂單相關錯誤（物流文件 §錯誤代碼）,待隔日再查詢或縮短查詢日期區間（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1029）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,20009,請求格式不是 JSON 格式,Request data is not a json structure data,error,訂單相關錯誤（物流文件 §錯誤代碼）,檢查 Content-Type 與 JSON body 序列化格式（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1030）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+pchomepay,20014,未設定超商退貨門市,cvs setting error.,error,訂單相關錯誤（物流文件 §錯誤代碼）,至商家後台設定預設超商退貨門市（來源：taiwan-logistics/references/pchomepay-logistics-api.md:L1031）,https://docs.google.com/document/d/1dPIPJc4xfyjkJ1i2yxaja4OP0G-iGFRXM08NDMuttZE/,2026-12-19,官方文件
+hct,公司名稱或密碼錯誤,公司名稱或密碼錯誤,,error,公司名稱或密碼錯誤,核對 Company 與 password 帳號密碼設定（來源：taiwan-logistics/references/hct-logistics-api.md:L957）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,貨號重複,貨號重複,,error,貨號重複,改用未重複的新竹貨號（來源：taiwan-logistics/references/hct-logistics-api.md:L958）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,貨號錯誤,貨號錯誤,,error,貨號錯誤,檢查貨號是否為 10 碼合法新竹貨號（來源：taiwan-logistics/references/hct-logistics-api.md:L959）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,貨號檢查碼錯誤,貨號檢查碼錯誤,,error,貨號檢查碼錯誤,依新竹貨號檢查碼規則重新計算末碼（來源：taiwan-logistics/references/hct-logistics-api.md:L960）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,訂單編號錯誤,訂單編號錯誤,,error,訂單編號錯誤,補填訂單編號（epino）（來源：taiwan-logistics/references/hct-logistics-api.md:L961）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,客代錯誤,客代錯誤,,error,客代錯誤,確認客代為 11 碼正確格式（來源：taiwan-logistics/references/hct-logistics-api.md:L962）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,件數錯誤,件數錯誤,,error,件數錯誤,修正件數為正整數（來源：taiwan-logistics/references/hct-logistics-api.md:L963）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,重量錯誤,重量錯誤,,error,重量錯誤,修正重量為大於 0 的合法數值（來源：taiwan-logistics/references/hct-logistics-api.md:L964）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,收貨人名稱錯誤,收貨人名稱錯誤,,error,收貨人名稱錯誤,補填收貨人名稱（來源：taiwan-logistics/references/hct-logistics-api.md:L965）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,收貨人電話錯誤,收貨人電話錯誤,,error,收貨人電話錯誤,補填收貨人電話（來源：taiwan-logistics/references/hct-logistics-api.md:L966）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,收貨人地址錯誤,收貨人地址錯誤,,error,收貨人地址錯誤,補填收貨人地址（來源：taiwan-logistics/references/hct-logistics-api.md:L967）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,出貨站錯誤,出貨站錯誤,,error,出貨站錯誤,修正出貨站代號為 4 碼（來源：taiwan-logistics/references/hct-logistics-api.md:L968）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,代收貨款錯誤,代收貨款錯誤,,error,代收貨款錯誤,TYPE=41 時須填入代收貨款金額（來源：taiwan-logistics/references/hct-logistics-api.md:L969）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,一個月內貨號重複,一個月內貨號重複,,error,一個月內貨號重複,改用 30 天內未使用的新竹貨號（來源：taiwan-logistics/references/hct-logistics-api.md:L970）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,訂單編號重複,訂單編號重複,,error,訂單編號重複,改用未重複的訂單編號（來源：taiwan-logistics/references/hct-logistics-api.md:L971）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,查無貨號和訂單編號,查無貨號和訂單編號,,error,查無貨號和訂單編號,確認貨號與訂單編號是否存在且尚未結案（來源：taiwan-logistics/references/hct-logistics-api.md:L979）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,查無貨號,查無貨號,,error,查無貨號,確認該筆託運資料是否已透過 TransData 上傳成功（來源：taiwan-logistics/references/hct-logistics-api.md:L985）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,已經上傳過此筆,已經上傳過此筆,,error,已經上傳過此筆,勿重複上傳已確認之總表（來源：taiwan-logistics/references/hct-logistics-api.md:L986）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,貨號錯誤必須是2開頭,貨號錯誤，必須是 2 開頭,,error,貨號錯誤，必須是 2 開頭,改用 2 開頭的逆物流專用貨號（來源：taiwan-logistics/references/hct-logistics-api.md:L995）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,原貨號錯誤,原貨號錯誤,,error,原貨號錯誤,核對原正向託運單號 edelno2（來源：taiwan-logistics/references/hct-logistics-api.md:L996）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,退貨人名稱錯誤,退貨人名稱錯誤,,error,退貨人名稱錯誤,補填退貨人名稱（來源：taiwan-logistics/references/hct-logistics-api.md:L1001）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,退貨人電話錯誤,退貨人電話錯誤,,error,退貨人電話錯誤,補填退貨人電話（來源：taiwan-logistics/references/hct-logistics-api.md:L1002）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,退貨人地址錯誤,退貨人地址錯誤,,error,退貨人地址錯誤,補填退貨人地址（來源：taiwan-logistics/references/hct-logistics-api.md:L1003）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,退貨站錯誤,退貨站錯誤,,error,退貨站錯誤,確認並修正退貨站代號（來源：taiwan-logistics/references/hct-logistics-api.md:L1004）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,收貨站錯誤,收貨站錯誤,,error,收貨站錯誤,確認並修正收貨站代號（來源：taiwan-logistics/references/hct-logistics-api.md:L1008）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,未建收退貨貨號區間,未建收退貨貨號區間,,error,未建收退貨貨號區間,聯繫新竹物流開通並建立逆物流貨號區間（來源：taiwan-logistics/references/hct-logistics-api.md:L1011）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,三個月內貨號重複,三個月內貨號重複,,error,三個月內貨號重複,改用 90 天內未使用之逆物流貨號（來源：taiwan-logistics/references/hct-logistics-api.md:L1012）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,總長請輸入重量60、90、120、150、151~999,總長請輸入重量 60、90、120、150、151~999,,error,總長請輸入重量 60、90、120、150、151~999,調整總長重量為 60、90、120、150 或 151~999（來源：taiwan-logistics/references/hct-logistics-api.md:L1009）,https://www.hct.com.tw,2026-12-19,官方文件
+hct,總長件數只能為1件,總長件數只能為 1 件,,error,總長件數只能為 1 件,將逆物流件數改為 1 件（來源：taiwan-logistics/references/hct-logistics-api.md:L1010）,https://www.hct.com.tw,2026-12-19,官方文件
+sf_express,2,權限不足,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 customerCode,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,100024,客戶編碼不存在或已失效,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 customerCode,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123002,訂單資訊不存在,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查單／取消時單號錯,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123004,快遞類型必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 interProductCode,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123248,產品映射碼錯誤,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 interProductCode,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123011,月結帳號無效或停用,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 payMonthCard，找順豐,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123058,月結帳號未綁定,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 payMonthCard，找順豐,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,127002,月結帳號必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 payMonthCard,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123033,該流向不支援到付,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,改 payMethod,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,127015,運費付款方式只支援部分值,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,改 payMethod,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123037,此條線路暫未開通服務,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,換產品碼或問順豐,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123039,代收貨款卡號不合法,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 IN01 的 valueOne,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,129013,月結帳號沒有代收貨款權限,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,找順豐開通代收權限,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123052,客戶訂單號與歷史訂單重複,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,用改單 orderOperateType=5 以同一 customerOrderNo 重送：已建單會回原單，真的撞號會報錯,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123057,寄件類型必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 senderInfo.cargoType,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124007,寄件類型無效,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,senderInfo.cargoType 只能 1 或 2,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123060,下單失敗，請稍後重試,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,稍後重試，持續就找順豐技術支援,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123247,系統處理中,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,稍後重試,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123112,訂單狀態不允許改單,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,改單時機已過,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123113,訂單鎖定中,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,稍後再試,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123232,不支援修改,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,改單時機已過,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123238,訂單已下發,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,改單時機已過,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123254,改單太頻繁,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,稍後再試,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124003,寄件人電話格式錯誤,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 phoneNo／telNo,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124036,到件人電話格式錯誤,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 phoneNo／telNo,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124008,寄件聯絡人必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 senderInfo.contact,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124030,到件聯絡人必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 receiverInfo.contact,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124011,寄件方公司名必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,cargoType=2 時補 senderInfo.company,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124015,郵遞區號必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 postCode,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124039,郵遞區號必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 postCode,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124120,郵遞區號無效,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 postCode,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124121,郵遞區號無效,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,查 postCode,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124025,地址必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 address,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124052,地址必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 address,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124095,手機、市話至少填一個,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 phoneNo 或 telNo,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124096,手機、市話至少填一個,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 phoneNo 或 telNo,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124080,寄件方統編號必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 certType／certCardNo,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,124149,收件方統編號必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 certType／certCardNo（島內件通常不用）,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,126008,托寄物必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 parcelInfoList,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,126010,托寄物品名不能純數字,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,改 parcelInfoList.name,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,126043,模糊品名或違禁品,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,改 parcelInfoList.name,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,126090,純中文品名至少 2 字,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,改 parcelInfoList.name,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,126011,托寄物數量必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 parcelInfoList.quantity,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,126014,托寄物單位必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 parcelInfoList.unit,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,126016,托寄物單價必填,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,補 parcelInfoList.amount,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,126019,托寄物金額或數量要真實,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,改 parcelInfoList.amount／quantity,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,129010,該流向不支援代收貨款,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,移除 IN01 或問順豐,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,129014,該流向不支援保價,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,移除 IN02 或問順豐,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,129022,保價聲明價值不能大於物品聲明價值,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,IN02 value 不可大於 Σ(amount×quantity),https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,129030,增值服務重複勾選,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,每個 serviceCode 只帶一次,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,137001,沒有子母件權限，包裹數量不能大於 1,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,parcelQuantity=1，一單多箱開多張,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123175,沒有預分配訂單權限，不能帶運單號,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,不要帶 sfWaybillNo,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,141005,帳號沒有該產品權限,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,找順豐客戶經理,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,141006,月結帳號沒有該產品權限,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,找順豐客戶經理,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123156,帳號沒有該產品權限,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,找順豐客戶經理,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,302027,非同步列印結果查詢太頻繁,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,兩次查詢間隔至少約 60 秒,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,302028,非同步列印處理中,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,約 2 分鐘後再查,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
+sf_express,123296,該線路暫未開通此產品,,error,內層業務碼（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,換 interProductCode（台灣本島件 INT0005 實測可受理）或問順豐（來源：實測：ERP 正式環境 2026-12-16（官方常見異常表未列））,https://openapi-portal.sf.global/document?firstMenu=GUIDE&secondMenu=171,2026-12-16,實測
