@@ -108,7 +108,7 @@ pandago 屬 Delivery Hero 的 **On Demand Rider（ODR）API**，同一套 API �
 
 > 送出時 `handover_confirmation.drop_off` 是字串（`"PIN"`），回應裡則是物件：`201` 為 `{"type": "PIN"}`，`GET /orders/{id}` 另帶 `code`（給收件人的 PIN 碼），解析回應時不要當字串處理。
 
-錯誤：`400` 參數錯誤、`401` 未授權、`404` Outlet 不存在、`422` 違反業務規則。
+錯誤：`400` 參數錯誤、`401` 未授權、`404` Outlet 不存在、`422` 違反業務規則、`423` 送達地點暫時無法配送（因需求調整縮小範圍、營運限制或暫停，請求本身有效，稍後可重試；2026-12 官方新增）。
 
 > 母帳號（parent vendor）可能關閉以 API 建立門市：此時**建立新 Outlet** 回 `403 Forbidden`（Outlet creation via API is disabled for this vendor），**更新既有 Outlet** 不受影響。
 

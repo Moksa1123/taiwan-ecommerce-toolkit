@@ -105,7 +105,7 @@
 | 萊爾富超商取貨 | `HILIFE` | 萊爾富 B2C |
 | 萊爾富店到店 | `HILIFEC2C` | C2C 店到店 |
 
-B2C 合約只能用 `FAMI`、`UNIMART`、`HILIFE`、`UNIMARTFREEZE`；C2C 合約只能用 `FAMIC2C`、`UNIMARTC2C`、`HILIFEC2C`（/7442）。OK 店到店 `OKMARTC2C` 已於 2026-07-01 終止。
+B2C 合約只能用 `FAMI`、`UNIMART`、`HILIFE`、`UNIMARTFREEZE`；C2C 合約只能用 `FAMIC2C`、`UNIMARTC2C`、`HILIFEC2C`（/7442）。官方物流方式一覽表另列 7-ELEVEN 超商逆物流（C2C）`UNIMARTC2CR`，標示「目前尚未開放」，先不要串。OK 店到店 `OKMARTC2C` 已於 2026-07-01 終止。
 `GoodsAmount` 範圍 1–20,000，超出回 `10500040`。
 
 ### 宅配類型

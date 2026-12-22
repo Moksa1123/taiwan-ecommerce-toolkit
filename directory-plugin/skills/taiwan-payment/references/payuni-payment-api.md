@@ -517,8 +517,14 @@ POST /api/cvs             # Version 1.3
 | 支付 | 路徑 | Version | 主要回應欄位 | 錯誤代碼 page |
 |------|------|---------|-------------|------|
 | LINE Pay（page 326） | `linepay` | `1.2` | `TradeStatus`（`0` 建立、`1` 成功、`2` 失敗）、`PaymentType=9`、`PayNo`、`MethodCode`（`BALANCE`/`CREDIT_CARD`/`POINT`）、`QRToken`（導頁網址）、`QRExpiredTime` | 325 |
-| AFTEE（page 350；2026-12-16 修改記錄：新增 `UserNo` 付款人識別碼，並補運費、折扣、點數、優惠券的金額檢核說明，本 reference 未逐欄收錄） | `aftee_direct` | `1.1` | `Status`：`SUCCESS` 付款成功、`OK` 審核通過（不代表付款成功）、`UNAPPROVED` 待確認；可帶 `BuyerHash`、`CustName`、`PhoneNo`、`ItemName` 等 | 81 |
+| AFTEE（page 350；2026-12-16 修改記錄） | `aftee_direct` | `1.1` | `Status`：`SUCCESS` 付款成功、`OK` 審核通過（不代表付款成功）、`UNAPPROVED` 待確認；可帶 `UserNo`、`BuyerHash`、`CustName`、`PhoneNo`、`ItemName` 等（見下方說明） | 81 |
 | 街口支付（page 386） | `jkopay` | `1.1` | `TradeStatus`（`0`/`1`/`2`）、`PaymentType=11`、`JKoTradeNo`、`JKoStrCupAmt`、`JKoChannel`（`account`/`bank`/`creditcard`） | 387 |
+
+AFTEE 幕後（page 350，2026-12-16 改版）：
+
+- 付款人欄位都是選填（C）：`UserNo` 付款人識別碼（新增；半形英數、不含空白，商店識別付款人的唯一值）、`CustName` 姓名（100 字內）、`PhoneNo` 手機（09 開頭 10 碼）、`Addr` 地址（255 字內）。`AddInfoCode` 改稱「專案合作代碼」（4 碼，由 AFTEE 提供）。
+- 商品明細：運費或其他向消費者收的費用要列成一項商品（免運也列，金額填 `0`）；折扣、點數、優惠券也各列一項，`ItemPrice` 用負值。
+- 金額檢核：所有項目（含商品、折扣、運費）的 `ItemCount × ItemPrice` 加總必須等於 `TradeAmt`。
 
 愛金卡（icash Pay）沒有幕後建立 API，經 UPP（`ICash=1`）付款；退款見下節。
 

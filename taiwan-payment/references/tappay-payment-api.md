@@ -416,6 +416,29 @@ TPDirect.card.setup({
 | `TPDirect.cardholder.setup` / `TPDirect.cardholder.getPrime` | 取得持卡人資料 Prime，帶入 `pay-by-token` 的 `cardholderinfo_prime` |
 | `TPDirect.getDeviceId()` | 使用 TapPay RBA 風險評估時取得 `device_id` |
 
+### v5.27.0 新增的欄位設定（[Web Frontend](https://docs.tappaysdk.com/tutorial/zh/web/front.html)）
+
+以下參數適用 `TPDirect.card.setup`、`TPDirect.cardholder.setup`、`TPDirect.ccv.setup`。
+
+- **遮罩**：`isMaskExpirationDate`、`isMaskCcv`、`isMaskNameEn`、`isMaskEmail`、`isMaskPhoneNumber`，預設都是 `false`，而且必須傳 Boolean。傳其他型別時，console 會報 `type error`，該次 setup 不執行，欄位也不會出現。
+  - 遮罩的時機：驗證通過、使用者離開欄位後才遮罩。再點一次會整欄清空，要重新輸入。
+  - 遮罩只影響畫面，`getPrime()`、`onUpdate()` 拿到的一律是真實值。
+  - 姓名、Email、電話要先設定對應的 cardholder 欄位，遮罩才有作用。
+- **預設 placeholder 語系**：`lang: 'en' | 'zh-TW'`。
+  - 不傳時維持舊行為，不顯示預設文字。
+  - 優先順序：自行傳入的 `placeholder`（包含空字串）優先，其次是 `lang` 的預設文字。
+  - 卡號與 Email 沒有預設文字，要自己傳。
+- **電話國碼**：`phone.country_code` 可設定以下三項。
+  - `type: 'select'`：改成下拉選單。
+  - `defaultValue`：預設國碼，例如 `'886'`。SDK 不會自動帶台灣，要自己設。
+  - `countryCodes: [{ label, value }]`：自訂選項。
+  - autofill 成 `+886912…` 時，SDK 會自動拆出國碼；`getPrime()` 回的國碼是純數字。
+- **輸入規範（自動套用，既有商戶要留意）**：
+  - 英文姓名只允許字母、空格和 `. ' -`，最多 45 字，**不再允許逗號**。
+  - Email 與電話的格式驗證比舊版嚴格。
+  - 電話長度由「號碼 16 碼」改為「國碼加號碼合計 15 碼（E.164）」。
+  - SDK 的規則和 TapPay 後端、收單行的檢核不同，後端規則見 Cardholder verify rules。
+
 > **適用情境**：UI/UX 嚴格要求自訂排版（例如卡號分段顯示、響應式表單）；商家可承擔較複雜的 CSS 維護成本。
 
 ---
@@ -1105,6 +1128,7 @@ POST {base_url}/tpc/transaction/query
 |------|------|------|
 | `time` | Object | **必帶**。`{ "start_time": <ms>, "end_time": <ms> }`，區間最多 90 天 |
 | `amount` | Object | `{ "upper_limit": 10000, "lower_limit": 100 }`；外幣乘以 100 |
+| `tip_amount` | Object | 小費金額範圍，格式同 `amount`。帶入時 `upper_limit`、`lower_limit` 都必填，須為 ≥ 0 的整數，且下限不可大於上限。只有 Terminal Pay 交易有小費，`lower_limit: 1` 可查有小費的交易；參數錯誤回 `552`～`556`（2026-12 新增） |
 | `cardholder` | Object | `{ "phone_number", "name", "email" }` |
 | `merchant_id` | String array | Merchant ID 列表 |
 | `record_status` | int | 交易狀態（見下表） |
@@ -1157,6 +1181,7 @@ curl -X POST https://sandbox.tappaysdk.com/tpc/transaction/query \
 | `amount` | 交易金額（會因退款而減少） |
 | `original_amount` | 原始交易金額 |
 | `refunded_amount` | 已退款金額 |
+| `tip_amount` | 小費金額，已經含在 `amount` 裡，只是拆分出來的資訊，不要再相加。只有 Terminal Pay 交易有值，其他支付方式一律回 `0`。退款不會調整 `tip_amount`（例：餐費 1,000＋小費 100，`amount`=1100；部分退款 300 後 `amount`=800，`tip_amount` 仍是 100），所以不要用 `amount − tip_amount` 推算餐費（2026-12 新增） |
 | `is_captured` / `cap_millis` | 是否已請款 / 請款時間 |
 | `currency` | 幣別 |
 | `order_number` | 商家訂單編號 |
