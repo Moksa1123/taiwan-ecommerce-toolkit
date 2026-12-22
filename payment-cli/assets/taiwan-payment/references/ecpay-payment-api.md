@@ -104,7 +104,7 @@
 | `NeedExtraPaidInfo` | String(1) | `Y` 回傳額外付款資訊（/5675） |
 | `IgnorePayment` | String(100) | `ChoosePayment=ALL` 時隱藏的付款方式，多筆以 `#` 分隔 |
 | `ItemURL` | String(200) | 商品銷售網址 |
-| `PlatformID` | String(10) | 特約合作平台商代號，一般特店放空值；帶 `PlatformID` 時用平台商的 HashKey／HashIV 計算 CheckMacValue（/2858） |
+| `PlatformID` | String(10) | 特約合作平台商代號，只用於平台商模式，一般特店不要帶（2026-12 官方改寫；平台商串接規範見 /69778）；帶 `PlatformID` 時用平台商的 HashKey／HashIV 計算 CheckMacValue（/2858） |
 | `CustomField1`～`4` | String(50) | 自訂欄位，原值回傳 |
 | `Language` | String(3) | `CHT`（預設）、`ENG`、`KOR`、`JPN`、`CHI` |
 

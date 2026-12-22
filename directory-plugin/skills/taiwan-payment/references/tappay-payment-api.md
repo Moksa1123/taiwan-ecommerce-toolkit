@@ -155,7 +155,7 @@ TapPay 為「拍付國際資訊股份有限公司」旗下支付處理服務，�
 
 ### Web SDK 版本
 
-最新版 **v5.26.0**（2026-09-09），各版 SRI hash 見 [Releases](https://github.com/TapPay/tappay-web-example/releases)。
+最新版 **v5.27.0**（2026-12-17），各版 SRI hash 見 [Releases](https://github.com/TapPay/tappay-web-example/releases)。
 
 | 版本 | 變更 |
 |------|------|
@@ -169,6 +169,7 @@ TapPay 為「拍付國際資訊股份有限公司」旗下支付處理服務，�
 | v5.24.0 | 大哥付你分期（`oppay`）、Direct Pay 可設定 cardholder 欄位、cardholder prime |
 | v5.25.0 | 分期趣（`gogoPay`）、Samsung Pay iframe（`samsungPayIframe`） |
 | v5.26.0 | 超商取貨移除 OK 超商 |
+| v5.27.0 | 信用卡支付可遮蔽效期、末三碼、卡人資訊；持卡人國碼改下拉選單；信用卡支付可設定中文／英文 |
 
 ---
 
@@ -255,18 +256,18 @@ TPDirect.setupSDK(APP_ID, "APP_KEY", "sandbox");
 
 ```html
 <script
-  src="https://js.tappaysdk.com/sdk/tpdirect/v5.26.0"
+  src="https://js.tappaysdk.com/sdk/tpdirect/v5.27.0"
   type="text/javascript"
-  integrity="sha256-TUfo5OAhhvSDiUZgLOC+Qkdg9DPh0WAGx9X9tewAKXs="
+  integrity="sha256-Y5DT7PyroMWbvhccTEqrBQ5j4F4Lmf7mkRi6OdK6evM="
   crossorigin="anonymous"></script>
 ```
 
-> hash 對應 v5.26.0（Release Note 公布值，與實際下載檔案的 SHA-256 一致）。換版本時一併換 hash。
+> hash 對應 v5.27.0（Release Note 公布值，2026-12-21 下載檔案驗過 SHA-256 一致）。換版本時一併換 hash。
 
 ### 2. 不使用 SRI
 
 ```html
-<script src="https://js.tappaysdk.com/sdk/tpdirect/v5.26.0"
+<script src="https://js.tappaysdk.com/sdk/tpdirect/v5.27.0"
         type="text/javascript"></script>
 ```
 
@@ -513,7 +514,7 @@ TPDirect.paymentRequestApi.setupPaymentRequest(data, function (result) {
 
 ```html
 <script src="https://pay.google.com/gp/p/js/pay.js"></script>
-<script src="https://js.tappaysdk.com/sdk/tpdirect/v5.26.0"></script>
+<script src="https://js.tappaysdk.com/sdk/tpdirect/v5.27.0"></script>
 ```
 
 ### Step 2：初始化
@@ -645,7 +646,7 @@ ATM 虛擬帳號採非同步入帳。docs.tappaysdk.com 沒有 Virtual Account �
 ### 前端取 Prime
 
 ```html
-<script src="https://js.tappaysdk.com/sdk/tpdirect/v5.26.0"></script>
+<script src="https://js.tappaysdk.com/sdk/tpdirect/v5.27.0"></script>
 ```
 
 ```js

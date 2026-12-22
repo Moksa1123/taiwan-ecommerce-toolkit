@@ -46,10 +46,10 @@
    "status_zh": "待出貨",
    "status_en": "",
    "category": "pending",
-   "description": "等待商店出貨",
+   "description": "等待商店出貨(僅大宗超商物流)",
    "next_action": "物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）",
    "doc_url": "https://docs.payuni.com.tw/",
-   "retrieved_on": "2026-08-08",
+   "retrieved_on": "2026-12-21",
    "trust": "官方文件"
   },
   {
@@ -58,10 +58,10 @@
    "status_zh": "物流驗收",
    "status_en": "",
    "category": "in_transit",
-   "description": "僅超商物流有此貨態；物流中心驗收中",
+   "description": "僅大宗超商物流有此貨態；物流中心驗收中",
    "next_action": "物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）",
    "doc_url": "https://docs.payuni.com.tw/",
-   "retrieved_on": "2026-08-08",
+   "retrieved_on": "2026-12-21",
    "trust": "官方文件"
   },
   {
@@ -70,10 +70,10 @@
    "status_zh": "配送中",
    "status_en": "",
    "category": "in_transit",
-   "description": "安排出貨中；(超商物流有可能於此貨態階段發生門市關轉，需要重選門市的狀況)",
+   "description": "安排出貨中；(超商物流有可能於此貨態階段發生門市關轉，需要重選門市的狀況；門市更新後從81變更至31，待超商通知後續貨態更新)",
    "next_action": "物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）",
    "doc_url": "https://docs.payuni.com.tw/",
-   "retrieved_on": "2026-08-08",
+   "retrieved_on": "2026-12-21",
    "trust": "官方文件"
   },
   {
@@ -166,10 +166,10 @@
    "status_zh": "一般退貨",
    "status_en": "",
    "category": "returning",
-   "description": "退貨便/黑貓退貨",
+   "description": "店到店退貨/退貨便/黑貓退貨",
    "next_action": "物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）",
    "doc_url": "https://docs.payuni.com.tw/",
-   "retrieved_on": "2026-08-08",
+   "retrieved_on": "2026-12-21",
    "trust": "官方文件"
   },
   {
@@ -190,10 +190,10 @@
    "status_zh": "廠退",
    "status_en": "",
    "category": "returning",
-   "description": "僅超商物流有此貨態；包裹退回物流中心/黑貓集貨所",
+   "description": "僅超商物流-大宗寄倉有此貨態；包裹退回物流中心/黑貓集貨所",
    "next_action": "物流貨態狀態碼（docs.payuni.com.tw/web/#/7/120）",
    "doc_url": "https://docs.payuni.com.tw/",
-   "retrieved_on": "2026-08-08",
+   "retrieved_on": "2026-12-21",
    "trust": "官方文件"
   },
   {

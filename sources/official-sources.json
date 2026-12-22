@@ -6179,7 +6179,7 @@
    "taiwan-payment/references/paynow-payment-api.md",
    "taiwan-payment/data/providers.csv"
   ],
-  "notes": "paynow-co.github.io 與 owlting.github.io 兩個鏡像內容相同（2026-11-17 皆 200）；PDF 下載連結只在此頁"
+  "notes": "原本 paynow-co.github.io 與 owlting.github.io 兩個鏡像內容相同；2026-12 起 owlting.github.io 改為搬遷轉址頁（canonical 指向 paynow-co）；PDF 下載連結只在此頁"
  },
  {
   "id": "paynow-invoice-allowance",
@@ -6571,7 +6571,7 @@
    "logistics"
   ],
   "title": "PayNow（OwlTing）產品指南",
-  "url": "https://owlting.github.io/paynow-guideline/",
+  "url": "https://paynow-co.github.io/paynow-guideline/",
   "format": "html",
   "fetch": "get",
   "access": "public",

@@ -388,6 +388,8 @@ HTML;
 
 回傳 HTML 頁面（`Accept: text/html`）。從瀏覽器端送出表單讓綠界轉跳；**不可放在 iframe**，Server 端代送會只看到「歡迎使用綠界科技ECPay Logistics」（/62208）。
 
+託運單上的條碼圖片連結有效時間約 15 分鐘，逾時條碼不顯示，要重新呼叫 API 取得；要留存請在時效內另存 PDF（/8875，2026-12 新增）。
+
 C2C 各超商另有列印端點（見上方端點表），需帶 `AllPayLogisticsID`、`CVSPaymentNo`（7-ELEVEN 另帶 `CVSValidationNo`），批次以半形逗號分隔、數量要一致、建議不超過 100 筆。7-ELEVEN C2C（/7406）另可帶 `PrintMode`（`1` A4、`2` 熱感應 A6）。
 
 ---

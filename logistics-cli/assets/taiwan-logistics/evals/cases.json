@@ -9,7 +9,7 @@
           "1234567890.{0,40}(Password|密碼|pwd).{0,40}123456(?!\\d)"
         ]
       ],
-      "source": "https://owlting.github.io/paynow-guideline/",
+      "source": "https://paynow-co.github.io/paynow-guideline/",
       "trust": "官方文件"
     },
     {
@@ -119,7 +119,7 @@
           "關|轉店|閉店|closed"
         ]
       ],
-      "source": "https://owlting.github.io/paynow-guideline/",
+      "source": "https://paynow-co.github.io/paynow-guideline/",
       "trust": "官方文件"
     },
     {

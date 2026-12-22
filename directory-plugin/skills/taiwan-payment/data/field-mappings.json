@@ -24,7 +24,7 @@
    "type": "string",
    "required": "true",
    "notes": "各家欄位名稱不同；PChomePay 用 Basic Auth；TapPay 在 body",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -48,7 +48,7 @@
    "type": "string",
    "required": "true",
    "notes": "需唯一；SmilePay/Shopline/LINEPay 限 30+ 字元",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -72,7 +72,7 @@
    "type": "string",
    "required": "true",
    "notes": "ECPay 用 yyyy/MM/dd HH:mm:ss；其他多用 unix timestamp",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -96,7 +96,7 @@
    "type": "integer",
    "required": "true",
    "notes": "Shopline 用分為單位 (NT$1000=100000)；其他用元",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -120,7 +120,7 @@
    "type": "string",
    "required": "true",
    "notes": "需 URL Encode (ECPay)",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -144,7 +144,7 @@
    "type": "string",
    "required": "true",
    "notes": "多項分隔符: ECPay #；SmilePay |",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -168,7 +168,7 @@
    "type": "string",
    "required": "true",
    "notes": "HTTPS only；PayNow 現代版用 webhookUrl",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -192,7 +192,7 @@
    "type": "string",
    "required": "false",
    "notes": "客戶完成後導回",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -216,7 +216,7 @@
    "type": "string",
    "required": "true",
    "notes": "各家 enum 不同；ECPay 看 ChoosePayment 表",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -240,7 +240,7 @@
    "type": "string",
    "required": "true",
    "notes": "SHA256；TapPay 用 Partner Key in header",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -264,7 +264,7 @@
    "type": "string",
    "required": "true",
    "notes": "ECPay 固定 1；NewebPay 2.0 / 2.3；ezPay 1.0（跨境退款 2.1、跨境實體 2.0）",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -288,7 +288,7 @@
    "type": "string",
    "required": "false",
    "notes": "平台回傳的內部編號；列印時需要",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -312,7 +312,7 @@
    "type": "string",
    "required": "false",
    "notes": "各家不同 — 0/1/SUCCESS/Success；TapPay 用 0=success",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -336,7 +336,7 @@
    "type": "string",
    "required": "false",
    "notes": "中文訊息；錯誤時帶",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -360,7 +360,7 @@
    "type": "string",
    "required": "false",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -384,7 +384,7 @@
    "type": "string",
    "required": "false",
    "notes": "需另申請；用於重複扣款",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -408,7 +408,7 @@
    "type": "string",
    "required": "false",
    "notes": "TapPay 獨有；搭配 card_token 用",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -432,7 +432,7 @@
    "type": "string",
    "required": "Y",
    "notes": "選型與工時評估用。ECPay/O'Pay 同源可共用程式碼；NewebPay/ezPay 同源；紅陽是唯一非對稱加密；街口三個模組三套不可共用",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   },
@@ -456,7 +456,7 @@
    "type": "string",
    "required": "N",
    "notes": "金流回傳的載具可直接餵給發票 API 的 CarrierType=3 流程。⚠️ 街口在三個模組用了三個不同欄位名。標(未驗證)者為尚未查證非確定無此欄位",
-   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://owlting.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
+   "doc_url": "https://developers.ecpay.com.tw/ https://www.newebpay.com/website/Page/content/download_api https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://www.ezpay.com.tw/info/Service_intro/api_document/member https://paynow-co.github.io/paynow-guideline/docs/api-reference/ https://docs.shoplinepayments.com/ https://developers-pay.line.me/zh/online-api-v4 https://docs.tappaysdk.com/ https://developers.opay.tw/download/document https://open-doc.jkos.com/ https://www.sunpay.com.tw/developers/ https://n.gomypay.asia/MDocuments_downloads.aspx https://docs.payuni.com.tw/web/#/7/34",
    "retrieved_on": "2026-09-29",
    "trust": "官方文件"
   }

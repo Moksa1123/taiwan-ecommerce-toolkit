@@ -159,6 +159,12 @@ payuni,UPP02113,代理商未開啟優惠券功能,,api,error,見 PAYUNi 官方�
 payuni,UPP02114,商店尚未啟用優惠券,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,UPP02120,收件人姓名(固定)，格式錯誤,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,UPP02121,收件人手機(固定)，格式錯誤,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
+payuni,UPP02122,啟用分期趣開關，格式錯誤,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-12-21,官方文件
+payuni,UPP02123,未有ProjectCode參數,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-12-21,官方文件
+payuni,UPP02124,ProjectCode格式錯誤,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-12-21,官方文件
+payuni,UPP02125,未有GoGoPayInst參數,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-12-21,官方文件
+payuni,UPP02126,GoGoPayInst格式錯誤,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-12-21,官方文件
+payuni,UPP02127,此交易金額無法使用分期趣，請聯繫商店,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-12-21,官方文件
 payuni,UPP03000,交易已逾期,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,UPP03001,交易Token已失效,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,UPP03002,商店資料不存在,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
@@ -206,6 +212,7 @@ payuni,UPP03043,"英文姓名格式錯誤(限大小寫英文，『,』『-』『
 payuni,UPP03044,未有優惠碼,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,UPP03045,優惠券優惠碼比對不符合,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,UPP03046,未有優惠券優惠碼對應資訊,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
+payuni,UPP03047,分期趣分期期數錯誤,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-12-21,官方文件
 payuni,UPP04001,等待Token已失效,,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,UPP05001,交易風控(拒絕交易),,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件
 payuni,UPP05002,交易風控(拒絕交易),,api,error,見 PAYUNi 官方文件（docs.payuni.com.tw/web/#/7）「錯誤代碼」：交易建立 (整合式支付頁|UPP),https://docs.payuni.com.tw/,2026-08-08,官方文件

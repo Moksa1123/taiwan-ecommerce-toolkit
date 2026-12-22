@@ -20,7 +20,7 @@
    "type": "string",
    "required": "true",
    "notes": "HCT 直連以 company/<帳密欄位> 登入、escsno 為客代；PChomePay 用 Basic Auth → token",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -40,7 +40,7 @@
    "type": "string",
    "required": "true",
    "notes": "HCT 必須 esdate+epino 唯一組合",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -60,7 +60,7 @@
    "type": "string",
    "required": "true",
    "notes": "HCT esdate 是「出貨日期」格式為 YYYYMMDD",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -80,7 +80,7 @@
    "type": "string",
    "required": "true",
    "notes": "SmilePay 用 Pay_zg 編碼；PayNow 用 ServiceID 區分 11 條產品線",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -100,7 +100,7 @@
    "type": "string",
    "required": "true",
    "notes": "SmilePay Pay_subzg=7NET/FAMI；PChomePay logistic_type=PL711/PLFMI/PLHIL/PLOK",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -120,7 +120,7 @@
    "type": "string",
    "required": "false",
    "notes": "廠商回傳；HCT 在 100 天內唯一",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -140,7 +140,7 @@
    "type": "integer",
    "required": "true",
    "notes": "COD 才填；HCT 用 eqmny",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -160,7 +160,7 @@
    "type": "string",
    "required": "true",
    "notes": "SmilePay 用 od_sob",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -180,7 +180,7 @@
    "type": "string",
    "required": "true",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -200,7 +200,7 @@
    "type": "string",
    "required": "true",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -220,7 +220,7 @@
    "type": "string",
    "required": "false",
    "notes": "宅配必填",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -240,7 +240,7 @@
    "type": "string",
    "required": "true",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -260,7 +260,7 @@
    "type": "string",
    "required": "true",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -280,7 +280,7 @@
    "type": "string",
    "required": "false",
    "notes": "宅配必填",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -300,7 +300,7 @@
    "type": "string",
    "required": "false",
    "notes": "超商必填；SmilePay/PayNow/PChomePay 透過電子地圖選店 callback 回傳",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -320,7 +320,7 @@
    "type": "string",
    "required": "false",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -340,7 +340,7 @@
    "type": "string",
    "required": "false",
    "notes": "SmilePay 從 Pay_zg 51/55/81 (COD) vs 52/56/82 (PICKUP) 判斷",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -360,7 +360,7 @@
    "type": "integer",
    "required": "false",
    "notes": "",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -380,7 +380,7 @@
    "type": "string",
    "required": "false",
    "notes": "1常溫 2冷藏 3冷凍；PayNow 透過產品線細分",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -400,7 +400,7 @@
    "type": "integer",
    "required": "false",
    "notes": "HCT 直連必填；其他 aggregator 通常自動分箱",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -420,7 +420,7 @@
    "type": "integer",
    "required": "false",
    "notes": "HCT 必填",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   },
@@ -440,7 +440,7 @@
    "type": "string",
    "required": "true",
    "notes": "HCT 直連靠主動查詢，無 push notify",
-   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://owlting.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
+   "doc_url": "https://developers.ecpay.com.tw/7380/ https://www.newebpay.com/ https://docs.payuni.com.tw/ https://www.smilepay.net/ https://www.pchomepay.com.tw/ https://paynow-co.github.io/paynow-guideline/ https://www.hct.com.tw https://www.ezship.com.tw/service_doc/service_home_w18v1.jsp?vDocNo=1702 https://developers.lalamove.com/ https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-10-24",
    "trust": "官方文件"
   }
