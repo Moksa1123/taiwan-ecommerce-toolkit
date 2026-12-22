@@ -70,6 +70,16 @@ jobs:
       - name: 範例程式差分驗證（對照官方實作）
         run: python scripts/verify-examples.py
 
+      # 文件寫的筆數、資料出處、查詢指令與腳本是否一致。會實際執行範例，要排在安裝相依套件之後
+      - name: 三個 skill 自我測試（test_skill.py）
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          set -euo pipefail
+          python taiwan-invoice/scripts/test_skill.py
+          python taiwan-payment/scripts/test_skill.py
+          python taiwan-logistics/scripts/test_skill.py
+
   build:
     runs-on: ubuntu-latest
     strategy:
