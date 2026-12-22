@@ -20,9 +20,9 @@
   "checked": "2026-12-21"
  },
  "ai-cline": {
-  "sha256": "8e777e67fb28f3d43fea80bd08035b54bc0d4a58db7accff250c981d31349472",
-  "size": 216589,
-  "checked": "2026-12-07"
+  "sha256": "2f7659ea5d7e16d10764646697b87d8a827365a6db2bc51df9370f20b3e8ccc2",
+  "size": 235486,
+  "checked": "2026-12-22"
  },
  "ai-codebuddy": {
   "sha256": "14051fa1d305a11c4d8e1f330f02caa8ad70132781eeeeba42820e47414e7bd4",
@@ -105,9 +105,9 @@
   "checked": "2026-11-17"
  },
  "amego-error-codes": {
-  "sha256": "39268bb666a78b22526980dd4e55852a6c444b8cdede5c7103d0037837e3c754",
-  "size": 59093,
-  "checked": "2026-11-17"
+  "sha256": "6c807bb6d633f7144c2a30982eedf1b284c04e0fb7839417b37ad5619609ef4a",
+  "size": 59081,
+  "checked": "2026-12-22"
  },
  "amego-info-checks": {
   "sha256": "2f374b74211a0c0479a9bb56c14663b40cfe759dae3d4e1656a0376e9a383d1e",
@@ -235,9 +235,9 @@
   "checked": "2026-12-21"
  },
  "ecpay-7424": {
-  "sha256": "968aca854180e034671c3b7637d0e80899834c8504b8e841ed685aa37fd9a028",
-  "size": 5717,
-  "checked": "2026-11-17"
+  "sha256": "da809aeb69a12deb7f25fa1812e4f323a5dae377871358095d1314d82dca025b",
+  "size": 5611,
+  "checked": "2026-12-22"
  },
  "ecpay-7426": {
   "sha256": "22519cd8414e25075542467287ace41f0f23482a852a561552640a213f2f0f17",
@@ -250,9 +250,9 @@
   "checked": "2026-11-17"
  },
  "ecpay-7442": {
-  "sha256": "92a117b24a764240c26fb6ebed6322c9bfa289fb546452520c275e760421ad51",
-  "size": 537,
-  "checked": "2026-11-17"
+  "sha256": "92876c0c962b0b3927d8d17a9bf7a498969ea0c428cbb85affe1cf84c850d451",
+  "size": 662,
+  "checked": "2026-12-22"
  },
  "ecpay-7444": {
   "sha256": "ec26b6d4cf4e7a7f6e1221fb8f963880afd21c18d67f87223c739b9228106020",
@@ -315,19 +315,19 @@
   "checked": "2026-12-21"
  },
  "ecpay-aio-2856": {
-  "sha256": "0fc4e25e2db19d9fafb7c889ce2b3c2c42c35a606c315250c5b279d2763a57b7",
-  "size": 5797,
-  "checked": "2026-11-17"
+  "sha256": "48a5e44702f73ff9cdfd4ad2d2f4808b76c5e6213bba9487dc65a7341cc28749",
+  "size": 5839,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2858": {
-  "sha256": "e4bf88ecdde974a7f93c5d657c6da320cc164b76aebc386ad5eea9f00ee86570",
-  "size": 5357,
-  "checked": "2026-11-17"
+  "sha256": "a18ca7b3941fce9fb81d22ff36d16c54fe7aacbdc31b31d15d7eca4ddda0e22c",
+  "size": 5483,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2862": {
-  "sha256": "41bc3b51c283eca16e72dfff74b350e23142751cec33e8864a9ab28ba07a7da8",
-  "size": 13493,
-  "checked": "2026-11-17"
+  "sha256": "a4b28eb038aec8d922a88c9e3e83c9e383942dcdb4d8c2942fda4fa56ba073b9",
+  "size": 15319,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2864": {
   "sha256": "673172174946c74ad3f5ded47a7e4f65ac02f997ccbe8025e7133dda87fbc41c",
@@ -350,39 +350,39 @@
   "checked": "2026-12-21"
  },
  "ecpay-aio-2872": {
-  "sha256": "df5dcd3a46e6da07f2a89c6e529eba5a8ff69bd147d34d000c1413bb8095968a",
-  "size": 13475,
-  "checked": "2026-11-17"
+  "sha256": "3c9d878b8c0bb53ea21e75a056a7ed84a9e5226fb8dcd4a156354b4123ba8504",
+  "size": 15450,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2874": {
-  "sha256": "c9c10fdd0d27f5ebdba0757827418d21b40bb594162f97e0218a13009b771673",
-  "size": 14783,
-  "checked": "2026-11-17"
+  "sha256": "2b4dbbf35798a6612e53c98ecb94aee83892e61ddee904cea0623d42ab5170ae",
+  "size": 16958,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2876": {
-  "sha256": "eba3a1c8e7ef59f40de11c804e2c28ad7a5569e51a0192855d4f1edc375ee576",
-  "size": 14256,
-  "checked": "2026-11-17"
+  "sha256": "e510cbc9e990cff852a05236ab0c1fcd3578d369c53211c2b0ebf1aaad910fc9",
+  "size": 16247,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2878": {
-  "sha256": "3122716e7e9aa7ab50efec7f2ca5ef1af6d935527b46ccf065e845d87f34e9e4",
-  "size": 13854,
-  "checked": "2026-11-17"
+  "sha256": "756904d2da996533d7a692b89d78d6a746ecec6eff3bc133edce7dbb51d9ee36",
+  "size": 15102,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2881": {
-  "sha256": "c8da6572144c456bf83fd5ee2b18a1d237d4fba78de8e59336350a29e61024f6",
-  "size": 10548,
-  "checked": "2026-11-17"
+  "sha256": "68520ac8ffbb2c0593a41f98f78148424bc4b7cf44eb63cfa884e64e427602ba",
+  "size": 10516,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2885": {
-  "sha256": "a32b5ff608b52263ae2009281ada1c285a89c1217d8585a034f76c1532546a8e",
-  "size": 6913,
-  "checked": "2026-12-07"
+  "sha256": "80e82bb96851cee4d34d4db62ffa395ed43f8e69d4284ad17ca3ef4a59d5c9d0",
+  "size": 7540,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2890": {
-  "sha256": "727137b6f030d3d8059c143ee01e7451a181934ba7caf04d17f0ba68c731bff1",
-  "size": 7375,
-  "checked": "2026-11-17"
+  "sha256": "f6434d975ea45f812700573cf1b41f1218c4f640511d41625a1a2f141c21802c",
+  "size": 8432,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2892": {
   "sha256": "3d13545e7b29b003b78ebca12b0b49a35958c7bbcebc93159d77698601c6bd9c",
@@ -390,19 +390,19 @@
   "checked": "2026-12-21"
  },
  "ecpay-aio-2894": {
-  "sha256": "8187849f9509859c2902052b9e6e0d1d5c70b13cf8da181ff34c27ebc9cab3df",
-  "size": 7275,
-  "checked": "2026-12-07"
+  "sha256": "4fc4fcc0ffae833452ac75730abf64bebcc91214c018e82640de74ef8458fc3e",
+  "size": 7313,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2896": {
-  "sha256": "d156d01d96ca246cd4bb4002a2a1f3ff7cecb32d43c67ca4a6f70e79ae3e9a71",
-  "size": 10081,
-  "checked": "2026-11-17"
+  "sha256": "410b15e2f41ecdab6dccee89ed72364f17daf7187bece01fd8cd09789531cddd",
+  "size": 10838,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2898": {
-  "sha256": "b464d061235646762f67cce49e69cdcdf71e1b643010dd48bed40a7136c3cea3",
-  "size": 5168,
-  "checked": "2026-11-17"
+  "sha256": "0f749268bd2a043edd3fff18b2e7eadc74c29db7c3cb6b9a51f07becef83470b",
+  "size": 5625,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-2900": {
   "sha256": "b0243b203250181f5c6a8b9356a2e5f293ed450d5325ae677001b37efc3abb48",
@@ -430,9 +430,9 @@
   "checked": "2026-12-21"
  },
  "ecpay-aio-36991": {
-  "sha256": "e9af58955894460b09753ca468d99981db11e0fd40d0b642f720e65b794d4fb8",
-  "size": 10961,
-  "checked": "2026-11-17"
+  "sha256": "7d1c150d19b120a638db0e6ac6bf3fa024a9063ea755b73ab63dc6eaf2ee3e7b",
+  "size": 12725,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-37517": {
   "sha256": "6e23ee823894f80e8022227435d802a3c36811ef170fb35774e974c26af6c0da",
@@ -450,14 +450,14 @@
   "checked": "2026-11-17"
  },
  "ecpay-aio-53379": {
-  "sha256": "f182beee21cd39d341dc1c1474b2c1b0e08c53de02ecab2add73c845c2131b9b",
-  "size": 6790,
-  "checked": "2026-11-17"
+  "sha256": "7073ebd3f0a8fb4cac0b13ddc20c1efb55478eb8b105debb58ab05a85353d816",
+  "size": 6983,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-5615": {
-  "sha256": "4cc98b9bf90d6b49f7d5f995ebdc7753013ff4e67fb311fd7e6df81f226624db",
-  "size": 6614,
-  "checked": "2026-11-17"
+  "sha256": "587d60f6b53e6004dbd18a2ac3593ea1677788c4a94a031a53cc5b7992515ded",
+  "size": 7868,
+  "checked": "2026-12-22"
  },
  "ecpay-aio-5631": {
   "sha256": "b8f45f7b45b8b0dadc72d452e3aae8b2989ba9801c7ae5121952c0acded0af94",
@@ -595,9 +595,9 @@
   "checked": "2026-12-21"
  },
  "ecpay-invoice-14889": {
-  "sha256": "15c63b9414d60488c8ca8f9fc34e1b8dfe54aa9ab8c0fbd7e503555383426aaf",
-  "size": 4305,
-  "checked": "2026-11-17"
+  "sha256": "76da21dfa60e7c33c1fefe5a0b13d946500e4999efbe08742c51a625445829ec",
+  "size": 4266,
+  "checked": "2026-12-22"
  },
  "ecpay-invoice-14894": {
   "sha256": "4f99141d8b522f28ac5799cc4fd5735a67e8086af0d4b6915573f1aea393e909",
@@ -950,19 +950,19 @@
   "checked": "2026-11-17"
  },
  "ecpay-invoice-7859": {
-  "sha256": "bc3853de27736d80571c1c9e4e8b80717a5c9971478ab70dcb9357a8593d727c",
-  "size": 7644,
-  "checked": "2026-11-17"
+  "sha256": "7edd8b335d39a893ed4707cb08619d8bb4cda865def556fa7608c2954a32b5b8",
+  "size": 8559,
+  "checked": "2026-12-22"
  },
  "ecpay-invoice-7870": {
-  "sha256": "2df9413c0c5c5b237ff4bced7e96708bad3acc40023ff93f4b82b59b485ed67f",
-  "size": 9228,
-  "checked": "2026-11-24"
+  "sha256": "603c9fc93d3726e6294f2598ff70ef9022e3c0784cc88180d71a72aab4980586",
+  "size": 10056,
+  "checked": "2026-12-22"
  },
  "ecpay-invoice-7875": {
-  "sha256": "09ff5f659256c7385772cdc8b4f44feec3571016e925a651334c2b31a7f9f842",
-  "size": 6623,
-  "checked": "2026-11-17"
+  "sha256": "589d83e726732f8f337fdc6fdef370505e59f545a5172502c5f796fcfd5c1d75",
+  "size": 7321,
+  "checked": "2026-12-22"
  },
  "ecpay-invoice-7881": {
   "sha256": "13b011f0e5a7908fb36cb23b7af97df199fc1acc618ae4fa7edb99225fae87b6",
@@ -1090,9 +1090,9 @@
   "checked": "2026-11-17"
  },
  "einvoice-net-tw": {
-  "sha256": "59daa7a546f56bf1cbf6eb45918ab615722d60cec92fc9054fc542051fe8c2b2",
-  "size": 26437,
-  "checked": "2026-11-17"
+  "sha256": "afae01affb4ad8b0d0e9388aa431ecb69936c69126ee0c79ec02eae73937f2d0",
+  "size": 32762,
+  "checked": "2026-12-22"
  },
  "ezpay-allowance-void-search-1-0-1": {
   "sha256": "1250d51f46a1c0b3885ef221897d958a2f21df824cc5458be55dd41c1fb9489d",
@@ -1395,9 +1395,9 @@
   "checked": "2026-11-17"
  },
  "mof-download-business": {
-  "sha256": "6cb8fdf2f7976a50ae24871d88b0a6541ab3ca2d9ecd40b1a0d014d1011ee84a",
-  "size": 3374,
-  "checked": "2026-12-07"
+  "sha256": "35990c9bf336dbbe38483bf462c5466c97e850e07364c1a0cd62a0fd57e3b79b",
+  "size": 3360,
+  "checked": "2026-12-22"
  },
  "mof-einvoice-api-spec-v1-9": {
   "sha256": "c777ceb00f80abc210e36beba0c11f1cbdfa290058afe30d98a332c1b6f444f4",
@@ -1580,9 +1580,9 @@
   "checked": "2026-12-21"
  },
  "pandago-odr-docs": {
-  "sha256": "5971ce3c80cd4f552aeff225b52b3baf53e4dcf983809cec7cddbe0b35a1cdf5",
-  "size": 787830,
-  "checked": "2026-12-07"
+  "sha256": "7beb4d2d2da60256a43909a61de5e008c68acd8df1f7885e0cdd9abcdbf15b9b",
+  "size": 789593,
+  "checked": "2026-12-22"
  },
  "pandago-tw": {
   "sha256": "b4840f35a9deadae9f05e3c9c89b62612651801cdfc1923f6734f1d5cccae924",
@@ -2185,9 +2185,9 @@
   "checked": "2026-12-21"
  },
  "payuni-page-350": {
-  "sha256": "7e23468d2a55eea8904516e3414d751e642bd41a9312e1ad8f28b28a256b948a",
-  "size": 17959,
-  "checked": "2026-11-18"
+  "sha256": "bcefae8658c62c83376f07f1f92dbfc72f316b7c7e8bf71e81ee07e3ef7278dc",
+  "size": 19734,
+  "checked": "2026-12-22"
  },
  "payuni-page-36": {
   "sha256": "5700080dc89d35a682baded8e820abde165e978c1bda18b2bb6c24b6a4989f1e",
@@ -2565,9 +2565,9 @@
   "checked": "2026-11-17"
  },
  "tappay-github-tappay-web-example": {
-  "sha256": "1b20a812352f83af46a2388cba4a3761a279ff95016f96bc724990dc1088fb89",
-  "size": 303440,
-  "checked": "2026-11-17"
+  "sha256": "2d5360e7edae3800bb462132731355d723f454a0598b2987fb272f53efaab656",
+  "size": 305543,
+  "checked": "2026-12-22"
  },
  "tappay-github-tappay-web-example-releases": {
   "sha256": "978bc19272584fc37af23e31349e385b3bb828777ea3c5f0b2bd0b4e1b1f48d3",
@@ -2585,9 +2585,9 @@
   "checked": "2026-11-24"
  },
  "tappay-jko-pay-zh-back": {
-  "sha256": "ffc8113840d0c81ea0d86ffbcb260c434bdfa11df67ac12b2e90212994c12fb3",
-  "size": 64418,
-  "checked": "2026-11-24"
+  "sha256": "3a64c54e46234f1881f56ddda53a3b613fc6f5cd552c36a19e53b257b14ced76",
+  "size": 65479,
+  "checked": "2026-12-22"
  },
  "tappay-oppay-zh-web-front": {
   "sha256": "0e8e2cd0e95a496796297b150750a3e4a45702f65fd028e39482c22b375ce5f0",
@@ -2615,19 +2615,19 @@
   "checked": "2026-12-21"
  },
  "tappay-tutorial-zh-back": {
-  "sha256": "70a2144d6220b309608fb0aa20144ed17e9f45a05d195bb5c84f68828873e37f",
-  "size": 91597,
-  "checked": "2026-11-24"
+  "sha256": "5542ed4cf0a1930f2634211f8270fb1509be16ee5e6754351f6e5d60d1d0cd39",
+  "size": 92658,
+  "checked": "2026-12-22"
  },
  "tappay-tutorial-zh-reference": {
-  "sha256": "81207637f54edfaabfb717aa5c64b62dfb8690a9ed1229392517fa51fd6bb8e4",
-  "size": 151338,
-  "checked": "2026-11-24"
+  "sha256": "761d370889c35a9d02e0c07f26c3c16a0456e7942e1724e3e74303fa54b3562c",
+  "size": 153272,
+  "checked": "2026-12-22"
  },
  "tappay-tutorial-zh-web-front": {
-  "sha256": "2a846f2aeb68d5dfdd00d32589b168398f958f752a0bc6412c7752f163561945",
-  "size": 56110,
-  "checked": "2026-11-17"
+  "sha256": "9171a6b6a83b0a90d8dbe0b2c9f51d2fad038e1ab8b514c076a9f52d1d0671dd",
+  "size": 69098,
+  "checked": "2026-12-22"
  },
  "tcat-ezcat": {
   "sha256": "53eb1e2abd4d94bcf7406a553a45cd32a80a780118b87e9ad19d81be257b3e2b",
@@ -2670,8 +2670,8 @@
   "checked": "2026-11-17"
  },
  "youshop-pricing": {
-  "sha256": "2f2dfca434750dedb92cbd32a4186f1e993e9a12fdf8128cec261dc25ba52d20",
-  "size": 193339,
-  "checked": "2026-11-24"
+  "sha256": "7267728a48d29ff6c86d7bd920972bf727038d0ee1137a0b998e3bc21c793edc",
+  "size": 193579,
+  "checked": "2026-12-22"
  }
 }

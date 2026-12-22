@@ -57,7 +57,11 @@
 | **e首發票（矽聯科技）** | 網址已改 serv.einv.tw（youshop.com.tw 轉址過去），支援多電商平台 API 串接、Email/SMS/LINE 通知 | public（docs.einv.tw/developer，線上申請 API 測試帳號） | 小型，尚未收錄 |
 | 其餘 ~125 家 | 長尾，多為區域性或垂直產業 | contract | — |
 
-**訊航科技**（einvoice.net.tw，統編 80129529）就是速買配 SmilePay 的加值中心，已由 [SMILEPAY_API_REFERENCE.md](SMILEPAY_API_REFERENCE.md) 涵蓋。
+**訊航科技**（einvoice.net.tw，統編 80129529）就是速買配 SmilePay 的加值中心，已由 [SMILEPAY_API_REFERENCE.md](SMILEPAY_API_REFERENCE.md) 涵蓋。官網價格（2026-12-22 查）：
+- 免月租，按張計價，每張 0.1 元起（含稅；10 萬張方案）。
+- 預購張數沒有使用期限。
+- 當月有使用就最低扣抵 50 張，完全沒用則不扣。
+- 首次設定費 200 元另計。
 
 完整名單查詢：https://www.einvoice.nat.gov.tw/ptl008w
 
