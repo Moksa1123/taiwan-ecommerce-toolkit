@@ -2384,6 +2384,111 @@
   "size": 174349,
   "checked": "2026-11-17"
  },
+ "sf-iuop-async-print": {
+  "sha256": "25d571d2cbe406f8b91b5302cf647d7a66566d5bbed1af18ce45fad724565aa3",
+  "size": 3952,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-async-print-result": {
+  "sha256": "8a0a5a84ae8e99971dfeb59d4af3128ed82754140e785208b66867e662319628",
+  "size": 2950,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-cancel-order": {
+  "sha256": "cf4d83eb557390779d45ab4f1a083e7f96445617f04805944d16eac6dc9b1197",
+  "size": 2307,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-common-errors": {
+  "sha256": "e7629219231decc6b192253764198f3989459cdda5598c5f84b8ad776e169e06",
+  "size": 23085,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-create-order": {
+  "sha256": "c6eb7bcfeda67f017220a1502a0eb8a93314cb88010e7decc6013c2290df323a",
+  "size": 28395,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-crypto-sample": {
+  "sha256": "0a66b02a6cfa64364bf396b41835191bc0d42dba438eef3d680f8d9e07e98aa5",
+  "size": 1282,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-domestic-product-code": {
+  "sha256": "429c0a1c8be952e8541f5510fedf34dac5b55db7bc4a6e6ea29cc35df449d2bd",
+  "size": 1264,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-guide-cred": {
+  "sha256": "6c87d534468ce658c8e5a73b63572433551cd2b4ffd3755c5aa5fc55ae9fc34b",
+  "size": 1897,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-guide-env": {
+  "sha256": "44f087ba6a13e57029188c49293cc5880b286ca377b3c01a8175697f295af5b3",
+  "size": 1039,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-label": {
+  "sha256": "43843ffaffbec4d7127b1660edeb8f98919485be679b0ce44d6fff20e3c7bf49",
+  "size": 3927,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-localization": {
+  "sha256": "b976591b2f05a2672183fd191a767c235a93d6c5444e5514822b029e0035a59a",
+  "size": 1451,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-msgtype-list": {
+  "sha256": "44dba39454730ed3dd6982fa44d30b47a69a31dc4c33befe95333ce60cc153b4",
+  "size": 2568,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-opcode": {
+  "sha256": "69b22c59267f6d5179b7a220b0e27c22fc1c501576eb38b04be9a88c793fe5b5",
+  "size": 7177,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-product-code": {
+  "sha256": "21f6128e600f311d9d80841030ca1e876259bded686376f1cc243e44420f70a6",
+  "size": 5884,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-query-order": {
+  "sha256": "c5aa8f8418788f33ca152539e54b737e15166ce37e30015930e4d8ba8d5a19da",
+  "size": 14239,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-related-api": {
+  "sha256": "43c587c7b3f2bd811a4082218a4784f638366bcc8b011af0a482e6a4abafd367",
+  "size": 946,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-response-code": {
+  "sha256": "289bf48797ac8c6542b1b545c6b5e6a6e5ec0568a465a30bbab3ae1f28a309e9",
+  "size": 1142,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-route-query": {
+  "sha256": "3a87f2203d85e457a4e40a801e2edeffe3021a265cdab3ee2fd902834810997d",
+  "size": 5550,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-token": {
+  "sha256": "fe5fdf3df3ddf9ff045c6e77718d83f93d9ae8d9840eee2747adaebddad3dece",
+  "size": 2184,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-track-push": {
+  "sha256": "0978064134358029cbdc9b95ea68506d9fd59b2acd24725f39347557e35f2353",
+  "size": 8796,
+  "checked": "2026-12-17"
+ },
+ "sf-iuop-value-added": {
+  "sha256": "9a7c97659441644bcf9aa84352907b15f65e60a7c080994df429be97bd33d26c",
+  "size": 2288,
+  "checked": "2026-12-17"
+ },
  "shopline-api-event": {
   "sha256": "a37a2fdcf222efe812cae347621f84553ea9fcee40d1aedd23fc51769f7571f7",
   "size": 13885,
