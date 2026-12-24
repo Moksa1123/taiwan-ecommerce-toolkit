@@ -104,9 +104,9 @@ Claude plugin (Claude Code; also in the Claude directory once approved):
 Other AI coding tools, or one skill only (npx with a pinned version):
 
 ```bash
-npx taiwan-invoice-skill@2.9.15 init     # e-invoice
-npx taiwan-payment-skill@1.5.20 init     # payment
-npx taiwan-logistics-skill@1.4.19 init   # logistics
+npx taiwan-invoice-skill@2.9.16 init     # e-invoice
+npx taiwan-payment-skill@1.5.21 init     # payment
+npx taiwan-logistics-skill@1.4.20 init   # logistics
 ```
 
 Manual copy: put a skill folder where your assistant loads skills, e.g. `cp -r taiwan-payment ~/.claude/skills/`.
@@ -117,7 +117,7 @@ Requirements: Python 3 for the bundled scripts (standard library only; the AES e
 
 ```bash
 cd /path/to/your/project
-npx taiwan-payment-skill@1.5.20 init --ai claude    # or cursor, windsurf, copilot, codex, gemini, all ...
+npx taiwan-payment-skill@1.5.21 init --ai claude    # or cursor, windsurf, copilot, codex, gemini, all ...
 ```
 
 Supported tools and their skill folders: [docs/guide.zh-TW.md](docs/guide.zh-TW.md).
