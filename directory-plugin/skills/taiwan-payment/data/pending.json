@@ -465,6 +465,20 @@
    "why_not_found": "已實測：CloseStatus=1 全額退（CloseType=-1 → trade/cancel）成功，查詢 TradeStatus 3、CloseStatus 3、CloseAmt 0、RefundStatus/RefundType 空（em925 2026-11-19）；未實測：狀態 7 送 CloseType=2 是否回 RefundType 3、部分退款用 CloseType=1、Click to Pay 部分請退款、狀態 1 直接送 CloseType=2",
    "asked_by": "taiwan-toolkit（em925-App 回報 2026-11-19）",
    "status": "部分完成 2026-11-19"
+  },
+  {
+   "date": "2026-12-25",
+   "question": "速買配刷卡失敗通知的 SmilePay_VerifyCode 用 0 還是訂單金額計算？",
+   "why_not_found": "後台說明沒明寫，官方範例程式用收到的 Amount（失敗時為 0）；沒收過真實通知",
+   "asked_by": "taiwan-toolkit（速買配後台改版整理 2026-12-25）",
+   "status": "open"
+  },
+  {
+   "date": "2026-12-25",
+   "question": "速買配 SPPayment_QueryStatus.asp 未付款時回什麼、ErrorCode 有哪些值？",
+   "why_not_found": "後台說明沒寫；沒有呼叫過",
+   "asked_by": "taiwan-toolkit（速買配後台改版整理 2026-12-25）",
+   "status": "open"
   }
  ]
 }

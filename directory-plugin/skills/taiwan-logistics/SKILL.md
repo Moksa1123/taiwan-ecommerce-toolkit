@@ -54,11 +54,11 @@ key column (code, field name, operation), and cite `doc_url` in the answer.
 |---|---|---|---|
 | `data/field-mappings.json` | 22 | field | `field_name`, `field_zh`, `ecpay_name`, `newebpay_name`, `payuni_name`, `smilepay_name` |
 | `data/logistics-types.json` | 57 | logistics_type | `logistics_type`, `logistics_sub_type`, `name_zh`, `provider`, `type`, `collection_available` |
-| `data/operations.json` | 52 | operation | `operation`, `operation_zh`, `ecpay_endpoint`, `newebpay_endpoint`, `payuni_endpoint`, `method` |
-| `data/pending.json` | 36 | — | `date`, `question`, `why_not_found`, `asked_by`, `status` |
+| `data/operations.json` | 54 | operation | `operation`, `operation_zh`, `ecpay_endpoint`, `newebpay_endpoint`, `payuni_endpoint`, `method` |
+| `data/pending.json` | 37 | — | `date`, `question`, `why_not_found`, `asked_by`, `status` |
 | `data/providers.json` | 21 | provider | `provider`, `name_zh`, `name_en`, `type`, `api_available`, `test_merchant_id` |
 | `data/status-codes-1.json` | 496 | status | `provider`, `code`, `status_zh`, `status_en`, `category`, `description` |
-| `data/status-codes-2.json` | 424 | status | `provider`, `code`, `status_zh`, `status_en`, `category`, `description` |
+| `data/status-codes-2.json` | 452 | status | `provider`, `code`, `status_zh`, `status_en`, `category`, `description` |
 | `data/status-codes-3.json` | 171 | status | `provider`, `code`, `status_zh`, `status_en`, `category`, `description` |
 
 Files with a number suffix (`error-codes-1.json`, …) are one data set split by provider to stay

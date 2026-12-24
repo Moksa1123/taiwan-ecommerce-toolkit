@@ -13,6 +13,9 @@
 >
 > 來源：速買配官方 WooCommerce 外掛 **1.1.23**（`smilepay-module-for-woocommerce`）與 **4.3.3**（各功能分檔，
 > 附 ReadMe 修訂日期 2023/03/31）。兩版不一致處逐項註明。
+>
+> 2026-12-24 依**商家後台「程式串接說明」（要登入）**補上通知檢核碼、C2C 批次列印、黑貓運費、貨況碼 700～907、
+> `C2CPayment.asp` 錯誤碼與固定 IP 名單。這批內容是整理重點，**都沒有實際呼叫過，也沒收過真實通知**。
 
 ---
 
@@ -122,6 +125,22 @@ SmilePay 物流 API **沒有計算 CheckMacValue 之類的簽章**，而是透�
 | `Verify_key` | ● | 共享密鑰 |
 | `Rvg2c` | △ | 部分端點需要（如 `SPPayment.asp`、退貨便、TCAT 列印） |
 
+這裡說的是**呼叫 API** 不用算簽章。反過來，速買配送來的**貨況通知**有檢核碼可以驗，見[驗證貨況通知](#驗證貨況通知smilepay_verifycode)。
+
+### 固定 IP 名單（選用）
+
+商家後台「API 安全性設定」可登記自己的主機 IP（2026-12-24 後台說明，未實測）：
+
+| 項目 | 內容 |
+|------|------|
+| 數量 | 最多 3 個固定 IP |
+| 影響的 API | `SPPayment.asp`、`C2CPayment.asp`、`C2CPaymentU.asp`，含 `/api_test/` 底下的 |
+| 不在名單 | 請求被擋；同一 IP 在 10 分鐘內被擋 5 次，會暫停連線速買配所有服務 |
+| 誰能改 | 只有主帳號，要經 Email 驗證 |
+
+- 主機沒有固定出口 IP 就不要設，否則取號會中斷；換主機前先更新名單
+- C2C 列印是用**瀏覽器**直接開 `C2CPayment.asp`／`C2CPaymentU.asp`，連線 IP 是操作人員的電腦，不是主機。設了名單後可能因此被擋（推論，未實測）
+
 ### PHP 範例
 
 ```php
@@ -188,6 +207,7 @@ status = root.findtext('Status')
 | `C2CPayment.asp` | POST | C2C **取貨付款** 取交貨便號碼 |
 | `C2CPaymentU.asp` | POST | C2C **純取貨（不付款）** 取交貨便號碼 |
 | `B2CPayment.asp` | POST | B2C 大宗寄倉取交貨便號碼 |
+| `C2C_MultiplePrint.asp` | GET | C2C 批次列印寄件單，A4 版型（單張版在另一台主機，見[批次列印](#7-11--全家-c2c-批次列印)） |
 | `B2C_MultiplePrint.asp` | GET | B2C 列印託運單（多單列印） |
 | `C2BPayment.asp` | GET | C2B 退貨便列印 |
 | `LogisticsEmap.asp` | GET | 電子地圖選店（C2C / B2C 共用） |
@@ -198,6 +218,7 @@ status = root.findtext('Status')
 |------|------|------|
 | `ezcatGetTrackNum.asp` | POST | 取得黑貓託運編號（TrackNum） |
 | `ezcatPrintDelivery.asp` | GET | 列印黑貓託運單 |
+| `ezcatDeliveryFee.asp` | GET | 試算黑貓運費 |
 
 ### 電子地圖 / mtmk
 
@@ -731,6 +752,27 @@ $print_url = sprintf(
 echo "<a href='{$print_url}' target='_blank'>列印託運單</a>";
 ```
 
+### 7-11 / 全家 C2C 批次列印
+
+一次列印多張店到店寄件單，要先完成 C2C 取號（商家後台說明 2026-12-24，未實測）。兩種版型參數相同，**主機不同**：
+
+| 版型 | 網址 |
+|------|------|
+| A4 多單合併 | `GET https://ssl.smse.com.tw/api/C2C_MultiplePrint.asp` |
+| 一張一頁 | `GET https://ap.smilepay.net/ap/logistics/C2C_MultiplePrint` |
+
+| 參數 | 必填 | 說明 |
+|------|------|------|
+| `Dcvc` | ● | 商家代號 |
+| `Rvg2c` | ● | 參數碼 |
+| `Verify_key` | ● | 共享密鑰 |
+| `PinCodes` | ● | 交貨便代號，半形逗號分隔，最多 20 筆 |
+| `Pay_subzg` | △ | `7NET`（預設）或 `FAMI` |
+
+- `PinCodes` 放的是**交貨便代號**，不是 B2C 批次列印用的 `smseid`
+- 一次請求只能指定一個 `Pay_subzg`，7-11 和全家要分開印
+- 回應是 HTML 列印頁，沒有錯誤碼表
+
 ### 7-11 B2C 列印（多單合併）
 
 ```
@@ -779,6 +821,31 @@ $url = 'https://ssl.smse.com.tw/api/ezcatPrintDelivery.asp?' . http_build_query(
 ]);
 ```
 
+### 黑貓運費試算
+
+依尺寸、溫層、距離查運費（商家後台說明 2026-12-24，未實測）。
+
+```
+GET https://ssl.smse.com.tw/api/ezcatDeliveryFee.asp
+```
+
+| 參數 | 必填 | 說明 |
+|------|------|------|
+| `Dcvc` | ● | 商家代號 |
+| `Rvg2c` | ● | 參數碼 |
+| `Verify_key` | ● | 共享密鑰 |
+| `Package_size` | ● | `0001` 60cm、`0002` 90cm、`0003` 120cm、`0004` 150cm；冷藏、冷凍不能用 150cm |
+| `Temperature` | ● | `0001` 常溫、`0002` 冷藏、`0003` 冷凍 |
+| `Type` | ● | `81` 貨到收現、`82` 宅配、`83` 逆物流（同 `Pay_zg`） |
+| `Amount` | ● | 金額 |
+| `Address` | △ | 收件地址，最長 100 字；速買配用它算距離 |
+| `Distance` | △ | `00` 同縣市、`01` 本島外縣市、`02` 離島 |
+| `Is_protect` | △ | 是否報值：`Y`／`N`（預設） |
+
+- `Address` 和 `Distance` 擇一；兩個都給時以 `Address` 為準
+- `Package_size` 是代碼，和 `ezcatGetTrackNum.asp` 的 `package_size`（`60`／`90`／`120`／`150`）寫法不同，不要混用
+- 回應是 XML，根元素 `<SmilePayEzcat>`：`Status`（`1` 成功）、`Desc`、`DeliveryFee`（運費）
+
 ### C2B 退貨便列印
 
 ```
@@ -797,7 +864,63 @@ GET https://ssl.smse.com.tw/api/C2BPayment.asp
 ## 通知與貨況
 
 物流貨況變更時，SmilePay 會 POST 到取號時提供的 `Logistics_Roturl`。
-**CVS 與 TCAT 走不同的 webhook 處理邏輯**。
+**CVS 與 TCAT 走不同的 webhook 處理邏輯**，但檢核碼的驗法相同。
+
+### 驗證貨況通知（SmilePay_VerifyCode）
+
+> 來源：速買配商家後台「程式串接說明」（要登入，2026-12-24 查閱）。算法以官方範例值核對過，**還沒收過真實通知**。
+
+7-11 B2C、C2C、黑貓的貨況通知都會帶 `SmilePay_VerifyCode`，32 位大寫十六進位。
+
+| 步驟 | 內容 |
+|------|------|
+| 1. 金鑰 | `Verify_key`、半形冒號、4 位數的商家驗證參數（`Mid`），三段直接相接 |
+| 2. 訊息 | JSON 陣列，依序放 `Smseid`、金額、日期三個**字串**，中間不留空白 |
+| 3. 結果 | HMAC-MD5，轉成 32 位大寫十六進位 |
+
+- **日期是速買配送出通知的當天**（台灣時間，`YYYYMMDD`），不是出貨日或取貨日。同一筆物流單隔天再收到通知，檢核碼會不同
+- 官方的通知欄位表沒有列 `Amount`、`Process_date`。收到的內容有帶就用收到的；沒有就用訂單的收款金額和當天日期，並多試前一天，避免跨午夜誤判
+- 商家沒有設定驗證參數時，這個欄位無效；更換驗證參數後，舊訂單仍用舊值計算
+- 付款通知另外帶 `Mid_smilepay`，兩個分開驗；`SmilePay_VerifyCode` 驗失敗時不可改用 `Mid_smilepay` 放行
+
+<!-- verify: smilepay-logistics-verifycode -->
+```python
+import hashlib
+import hmac
+import json
+from datetime import datetime, timedelta, timezone
+
+TAIPEI = timezone(timedelta(hours=8))
+
+
+def calc_verify_code(verify_key: str, mid: str, smseid: str, amount, ymd: str) -> str:
+    """mid 是後台的商家驗證參數（4 位數字，用字串存）；ymd 是 YYYYMMDD"""
+    message = json.dumps([smseid, str(amount), ymd], separators=(',', ':'), ensure_ascii=False)
+    key = f'{verify_key}:{mid}'.encode('utf-8')
+    return hmac.new(key, message.encode('utf-8'), hashlib.md5).hexdigest().upper()
+
+
+def check_logistics_notice(form: dict, verify_key: str, mid: str, order_amount: int, now=None):
+    """True 通過；False 要拒收；None 是通知沒帶檢核碼"""
+    received = form.get('SmilePay_VerifyCode')
+    if received is None:
+        return None
+    if not verify_key or not mid or not form.get('Smseid'):
+        return False
+    amount = form.get('Amount') or order_amount
+    if form.get('Process_date'):
+        days = [form['Process_date'].replace('/', '')]
+    else:
+        now = now or datetime.now(TAIPEI)
+        days = [(now - timedelta(days=n)).strftime('%Y%m%d') for n in (0, 1)]
+    return any(hmac.compare_digest(calc_verify_code(verify_key, mid, form['Smseid'], amount, day).encode('utf-8'),
+                                   received.encode('utf-8')) for day in days)
+```
+
+驗過之後仍要比對 `Smseid` 與訂單紀錄。沒帶檢核碼的通知，建議先記錄、人工確認，不要直接改訂單狀態。
+
+**待確認**：實際通知會不會帶 `Amount`、`Process_date`；純取貨（不收款）的訂單計算時金額是多少。
+第一次收到真實通知時先記錄完整內容，確認算得出相同的值，再開啟拒收。
 
 ### CVS 貨況通知
 
@@ -812,6 +935,7 @@ GET https://ssl.smse.com.tw/api/C2BPayment.asp
 | `EshopOrderNo` | B2C：大宗寄倉編號 |
 | `Storeid` | 門市代號 |
 | `Storename` | 門市名稱 (可能 BIG5 編碼) |
+| `SmilePay_VerifyCode` | 檢核碼，見[驗證貨況通知](#驗證貨況通知smilepay_verifycode) |
 
 #### Shipstatus 對照（C2C 7-11 / 全家）
 
@@ -837,6 +961,38 @@ GET https://ssl.smse.com.tw/api/C2BPayment.asp
 | `6` | 退貨已取貨 | — |
 | `7` | 退貨已至物流中心 | — |
 | `11` | 已出貨（廠商出貨給大智通） | shipped |
+
+#### Shipstatus 700～907（超商）
+
+來源：商家後台說明（要登入，2026-12-24），兩版外掛都沒有處理，也沒收過真實通知。
+
+| 代碼 | 中文意思 | 適用 |
+|------|---------|------|
+| `700` | 物流中心收件成功 | B2C |
+| `709` | 物流中心收件時商品未到 | B2C |
+| `731` | 商品瑕疵 | B2C |
+| `732` | 超才（超過材積限制） | B2C |
+| `733` | 違禁品 | B2C |
+| `735` | 已過門市進貨日 | B2C |
+| `736` | 門市關轉 | B2C |
+| `760` | 物流中心理貨中 | B2C |
+| `761` | 商品遺失 | B2C |
+| `762` | 門市不配送 | B2C |
+| `799` | 到貨不正常 | B2C |
+| `811` | 收件門市要重選 | C2C、B2C |
+| `812` | 收件門市已更新，`Storeid` 是新門市 | C2C、B2C |
+| `821` | 退貨門市要重選 | C2C |
+| `822` | 退貨門市已更新，`Storeid` 是新門市 | C2C |
+| `901` | 商品遺失，查詢中 | C2C、B2C |
+| `902` | 確定遺失 | C2C、B2C |
+| `903` | 進入判賠流程 | C2C、B2C |
+| `904` | 判賠完成 | C2C、B2C |
+| `905` | 物流中心待宅配 | C2C |
+| `906` | 已提交宅配資料 | C2C |
+| `907` | 宅配出貨 | C2C、B2C |
+
+- 不認得的代碼要記錄並照常回應成功字串，不要當成錯誤
+- 收到 `811`、`821` 要通知人員重選門市；收到 `812`、`822` 要更新訂單上的門市
 
 #### 編碼處理（重要！）
 
@@ -874,6 +1030,7 @@ echo "<Roturlstatus>訂單編號:{$id} 速買配追蹤碼:{$smseid} 沒有對應
 | `Shipstatus` | 主貨況狀態碼 |
 | `DetailStatus` | 配送異常子狀態碼（如有，優先處理） |
 | `Payment_no` | TCAT 託運單號 |
+| `SmilePay_VerifyCode` | 檢核碼，見[驗證貨況通知](#驗證貨況通知smilepay_verifycode) |
 
 #### Shipstatus 對照（黑貓）
 
@@ -955,6 +1112,8 @@ echo "<Roturlstatus>接收到配送異常{$detailstatus}</Roturlstatus>";
 ```
 
 ### 完整 PHP 通知處理範例
+
+這段依外掛 1.1.23 的寫法整理，外掛沒有驗檢核碼。實際使用時，先依[驗證貨況通知](#驗證貨況通知smilepay_verifycode)驗過 `SmilePay_VerifyCode` 再更新訂單。
 
 ```php
 <?php
@@ -1200,6 +1359,20 @@ $retcat_smseid = (string)$xml->SmilePayNO;
 | `C2CPayment.asp`、`C2CPaymentU.asp`、`ezcatPrintDelivery.asp` | `-1001` | `ID Error` | `smseid`／`Smseid` 或帳號不正確 |
 | `B2CPayment.asp`、`C2BPayment.asp` | `-1001` | `Input Data Error` | 參數不完整 |
 
+#### C2CPayment.asp／C2CPaymentU.asp 錯誤碼
+
+`-1001` 為實測；其餘來自商家後台說明（要登入，2026-12-24），未實測。**同一個代碼在 `SPPayment.asp` 的意思不同**，要連同端點一起記錄。
+
+| Status | Desc | 意思 | 處理 |
+|--------|------|------|------|
+| `-1001` | `ID Error` | 交易編號或帳號不正確 | 核對 `smseid`、`Dcvc` |
+| `-1002` | `Source Data Error` | 檢查碼錯誤 | 核對 `Verify_key` |
+| `-1003` | `Order Error` | 查無訂單 | `smseid` 要用第一階段回傳的 `SmilePayNO` |
+| `-2001` | `Can not use this Pay_zg service` | 不能用這個付款模式 | 確認已開通 C2C，且取貨付款／純取貨呼叫對應的端點 |
+| `-2002` | `User Data Error` | 日期格式錯誤 | 檢查第一階段送出的日期 |
+| `-3001` | `C2C Repeat Take` | 中文說明是沒有交易金額，英文字面是重複取號，兩者不一致 | 先查這筆是否已取過號，再查金額；不要直接重試 |
+| `-3002` | `Receiver Storeid Error` | 取貨門市錯誤 | 重選門市後重新建單 |
+
 `ezcatGetTrackNum.asp`、`B2C_MultiplePrint.asp` 缺參數時回 HTTP 500 錯誤頁（Big5 HTML），不是 XML；呼叫端要先檢查 HTTP 狀態與內容是否為 XML。
 
 ### 連線錯誤
@@ -1311,12 +1484,15 @@ A：黑貓比超商更嚴格，常見原因：
 
 ### Q6：通知端點要不要驗證簽章？
 
-A：SmilePay 物流通知**不送簽章**，也沒有 IP 白名單可驗。
+A：要。通知會帶 `SmilePay_VerifyCode`（商家後台說明 2026-12-24，尚未收過真實通知；兩版外掛都沒有驗）。
 建議的防護方式：
-1. 比對 `Smseid` 是否與訂單記錄的 `_smilepay_logistic_info[smseid]` 一致。
-2. URL 帶 secret token (例如 `/wc-api/smilepay_cvs_logistic_status?token=xxx`)，
+1. 依[驗證貨況通知](#驗證貨況通知smilepay_verifycode)重算檢核碼，不符就拒收。
+2. 比對 `Smseid` 是否與訂單記錄的 `_smilepay_logistic_info[smseid]` 一致。
+3. URL 帶 secret token (例如 `/wc-api/smilepay_cvs_logistic_status?token=xxx`)，
    server 端驗證 token。
-3. 寫入 log 後，再定期對帳。
+4. 寫入 log 後，再定期對帳。
+
+本文沒有查到速買配公布通知的來源 IP。後台的「固定 IP 名單」管的是商家呼叫速買配，不能拿來驗通知。
 
 ### Q7：物流訂單成立失敗，要怎麼處理？
 
@@ -1337,7 +1513,7 @@ WC 端記得**禁用「貨到付款」金流**避免重複扣款。
 | 比較 | C2C 店到店 | B2C 大宗寄倉 |
 |------|-----------|-------------|
 | 取號 API | `C2CPayment(U).asp` | `B2CPayment.asp` |
-| 列印 API | 自帶 (`types=Web`) | `B2C_MultiplePrint.asp` |
+| 列印 API | 自帶 (`types=Web`)；批次用 `C2C_MultiplePrint` | `B2C_MultiplePrint.asp` |
 | 適合對象 | 個人 / 小批量出貨 | 商家大量出貨 |
 | 號碼格式 | `paymentno` + `validationno` | `766` + `EshopOrderNo` |
 | 可選店 | 7-11 / 全家 | 僅 7-11（全家 B2C 目前未提供） |

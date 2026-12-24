@@ -21,8 +21,8 @@ each provider's official documentation:
 | Skill | Covers | Data rows (JSON) |
 |---|---|---|
 | `taiwan-invoice` | Issue, void and allowance flows for Taiwan e-invoices; MOF platform queries | 477 |
-| `taiwan-payment` | Checkout, notifications, refunds and signatures for Taiwan payment gateways and wallets | 3337 |
-| `taiwan-logistics` | Convenience-store pickup, home delivery, cold chain, store maps, on-demand delivery | 1279 |
+| `taiwan-payment` | Checkout, notifications, refunds and signatures for Taiwan payment gateways and wallets | 3344 |
+| `taiwan-logistics` | Convenience-store pickup, home delivery, cold chain, store maps, on-demand delivery | 1310 |
 
 Each skill ships its `SKILL.md`, provider references, code examples in Markdown and the data set as JSON
 (endpoints, field mappings, error and status codes, each row with its official `doc_url`).

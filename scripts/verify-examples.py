@@ -382,6 +382,27 @@ def test_smilepay():
     for c in v['cases']:
         check(f'[SmilePay] {c["name"]}：Mid_smilepay 與官方外掛相同',
               lambda: str(cls.calc_mid_smilepay(c['mid'], int(c['amount']), c['smseid'])) == c['expected'])
+    for c in v['verify_code']['cases']:
+        check(f'[SmilePay] {c["name"]}：SmilePay_VerifyCode 與 OpenSSL 依公式算出的值相同',
+              lambda: cls.calc_verify_code(c['verify_key'], c['mid'], c['smseid'], int(c['amount']),
+                                           c['process_date']) == c['expected'])
+
+    c = v['verify_code']['cases'][0]
+    svc = cls('1', '1', c['verify_key'], c['mid'])
+    d = c['process_date']
+    form = {'Data_id': 'T1', 'Smseid': c['smseid'], 'Amount': c['amount'],
+            'Process_date': f'{d[:4]}/{d[4:6]}/{d[6:]}', 'SmilePay_VerifyCode': c['expected'],
+            'Mid_smilepay': str(cls.calc_mid_smilepay(c['mid'], int(c['amount']), c['smseid']))}
+
+    def result(**changes):
+        r = svc.verify_notification({k: x for k, x in {**form, **changes}.items() if x is not None})
+        return r.verified, r.needs_query
+    check('[SmilePay] 兩個檢核欄位都對才通過', lambda: result() == (True, False))
+    check('[SmilePay] SmilePay_VerifyCode 錯或空白時，Mid_smilepay 對也不放行',
+          lambda: result(SmilePay_VerifyCode='0' * 32) == (False, False)
+          and result(SmilePay_VerifyCode='') == (False, False))
+    check('[SmilePay] Mid_smilepay 錯時不通過', lambda: result(Mid_smilepay='1') == (False, False))
+    check('[SmilePay] 沒帶 SmilePay_VerifyCode 時標記要反查', lambda: result(SmilePay_VerifyCode=None) == (True, True))
 
 
 def test_linepay():
@@ -761,6 +782,39 @@ def _check_snippet_smilepay_mid(ns):
                for c in v['cases'])
 
 
+def _check_snippet_smilepay_verifycode(ns):
+    cases = load_vectors('smilepay')['verify_code']['cases']
+    ok = all(ns['calc_verify_code'](c['verify_key'], c['mid'], c['smseid'], c['amount'], c['process_date'])
+             == c['expected'] for c in cases)
+    c = cases[0]
+    d = c['process_date']
+    form = {'Smseid': c['smseid'], 'Amount': c['amount'], 'Process_date': f'{d[:4]}/{d[4:6]}/{d[6:]}'}
+
+    def run(**extra):
+        return ns['check_verify_code']({**form, **extra}, c['verify_key'], c['mid'])
+    return (ok and run(SmilePay_VerifyCode=c['expected']) is True and run() is None
+            and run(SmilePay_VerifyCode='0' * 32) is False and run(SmilePay_VerifyCode='') is False
+            and run(SmilePay_VerifyCode=c['expected'], Process_date='2026/9/23') is False)
+
+
+def _check_snippet_smilepay_logistics_verifycode(ns):
+    from datetime import datetime, timedelta
+    cases = load_vectors('smilepay')['verify_code']['cases']
+    ok = all(ns['calc_verify_code'](c['verify_key'], c['mid'], c['smseid'], c['amount'], c['process_date'])
+             == c['expected'] for c in cases)
+    c = cases[0]
+    sent = datetime.strptime(c['process_date'], '%Y%m%d')
+
+    def run(days, **extra):
+        return ns['check_logistics_notice']({'Smseid': c['smseid'], **extra}, c['verify_key'], c['mid'],
+                                            int(c['amount']), sent + timedelta(days=days))
+    good = {'SmilePay_VerifyCode': c['expected']}
+    # 當天與跨午夜（隔天才處理）要過，兩天後不過；有帶 Process_date 就以它為準
+    return (ok and run(0, **good) is True and run(1, **good) is True and run(2, **good) is False
+            and run(9, Process_date=c['process_date'], **good) is True
+            and run(0, SmilePay_VerifyCode='0' * 32) is False and run(0) is None)
+
+
 def _check_snippet_linepay(ns):
     v = load_vectors('linepay')
     return all(ns['sign_request'](c['path'], c['payload'], c['nonce'], v['channel_secret']) == c['expected']
@@ -807,6 +861,8 @@ SNIPPET_CHECKERS = {
     'paynow-passcode': _check_snippet_paynow_passcode,
     'linepay-sign': _check_snippet_linepay,
     'smilepay-mid': _check_snippet_smilepay_mid,
+    'smilepay-verifycode': _check_snippet_smilepay_verifycode,
+    'smilepay-logistics-verifycode': _check_snippet_smilepay_logistics_verifycode,
     'newebpay-logistics': _check_snippet_newebpay_logistics,
     'opay-cmv': _check_snippet_opay_cmv,
     'payuni': _check_snippet_payuni,

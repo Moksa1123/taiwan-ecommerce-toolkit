@@ -39,3 +39,8 @@ shopline,43008,暫不支援此金額進行交易,This amount of transactions is 
 shopline,43009,目前付款方式正在維護中,The payment method is under maintenance,system,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
 shopline,43010,身分資訊核驗異常,Please enter a valid Number,validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
 shopline,43011,超出身分資訊核驗次數,"The identity information has been wrong 3 times today, please try again tomorrow",validation,error,,https://docs.shoplinepayments.com/appendix/sdkErrorCode/,2026-12-19,官方文件
+smilepay,-2001,Dcvc、Rvg2c、Verify_key 有缺，或 Dcvc、Rvg2c 不是數字,Dcvc or Rvg2c or Verify_key Error,validation,error,補齊三個參數（SPPayment_UpdateMid.asp；來源：速買配商家後台說明，要登入，未實測）,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_mid.ASP,2026-12-24,官方文件
+smilepay,-2007,商家驗證參數不是剛好 4 位數字,Mid_smilepay Error,validation,error,改成 4 位數字，保留開頭的 0，前後不要有空白（SPPayment_UpdateMid.asp；來源：速買配商家後台說明，要登入，未實測）,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_mid.ASP,2026-12-24,官方文件
+smilepay,-2020,沒有用 POST 呼叫,Request method must be POST,validation,error,改用 POST，參數放 body（SPPayment_UpdateMid.asp；來源：速買配商家後台說明，要登入，未實測）,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_mid.ASP,2026-12-24,官方文件
+smilepay,-3001,找不到商家帳號，或帳號已停用,Dcvc Fail,auth,error,核對 Dcvc、Rvg2c，仍不行就洽速買配（SPPayment_UpdateMid.asp；來源：速買配商家後台說明，要登入，未實測）,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_mid.ASP,2026-12-24,官方文件
+smilepay,-9998,速買配端處理失敗,Server Unknown,system,error,稍後再試，持續發生就洽速買配（SPPayment_UpdateMid.asp；來源：速買配商家後台說明，要登入，未實測）,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_mid.ASP,2026-12-24,官方文件

@@ -255,6 +255,13 @@
    "why_not_found": "規格書 V1.0.0 本身不一致；只有測試環境紀錄",
    "asked_by": "客戶 ERP 串接回報（2026-12-15）",
    "status": "open"
+  },
+  {
+   "date": "2026-12-25",
+   "question": "速買配物流通知實際會不會帶 Amount、Process_date？純取貨訂單計算 SmilePay_VerifyCode 時金額是多少？",
+   "why_not_found": "後台的通知欄位表沒列這兩欄，也沒寫純取貨的金額；沒收過真實通知",
+   "asked_by": "taiwan-toolkit（速買配後台改版整理 2026-12-25）",
+   "status": "open"
   }
  ]
 }

@@ -133,7 +133,7 @@ pip install pycryptodome requests
 | **Bearer 私鑰** | PayNow 現代 PaymentIntent（Webhook 以私鑰 HMAC-SHA256 驗章） |
 | **JWT Bearer Token** | PayNow 發票 |
 | **HTTP Basic → Token** | PChomePay（取得 8 小時 pcpay-token） |
-| **Verify_key + 加權檢核碼** | SmilePay（無 AES，反推 Mid_smilepay 算法） |
+| **Verify_key + 加權檢核碼** | SmilePay（無 AES；通知另有 HMAC-MD5 的 SmilePay_VerifyCode） |
 | **HMAC-SHA256 + Nonce** | LINE Pay v4 |
 | **HMAC-SHA256 (Webhook)** | Shopline Payments |
 | **Partner Key + Prime 兩段式** | TapPay（PCI 隔離） |

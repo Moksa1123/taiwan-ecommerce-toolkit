@@ -15,7 +15,7 @@
 | `ecpay.json` | 綠界官方 PHP SDK `ecpay/sdk`（MIT，由官方 WooCommerce 外掛內附）直接載入執行；SDK 本身另與綠界官方 ecpay-api-skill 的 test-vectors 交叉比對一致 |
 | `opay.json` | 歐付寶全方位金流介接技術文件附錄「檢查碼機制」的計算範例（文件印出的預期值，逐字轉錄） |
 | `ezpay-invoice.json` | ezPay 電子發票規格書 EZP_INVI_1.2.2 附件一（執行結果與文件印出的 PostData_ 完全相同）、附件二 CheckCode 印出值；ry-woocommerce-ezpay-invoice 2.1.5 `args_encrypt()` |
-| `smilepay.json` | SmilePay 官方 WooCommerce 外掛 1.1.23 `check_mid()`（含 Smseid 不足 4 碼、非數字等邊界） |
+| `smilepay.json` | SmilePay 官方 WooCommerce 外掛 1.1.23 `check_mid()`（含 Smseid 不足 4 碼、非數字等邊界）；`verify_code` 是**公式層級**：依商家後台公式、用假金鑰以 OpenSSL 產生，官方範例值只在本機核對 |
 | `linepay.json` | yidas/line-pay-sdk-php（MIT）`getAuthSignature()` 直接載入執行，POST 另與 wpbr-linepay-tw 1.3.3 `generate_signature()` 比對 |
 | `ezpay-payment.json` | ezPay 簡單付官方 PDF（www.ezpay.com.tw/dw_files/api_files/）：電子支付平台手冊 W1.0.2 附件一（訂單建立請求與伺服器回傳）、附件二、附件三；跨境網路交易 1.0.1、單筆查詢 1.0.1、退款 1.0.3 的 AES / SHA256 範例。產生器 `_studies/harness/ezpay_payment_vectors.py` 先以 pycryptodome 確認手冊數值自洽才寫檔；跨境 MPG 範例印出的 TradeSha 是多算一個空白的結果，向量同時記錄印出值與正確值 |
 | `paynow.json` | PayNow 物流技術文件 v2.5（C2C）附錄一、附錄二與「建立物流單」範例（以文件密碼解密後重新加密可逐字還原）；PayNow_EInvoice V1.5 附件一；串接技術文件 V1.7.1.1 第 1.3、2.3 節 PassCode 範例 |
