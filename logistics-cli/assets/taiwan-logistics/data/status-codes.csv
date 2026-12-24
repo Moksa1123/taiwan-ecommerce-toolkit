@@ -1090,3 +1090,31 @@ sf_express,123156,帳號沒有該產品權限,,error,內層業務碼（success=f
 sf_express,302027,非同步列印結果查詢太頻繁,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,兩次查詢間隔至少約 60 秒,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
 sf_express,302028,非同步列印處理中,,error,內層業務碼（success=false）（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,約 2 分鐘後再查,https://openapi-portal.sf.global/question?secondMenu=169,2026-12-16,官方文件
 sf_express,123296,該線路暫未開通此產品,,error,內層業務碼（taiwan-logistics/references/sf-iuop-fields.md 5.3／5.4）,換 interProductCode（台灣本島件 INT0005 實測可受理）或問順豐（來源：實測：ERP 正式環境 2026-12-16（官方常見異常表未列））,https://openapi-portal.sf.global/document?firstMenu=GUIDE&secondMenu=171,2026-12-16,實測
+smilepay,700,物流中心收件成功,,in_transit,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,709,物流中心收件時商品未到,,error,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,731,商品瑕疵,,error,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,732,超才（超過材積限制）,,error,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,733,違禁品,,error,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,735,已過門市進貨日,,error,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,736,門市關轉,,error,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,760,物流中心理貨中,,in_transit,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,761,商品遺失,,error,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,762,門市不配送,,error,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,799,到貨不正常,,error,Shipstatus（超商 B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp,2026-12-24,官方文件
+smilepay,811,收件門市要重選,,status,Shipstatus（超商 C2C、B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,通知人員重選收件門市,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,812,收件門市已更新,,status,Shipstatus（超商 C2C、B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,用通知的 Storeid 更新訂單門市,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,821,退貨門市要重選,,status,Shipstatus（超商 C2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,通知人員重選退貨門市,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,822,退貨門市已更新,,status,Shipstatus（超商 C2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,用通知的 Storeid 更新退貨門市,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,901,商品遺失查詢中,,error,Shipstatus（超商 C2C、B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,902,商品確定遺失,,error,Shipstatus（超商 C2C、B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,903,進入判賠流程,,error,Shipstatus（超商 C2C、B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,904,判賠完成,,error,Shipstatus（超商 C2C、B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,905,物流中心待宅配,,in_transit,Shipstatus（超商 C2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,906,已提交宅配資料,,in_transit,Shipstatus（超商 C2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,907,宅配出貨,,in_transit,Shipstatus（超商 C2C、B2C）；來源：速買配商家後台規格書（要登入），未收過真實通知,,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,-1002,檢查碼錯誤,Source Data Error,error,C2CPayment.asp／C2CPaymentU.asp 的 Status；SPPayment.asp 同碼意思不同；來源：速買配商家後台規格書（要登入），未實測,核對商家後台的 Verify_key,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,-1003,查無訂單,Order Error,error,C2CPayment.asp／C2CPaymentU.asp 的 Status；SPPayment.asp 同碼意思不同；來源：速買配商家後台規格書（要登入），未實測,smseid 要用第一階段回傳的 SmilePayNO,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,-2001,不能用這個付款模式,Can not use this Pay_zg service,error,C2CPayment.asp／C2CPaymentU.asp 的 Status；SPPayment.asp 同碼意思不同；來源：速買配商家後台規格書（要登入），未實測,確認已開通 C2C，且取貨付款／純取貨呼叫對應的端點,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,-2002,日期格式錯誤,User Data Error,error,C2CPayment.asp／C2CPaymentU.asp 的 Status；SPPayment.asp 同碼意思不同；來源：速買配商家後台規格書（要登入），未實測,檢查第一階段送出的日期,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,-3001,沒有交易金額（英文字面是重複取號，兩者不一致）,C2C Repeat Take,error,C2CPayment.asp／C2CPaymentU.asp 的 Status；SPPayment.asp 同碼意思不同；來源：速買配商家後台規格書（要登入），未實測,先查這筆是否已取過號，再查金額；不要直接重試,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件
+smilepay,-3002,取貨門市錯誤,Receiver Storeid Error,error,C2CPayment.asp／C2CPaymentU.asp 的 Status；SPPayment.asp 同碼意思不同；來源：速買配商家後台規格書（要登入），未實測,重選門市後重新建單,https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp,2026-12-24,官方文件

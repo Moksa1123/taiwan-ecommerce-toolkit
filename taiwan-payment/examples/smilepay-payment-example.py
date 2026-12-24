@@ -11,7 +11,7 @@ API 文件: https://www.smilepay.net/
     - 一支 SPPayment.asp 端點涵蓋多種非同步取號類付款 (ATM / 條碼 / ibon / FamiPort)
     - 信用卡 / 銀聯卡走另一支 mtmk_utf.asp 結帳頁
     - 回應為 XML 格式 (使用 Python stdlib xml.etree.ElementTree 解析)
-    - 通知驗章採 Mid_smilepay 加權校驗碼 (非 SHA256)
+    - 通知有兩個檢核欄位，分開驗：SmilePay_VerifyCode (HMAC-MD5) 與 Mid_smilepay (加權校驗碼)
     - 部分中文欄位 (Errdesc / Process_time / Address) 可能以 BIG-5 編碼
 
 依賴:
@@ -20,6 +20,9 @@ API 文件: https://www.smilepay.net/
 """
 
 import hashlib
+import hmac
+import json
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -155,7 +158,8 @@ class SmilePayNotification:
     payment_title: Optional[str] = None
     errdesc: Optional[str] = None
     mid_smilepay: Optional[str] = None
-    verified: bool = False                     # Mid_smilepay 是否通過
+    verified: bool = False                     # 通知帶來的檢核欄位是否全部通過
+    needs_query: bool = False                  # 沒帶 SmilePay_VerifyCode，要先反查交易狀態才可入帳
     raw: Dict[str, str] = field(default_factory=dict)
 
 
@@ -465,6 +469,24 @@ class SmilePayPaymentService:
         odd = sum(int(s[i]) for i in range(16) if i % 2 == 1)
         return even * 9 + odd * 3
 
+    @staticmethod
+    def calc_verify_code(verify_key: str, mid: str, smseid: str, amount: int, process_date: str) -> str:
+        """
+        計算 SmilePay_VerifyCode 通知檢核碼 (HMAC-MD5，32 位大寫 hex)
+
+        來源：速買配商家後台「程式串接說明」(要登入，2026-12-24)；以官方範例值核對過，尚未收過真實通知
+
+        金鑰 = Verify_key + ':' + mid；訊息 = JSON 陣列 [Smseid, Amount, Process_date]，全部是字串、不留空白
+        """
+        if not verify_key or not smseid or not re.fullmatch(r'[0-9]{4}', mid):
+            raise ValueError('Verify_key、Smseid 不可空白，mid 要 4 位數字')
+        if not re.fullmatch(r'[0-9]{8}|[0-9]{4}/[0-9]{2}/[0-9]{2}', process_date):
+            raise ValueError(f'Process_date 格式錯誤: {process_date}')
+        message = json.dumps([smseid, str(amount), process_date.replace('/', '')],
+                             separators=(',', ':'), ensure_ascii=False)
+        key = f'{verify_key}:{mid}'.encode('utf-8')
+        return hmac.new(key, message.encode('utf-8'), hashlib.md5).hexdigest().upper()
+
     def verify_notification(self, callback: Dict[str, str]) -> SmilePayNotification:
         """
         驗證 SmilePay Roturl 通知
@@ -473,7 +495,10 @@ class SmilePayPaymentService:
             callback: 速買配 POST/GET 進來的所有 querystring 參數
 
         Returns:
-            SmilePayNotification: verified=True 表示 Mid_smilepay 校驗通過
+            SmilePayNotification:
+                verified=True 表示帶來的檢核欄位全部通過；SmilePay_VerifyCode 不符時一律 False，不看 Mid_smilepay
+                needs_query=True 表示沒帶 SmilePay_VerifyCode (例如後台手動回傳)，
+                要先用 SPPayment_QueryStatus.asp 反查才可入帳
 
         Raises:
             ValueError: 缺必要欄位 (Data_id / Smseid / Amount / Mid_smilepay)
@@ -500,6 +525,17 @@ class SmilePayPaymentService:
             except ValueError:
                 verified = False
 
+        received_code = callback.get('SmilePay_VerifyCode')
+        if received_code is not None:
+            try:
+                expected_code = self.calc_verify_code(
+                    self.verify_key, self.mid, callback.get('Smseid', ''), amount, callback.get('Process_date', '')
+                )
+                code_ok = hmac.compare_digest(expected_code.encode('utf-8'), str(received_code).encode('utf-8'))
+            except ValueError:
+                code_ok = False
+            verified = verified and code_ok
+
         return SmilePayNotification(
             classif=callback.get('Classif', ''),
             data_id=callback.get('Data_id', ''),
@@ -512,6 +548,7 @@ class SmilePayPaymentService:
             errdesc=callback.get('Errdesc'),
             mid_smilepay=callback.get('Mid_smilepay'),
             verified=verified,
+            needs_query=received_code is None,
             raw=dict(callback),
         )
 
@@ -611,7 +648,7 @@ def example_create_barcode_order(service: SmilePayPaymentService) -> None:
 
 
 def example_verify_notification(service: SmilePayPaymentService) -> None:
-    print('[範例 5] 驗證 Roturl 通知 (Mid_smilepay 校驗)')
+    print('[範例 5] 驗證 Roturl 通知 (SmilePay_VerifyCode 與 Mid_smilepay)')
     print('-' * 60)
 
     # 模擬一筆 ATM 入帳通知。先依 mid=1111 計算 Mid_smilepay 再放回去
@@ -627,6 +664,8 @@ def example_verify_notification(service: SmilePayPaymentService) -> None:
         'Process_date': '2026/05/07',
         'Process_time': '14:30:00',
         'Mid_smilepay': str(mid_value),
+        'SmilePay_VerifyCode': service.calc_verify_code(
+            service.verify_key, service.mid, smseid, amount, '2026/05/07'),
     }
 
     try:
@@ -637,6 +676,7 @@ def example_verify_notification(service: SmilePayPaymentService) -> None:
         print(f'Amount: {result.amount}')
         print(f'Mid_smilepay: {result.mid_smilepay}')
         print(f'驗章結果: {"通過" if result.verified else "失敗"}')
+        print(f'需要反查: {"是" if result.needs_query else "否"}')
         print()
         print('回給 SmilePay:', service.build_notification_response('ok'))
     except ValueError as exc:

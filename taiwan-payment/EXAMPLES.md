@@ -1219,7 +1219,7 @@ SmilePay 採用 `Verify_key` + `mid` 共享密鑰機制，無 AES 加密，整�
 
 1. **Pay_zg 是核心參數**：每種付款方式對應不同的 Pay_zg 值；分期是 `Pay_zg=1` + `Stage` 額外欄位。
 2. **回應是 XML，不是 JSON**：用 `xml.etree.ElementTree` 解析；常用欄位 `Status`、`Desc`、`Smseid`、`PaymentNo`。
-3. **通知時要驗證 `Mid_smilepay` 加權檢核碼**：這是 SmilePay 防偽機制；演算法在 `smilepay-payment-api.md` 文件中（從 plugin 反推）。
+3. **通知有兩個檢核欄位，分開驗**：`SmilePay_VerifyCode`（HMAC-MD5）不符就拒收，不可改用 `Mid_smilepay`（加權檢核碼）放行；沒帶時要用 `SPPayment_QueryStatus.asp` 反查。演算法在 `smilepay-payment-api.md`。
 4. **部分通知欄位為 BIG-5 編碼**：`Process_time` / `Address` / `Errdesc` 需 BIG-5→UTF-8。
 5. **沒有正式查詢端點**：靠通知 + `mtmk_utf.asp` 補；通知會重試但無公開重試 SLA。
 

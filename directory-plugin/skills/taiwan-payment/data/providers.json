@@ -64,8 +64,8 @@
   {
    "provider": "smilepay",
    "display_name": "速買配 SmilePay",
-   "auth_method": "Verify_key + Mid_smilepay",
-   "encryption": "共享密鑰 + 加權檢核碼",
+   "auth_method": "Verify_key + SmilePay_VerifyCode + Mid_smilepay",
+   "encryption": "共享密鑰 + HMAC-MD5 + 加權檢核碼",
    "test_url": "https://ssl.smse.com.tw/api",
    "prod_url": "https://ssl.smse.com.tw/api",
    "test_merchant_id": "107（Dcvc；mid 為 1111）",

@@ -41,7 +41,7 @@ This is an unofficial project. It is not affiliated with or endorsed by ECPay, N
 |---|---|
 | Providers | Covers 7 aggregators with a logistics API, 1 direct carrier API (HCT) and 2 on-demand delivery services (Lalamove, pandago) |
 | Signing and encryption | MD5 CheckMacValue, AES-256-CBC, AES-256-GCM, 3DES, with runnable Python examples |
-| Offline data | `scripts/search.py` searches 1243 rows: providers, API operations, logistics types, field mappings, shipment status codes |
+| Offline data | `scripts/search.py` searches 1273 rows: providers, API operations, logistics types, field mappings, shipment status codes |
 | Generators | `scripts/generate-logistics-service.py` prints a service module; `scripts/recommend.py` suggests a provider from plain-language requirements |
 | Shipping flows | Convenience-store pickup (7-ELEVEN, FamilyMart, Hi-Life, OK mart), home delivery, cold chain, store-map selectors, cash on delivery, tracking |
 

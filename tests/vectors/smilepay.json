@@ -52,5 +52,41 @@
             "smseid": "000000009999",
             "expected": "864"
         }
-    ]
+    ],
+    "verify_code": {
+        "source": {
+            "kind": "formula",
+            "name": "速買配商家後台「程式串接說明」的 SmilePay_VerifyCode 公式（要登入，2026-12-24）",
+            "note": "輸入全是假值，標準答案以 OpenSSL 產生；同一公式另在本機核對過官方範例值，官方範例不收進 repo"
+        },
+        "cases": [
+            {
+                "name": "typical",
+                "verify_key": "FAKEKEY0FAKEKEY0FAKEKEY0FAKEKEY0",
+                "mid": "2468",
+                "smseid": "09_23_2026_1234567",
+                "amount": "1280",
+                "process_date": "20260923",
+                "expected": "BBCE3A000E5DA14B94223CEADAAE4CFC"
+            },
+            {
+                "name": "leading_zero_mid",
+                "verify_key": "FAKEKEY0FAKEKEY0FAKEKEY0FAKEKEY0",
+                "mid": "0042",
+                "smseid": "09_23_2026_1234567",
+                "amount": "1280",
+                "process_date": "20260923",
+                "expected": "879DAF471C0FB919923F7536DBFCAF99"
+            },
+            {
+                "name": "zero_amount",
+                "verify_key": "FAKEKEY0FAKEKEY0FAKEKEY0FAKEKEY0",
+                "mid": "2468",
+                "smseid": "09_23_2026_7654321",
+                "amount": "0",
+                "process_date": "20261231",
+                "expected": "71FA5F0C728BC07DC49C261C96C150BC"
+            }
+        ]
+    }
 }

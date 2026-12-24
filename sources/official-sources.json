@@ -9321,6 +9321,23 @@
   "notes": "無 lastmod，只在頁面增刪時變動；2026-11-17 共 102 頁"
  },
  {
+  "id": "smilepay-api-b2c-711",
+  "provider": "smilepay",
+  "skills": [
+   "logistics"
+  ],
+  "title": "速買配 物流 API－7-11 B2C（含貨況碼）",
+  "url": "https://ssl.smse.com.tw/pay_gr/pay_help_paydc_b2c_api_711.asp",
+  "format": "html",
+  "fetch": "manual",
+  "access": "login",
+  "covers": [
+   "taiwan-logistics/references/smilepay-logistics-api.md",
+   "taiwan-logistics/data/status-codes.csv"
+  ],
+  "notes": "需登入商家後台（程式串接說明），無法自動追蹤；2026-12-24 查閱，只整理重點"
+ },
+ {
   "id": "smilepay-api-background",
   "provider": "smilepay",
   "skills": [
@@ -9340,6 +9357,24 @@
   "notes": "速買配客服 2026-09-30 回覆列為可公開整理的官方文件；實際需登入商家帳務後台（未登入導向 INDEX_LOGIN.ASP），無法自動追蹤"
  },
  {
+  "id": "smilepay-api-c2c",
+  "provider": "smilepay",
+  "skills": [
+   "logistics"
+  ],
+  "title": "速買配 物流 API－C2C（取號錯誤碼、批次列印、貨況碼）",
+  "url": "https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp",
+  "format": "html",
+  "fetch": "manual",
+  "access": "login",
+  "covers": [
+   "taiwan-logistics/references/smilepay-logistics-api.md",
+   "taiwan-logistics/data/status-codes.csv",
+   "taiwan-logistics/data/operations.csv"
+  ],
+  "notes": "需登入商家後台（程式串接說明），無法自動追蹤；2026-12-24 查閱，只整理重點"
+ },
+ {
   "id": "smilepay-api-einvoice",
   "provider": "smilepay",
   "skills": [
@@ -9357,6 +9392,39 @@
   "notes": "速買配客服 2026-09-30 回覆列為可公開整理的官方文件；實際需登入商家帳務後台（未登入導向 INDEX_LOGIN.ASP），無法自動追蹤"
  },
  {
+  "id": "smilepay-api-ezcat",
+  "provider": "smilepay",
+  "skills": [
+   "logistics"
+  ],
+  "title": "速買配 物流 API－黑貓（含運費試算）",
+  "url": "https://ssl.smse.com.tw/pay_gr/pay_help_paydc_ezcat_api.asp",
+  "format": "html",
+  "fetch": "manual",
+  "access": "login",
+  "covers": [
+   "taiwan-logistics/references/smilepay-logistics-api.md",
+   "taiwan-logistics/data/operations.csv"
+  ],
+  "notes": "需登入商家後台（程式串接說明），無法自動追蹤；2026-12-24 查閱，只整理重點"
+ },
+ {
+  "id": "smilepay-api-roturl",
+  "provider": "smilepay",
+  "skills": [
+   "payment"
+  ],
+  "title": "速買配 付款通知與交易狀態查詢（SPPayment_QueryStatus.asp）",
+  "url": "https://ssl.smse.com.tw/pay_gr/pay_help_paydc_roturl.ASP",
+  "format": "html",
+  "fetch": "manual",
+  "access": "login",
+  "covers": [
+   "taiwan-payment/references/smilepay-payment-api.md"
+  ],
+  "notes": "需登入商家後台（程式串接說明），無法自動追蹤；2026-12-24 查閱，只整理重點"
+ },
+ {
   "id": "smilepay-api-standard",
   "provider": "smilepay",
   "skills": [
@@ -9372,6 +9440,26 @@
    "taiwan-payment/examples/smilepay-payment-example.py"
   ],
   "notes": "速買配客服 2026-09-30 回覆列為可公開整理的官方文件；實際需登入商家帳務後台（未登入導向 INDEX_LOGIN.ASP），無法自動追蹤"
+ },
+ {
+  "id": "smilepay-api-verifycode",
+  "provider": "smilepay",
+  "skills": [
+   "payment",
+   "logistics"
+  ],
+  "title": "速買配 通知檢核碼（SmilePay_VerifyCode）與更新商家驗證參數",
+  "url": "https://ssl.smse.com.tw/pay_gr/pay_help_paydc_mid.ASP",
+  "format": "html",
+  "fetch": "manual",
+  "access": "login",
+  "covers": [
+   "taiwan-payment/references/smilepay-payment-api.md",
+   "taiwan-logistics/references/smilepay-logistics-api.md",
+   "taiwan-payment/data/error-codes-supplement.csv",
+   "taiwan-payment/examples/smilepay-payment-example.py"
+  ],
+  "notes": "需登入商家後台（程式串接說明），無法自動追蹤；2026-12-24 查閱，只整理重點"
  },
  {
   "id": "smilepay-backoffice-spec",

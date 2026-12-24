@@ -731,6 +731,34 @@
    "doc_url": "https://on-demand-rider-docs.deliveryhero.io/",
    "retrieved_on": "2026-11-17",
    "trust": "官方文件"
+  },
+  {
+   "operation": "sp_print_c2c",
+   "operation_zh": "SmilePay C2C 批次列印寄件單",
+   "ecpay_endpoint": "",
+   "newebpay_endpoint": "",
+   "payuni_endpoint": "",
+   "method": "GET",
+   "required_fields": "Dcvc,Rvg2c,Verify_key,PinCodes",
+   "optional_fields": "Pay_subzg",
+   "notes": "SmilePay /api/C2C_MultiplePrint.asp（A4）；一張一頁用 https://ap.smilepay.net/ap/logistics/C2C_MultiplePrint；PinCodes 是交貨便代號，逗號分隔，最多 20 筆；來源為商家後台（要登入），未實測",
+   "doc_url": "https://ssl.smse.com.tw/pay_gr/pay_help_paydc_c2c_api.asp",
+   "retrieved_on": "2026-12-24",
+   "trust": "官方文件"
+  },
+  {
+   "operation": "sp_tcat_fee",
+   "operation_zh": "SmilePay 黑貓運費試算",
+   "ecpay_endpoint": "",
+   "newebpay_endpoint": "",
+   "payuni_endpoint": "",
+   "method": "GET",
+   "required_fields": "Dcvc,Rvg2c,Verify_key,Package_size,Temperature,Type,Amount",
+   "optional_fields": "Address,Distance,Is_protect",
+   "notes": "SmilePay /api/ezcatDeliveryFee.asp；Address 與 Distance 擇一，都給以 Address 為準；回 DeliveryFee；來源為商家後台（要登入），未實測",
+   "doc_url": "https://ssl.smse.com.tw/pay_gr/pay_help_paydc_ezcat_api.asp",
+   "retrieved_on": "2026-12-24",
+   "trust": "官方文件"
   }
  ]
 }

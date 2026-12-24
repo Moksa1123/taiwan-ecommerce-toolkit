@@ -31,7 +31,7 @@
    "ecpay_endpoint": "/Cashier/QueryTradeInfo/V5",
    "newebpay_endpoint": "/API/QueryTradeInfo",
    "payuni_endpoint": "/api/trade/query",
-   "smilepay_endpoint": "N/A",
+   "smilepay_endpoint": "/api/SPPayment_QueryStatus.asp",
    "pchomepay_endpoint": "/v1/payment/{order_id}",
    "ezpay_endpoint": "/API/Twqr/SGetTWQR（境內）；跨境 /API/merchant_trade/query_trade_info",
    "paynow_legacy_endpoint": "/service/PayNowAPI_JS.aspx (OP=PQS_gp)",

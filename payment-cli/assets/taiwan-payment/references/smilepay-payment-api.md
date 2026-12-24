@@ -8,6 +8,8 @@
 > 另依**速買配客服回覆（2026-09-30）**補正 `Classif` 對照、銀聯檢核碼、測試卡與非公開 API 範圍；回覆中列出的三份 API 文件
 > （背景取號 `pay_help_paydc_Background_api.ASP`、標準收款 `pay_help_paydc_api.ASP`、電子發票 `pay_help_paydc_einvoice_api.asp`）
 > 位於 `ssl.smse.com.tw/pay_gr/`，未登入會導向商家登入頁。
+> 2026-12-24 依**商家後台「程式串接說明」（要登入）**補上 `SmilePay_VerifyCode`、交易狀態查詢、更新商家驗證參數、通知重送與固定 IP 名單。
+> 這批內容是整理重點，**都沒有實際呼叫過，也沒收過真實通知**；檢核碼的算法只用官方範例值核對過。
 
 ---
 
@@ -27,11 +29,12 @@
 12. [信用卡分期](#信用卡分期)
 13. [銀聯/國際信用卡 (Union)](#銀聯國際信用卡-union)
 14. [付款結果通知 (Roturl)](#付款結果通知-roturl)
-15. [Mid_smilepay 簽章驗證](#mid_smilepay-簽章驗證)
-16. [訂單查詢與退款](#訂單查詢與退款)
-17. [錯誤代碼](#錯誤代碼)
-18. [支付方式對照表](#支付方式對照表)
-19. [常見問題排解](#常見問題排解)
+15. [SmilePay_VerifyCode 檢核碼（HMAC-MD5）](#smilepay_verifycode-檢核碼hmac-md5)
+16. [Mid_smilepay 簽章驗證](#mid_smilepay-簽章驗證)
+17. [訂單查詢與退款](#訂單查詢與退款)
+18. [錯誤代碼](#錯誤代碼)
+19. [支付方式對照表](#支付方式對照表)
+20. [常見問題排解](#常見問題排解)
 
 ---
 
@@ -42,7 +45,7 @@
 - 一支 API (`SPPayment.asp`) 涵蓋多種非同步付款方式 (ATM、超商代碼、條碼、ibon、FamiPort)
 - 信用卡 / 銀聯卡走另一支 `mtmk_utf.asp` 結帳頁端點
 - 回應格式為 **XML** (非 JSON)，需以 `simplexml_load_string` 或同等方式解析
-- 通知 (Roturl) 採 **明碼欄位 + Mid_smilepay 數值簽章** 驗證身分
+- 通知 (Roturl) 是明碼欄位，附兩個檢核欄位：**`SmilePay_VerifyCode`（HMAC-MD5）** 與 **`Mid_smilepay`（數值加權）**，兩個分開驗
 - 部分中文欄位 (`Errdesc`、`Process_time`、`Address`) 可能以 **BIG-5** 編碼回傳，需做轉碼
 
 ### 與其他金流的差異
@@ -51,7 +54,7 @@
 |------|----------|-------|----------|
 | 編碼 | UTF-8 (送出) / BIG-5 (部分通知欄位) | UTF-8 | UTF-8 |
 | 回應格式 | XML | application/x-www-form-urlencoded | JSON |
-| 簽章 | Verify_key + Mid_smilepay 校驗碼 | SHA256 CheckMacValue | AES + SHA256 |
+| 簽章 | 請求帶 Verify_key；通知驗 SmilePay_VerifyCode 與 Mid_smilepay | SHA256 CheckMacValue | AES + SHA256 |
 | 端點分離 | 取號/結帳分兩支 API | 統一 AioCheckOut | 統一 MPG |
 
 ---
@@ -64,6 +67,15 @@
 |------|------|
 | 訂單建立 (ATM/條碼/ibon/FamiPort) | `https://ssl.smse.com.tw/api/SPPayment.asp` |
 | 信用卡 / 銀聯 結帳頁 (GET / Form) | `https://ssl.smse.com.tw/ezpos/mtmk_utf.asp` |
+
+### 查詢 / 設定
+
+| 功能 | 端點 |
+|------|------|
+| 查交易狀態 | `https://ssl.smse.com.tw/api/SPPayment_QueryStatus.asp` |
+| 更新商家驗證參數 | `https://ssl.smse.com.tw/api/SPPayment_UpdateMid.asp` |
+
+用法見[訂單查詢與退款](#訂單查詢與退款)。
 
 ### 通知端點 (由商店實作，速買配回呼)
 
@@ -135,12 +147,34 @@ SmilePay 並不採用 ECPay 的 SHA256 摘要驗證；而是以「**帳號參數
 
 ### 2. 通知驗章 (回呼時)
 
-速買配在 Roturl 回呼會額外帶 `Mid_smilepay` 與 `Smseid`，商家需依下方[Mid_smilepay 簽章驗證](#mid_smilepay-簽章驗證) 演算法重算後比對，避免假通知。
+速買配在 Roturl 回呼會帶兩個檢核欄位，商家要各自重算後比對，避免假通知：
+
+| 欄位 | 算法 | 說明 |
+|------|------|------|
+| `SmilePay_VerifyCode` | [HMAC-MD5](#smilepay_verifycode-檢核碼hmac-md5) | 金鑰含 `Verify_key`，強度較高，優先驗 |
+| `Mid_smilepay` | [數值加權](#mid_smilepay-簽章驗證) | 結果最多 3 位數字，容易被猜中，不適合單獨當依據 |
+
+兩個欄位並存、分開驗。**`SmilePay_VerifyCode` 驗失敗就拒收，不可改用 `Mid_smilepay` 放行。**
+
+### 3. 固定 IP 名單（選用）
+
+商家後台「API 安全性設定」可登記自己的主機 IP（2026-12-24 後台說明，未實測）：
+
+| 項目 | 內容 |
+|------|------|
+| 數量 | 最多 3 個固定 IP |
+| 影響的 API | `SPPayment.asp`、`C2CPayment.asp`、`C2CPaymentU.asp`，含 `/api_test/` 底下的 |
+| 不在名單 | 請求被擋；同一 IP 在 10 分鐘內被擋 5 次，會暫停連線速買配所有服務 |
+| 誰能改 | 只有主帳號，要經 Email 驗證 |
+
+- 主機沒有固定出口 IP（浮動 IP、多數 serverless 平台）就不要設，否則取號會中斷
+- 換主機、加機器之前先更新名單；取號突然全部失敗時，先查出口 IP 是否還在名單內
+- 這份名單管的是「商家呼叫速買配」，不能用來驗證「速買配送來的通知」
 
 ### 安全性建議
 
 - `Verify_key`、`Dcvc` 僅可保存於後端，**不要寫進前端 JS**
-- Roturl 必須 HTTPS、Mid_smilepay 一律驗證
+- Roturl 必須 HTTPS；有 `SmilePay_VerifyCode` 就一定要驗，`Mid_smilepay` 也一律驗證
 - 訂單金額需以「成立訂單時保存的金額」為準，不可信賴回呼裡的 `Amount`
 
 ---
@@ -639,7 +673,8 @@ SmilePay 在消費者完成付款 (取號類) 或刷卡 (信用卡 / 銀聯) 後
 | `Amount` | 入帳金額 |
 | `Process_date` | 入帳日期 `YYYY/MM/DD` |
 | `Process_time` | 入帳時間 `HH:MM:SS` (可能 BIG-5) |
-| `Mid_smilepay` | 校驗碼 |
+| `Mid_smilepay` | 校驗碼（數值加權） |
+| `SmilePay_VerifyCode` | 檢核碼（HMAC-MD5，32 位大寫十六進位）；不帶的情況見[下方](#smilepay_verifycode-檢核碼hmac-md5) |
 
 ### Classif 通知類型
 
@@ -680,6 +715,15 @@ Content-Type: text/html; charset=utf-8
 
 回應的字串需與商家在送出訂單時填的 `Roturl_status` 一致；速買配收到對應字串後即視為通知成功，否則會重送。
 
+重送規則（商家後台說明 2026-12-24，未實測）：最多 8 次，任何一次回對就停。
+
+| 第幾次 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| 間隔 | 立即 | 60 秒 | 5 分 | 15 分 | 30 分 | 60 分 | 90 分 | 180 分 |
+
+- 同一筆會收到多次，用 `Smseid` 去重；已處理過的通知直接回同一個成功字串，不要重複入帳
+- 8 次都沒回對就不會再送，要自己用 `SPPayment_QueryStatus.asp` 補查
+
 4.3.3 送出 `Roturl_status=woook`，成功時回 `<Roturlstatus>woook</Roturlstatus>`（1.1.23 為 `woook1.1.23`），兩版都遵守這個對應。
 
 ### 失敗訊息範例
@@ -697,15 +741,91 @@ Content-Type: text/html; charset=utf-8
 - [ ] 必要欄位都存在 (`Classif` / `Data_id` / `Amount` / `Smseid` / `Mid_smilepay`)
 - [ ] `Amount` 是整數 (沒有小數)
 - [ ] 訂單存在且尚未進入「處理中 / 已完成」
+- [ ] 有帶 `SmilePay_VerifyCode` 時重新計算後相符；不符就拒收，不看 `Mid_smilepay`
 - [ ] `Mid_smilepay` 重新計算後相符
+- [ ] 沒帶 `SmilePay_VerifyCode` 時，用 `SPPayment_QueryStatus.asp` 反查後才入帳
 - [ ] 入帳金額 = 原訂單金額 (信用卡分支特別重要)
 - [ ] BIG-5 欄位轉成 UTF-8 後再儲存
 
 ---
 
+## SmilePay_VerifyCode 檢核碼（HMAC-MD5）
+
+> 來源：速買配商家後台「程式串接說明」（要登入，2026-12-24 查閱）。算法以官方範例值核對過，**還沒收過真實通知**。
+
+付款通知和物流狀態通知都會帶這個欄位，物流的日期取法不同，見物流 skill 的速買配文件。
+
+### 計算方式
+
+| 步驟 | 內容 |
+|------|------|
+| 1. 金鑰 | `Verify_key`、半形冒號、4 位數的商家驗證參數，三段直接相接 |
+| 2. 訊息 | JSON 陣列，依序放 `Smseid`、`Amount`、`Process_date` 三個**字串**，中間不留空白 |
+| 3. 結果 | HMAC-MD5，轉成 32 位大寫十六進位 |
+
+- 商家驗證參數就是下一節的 `mid`，在後台「基本資料管理」設定；開頭的 `0` 要保留，所以用字串存
+- `Amount` 是整數字串，不補零、不加千分位、不帶小數，但在 JSON 裡要加引號
+- `Process_date` 收到的是 `YYYY/MM/DD`，計算前改成 8 碼 `YYYYMMDD`
+
+### Python 實作
+
+<!-- verify: smilepay-verifycode -->
+```python
+import hashlib
+import hmac
+import json
+import re
+
+
+def calc_verify_code(verify_key: str, mid: str, smseid: str, amount, process_date: str) -> str:
+    """計算 SmilePay_VerifyCode；mid 是後台的商家驗證參數（4 位數字）"""
+    if not verify_key or not smseid or not re.fullmatch(r'[0-9]{4}', mid):
+        raise ValueError('Verify_key、Smseid 不可空白，商家驗證參數要 4 位數字')
+    if not re.fullmatch(r'0|[1-9][0-9]*', str(amount)):
+        raise ValueError('Amount 要是整數')
+    if not re.fullmatch(r'[0-9]{8}|[0-9]{4}/[0-9]{2}/[0-9]{2}', process_date):
+        raise ValueError('Process_date 要是 YYYY/MM/DD 或 YYYYMMDD')
+    message = json.dumps([smseid, str(amount), process_date.replace('/', '')],
+                         separators=(',', ':'), ensure_ascii=False)
+    key = f'{verify_key}:{mid}'.encode('utf-8')
+    return hmac.new(key, message.encode('utf-8'), hashlib.md5).hexdigest().upper()
+
+
+def check_verify_code(form: dict, verify_key: str, mid: str):
+    """True 通過；False 要拒收；None 是通知沒帶這個欄位"""
+    received = form.get('SmilePay_VerifyCode')
+    if received is None:
+        return None
+    try:
+        expected = calc_verify_code(verify_key, mid, form['Smseid'], form['Amount'], form['Process_date'])
+    except (KeyError, ValueError):
+        return False
+    return hmac.compare_digest(expected.encode('utf-8'), received.encode('utf-8'))
+```
+
+### 驗證結果怎麼處理
+
+| 結果 | 處理 |
+|------|------|
+| 通過 | 接著驗 `Mid_smilepay`，再比對訂單與金額 |
+| 不符 | 拒收並記錄。**不可改驗 `Mid_smilepay` 放行** |
+| 沒帶欄位 | 只能驗 `Mid_smilepay`；另用 `SPPayment_QueryStatus.asp` 反查確認後才入帳 |
+
+### 什麼時候不帶或不能用
+
+- 在商家後台**手動回傳**的付款通知不帶這個欄位
+- 商家**沒有設定驗證參數**時，這個欄位無效；上線前先到後台設好
+- 更換驗證參數後，**舊訂單仍用舊值計算**，新值只用在之後建立的訂單。建單時把當時的值跟訂單一起存
+
+### 待確認
+
+- 刷卡失敗通知用 `0` 還是訂單金額計算：官方範例程式用收到的 `Amount`（失敗時為 `0`），文件沒有明寫。注意 `Mid_smilepay` 不論成敗都用訂單金額，兩者可能不同
+
+---
+
 ## Mid_smilepay 簽章驗證
 
-`Mid_smilepay` 是 SmilePay 防止假通知的數值校驗碼。演算法取自 SmilePay 官方 WooCommerce 外掛
+`Mid_smilepay` 是 SmilePay 防止假通知的數值校驗碼，和上一節的 `SmilePay_VerifyCode` 並存。演算法取自 SmilePay 官方 WooCommerce 外掛
 1.1.23 的 `check_mid()`，並以其原始碼產生的標準答案驗證（`tests/vectors/smilepay.json`）。
 
 ### 演算法
@@ -743,7 +863,7 @@ def verify_callback(mid, amount, smseid, mid_smilepay_received) -> bool:
 
 ### 注意
 
-- `mid` 為商家的「金流 mid」，由 SmilePay 後台核發；測試模式為 `1111`
+- `mid` 為商家的「金流 mid」，也就是後台「基本資料管理」的商家驗證參數（4 位數字）；測試模式為 `1111`
 - 若商店尚未設定 `mid`，模組會跳過驗章 → 上線前**務必填入**
 - 一旦驗章失敗，回應 `<Roturlstatus>Mid_smilepay不符合!!</Roturlstatus>` 並結束處理
 
@@ -752,7 +872,50 @@ def verify_callback(mid, amount, smseid, mid_smilepay_received) -> bool:
 ## 訂單查詢與退款
 
 - `SPPayment_Modify.asp` **不是對外公開的 API**，速買配不提供其規格（SmilePay 客服回覆 2026-09-30）。外掛兩版都未使用。
-- 主動查詢交易請用商家後台「交易查詢」；交易狀態以付款結果通知為準。
+- 退款沒有公開的 API，到商家後台處理。
+
+以下兩支依商家後台說明整理（要登入，2026-12-24），**都沒有實際呼叫過**。
+
+### 查交易狀態：SPPayment_QueryStatus.asp
+
+以前「回送到 Roturl、要求再送一次通知」的查法已停用，改用這支主動查。
+
+```
+POST https://ssl.smse.com.tw/api/SPPayment_QueryStatus.asp
+```
+
+| 參數 | 必填 | 說明 |
+|------|------|------|
+| `Dcvc` | ● | 商店代號 |
+| `Rvg2c` | ● | 參數碼 |
+| `Verify_key` | ● | 驗證金鑰 |
+| `Data_id` | △ | 商店訂單編號；和 `Smseid` 擇一 |
+| `Smseid` | △ | 速買配追蹤碼；和 `Data_id` 擇一 |
+
+- 回應是 XML。成功時的欄位和付款通知相同；失敗時 `Status` 為 `0`，另帶 `ErrorCode`、`ErrorMsg`
+- 也接受 GET，但 `Verify_key` 會留在網址和存取紀錄，請用 POST
+- 適合用在沒收到通知、通知沒帶 `SmilePay_VerifyCode`、對帳時確認單筆；不要短時間輪詢
+- **待確認**：還沒付款時回什麼、`ErrorCode` 有哪些值，官方都沒寫。看不懂的回應一律當作未付款，不要入帳
+
+### 更新商家驗證參數：SPPayment_UpdateMid.asp
+
+更新 `Mid_smilepay` 和 `SmilePay_VerifyCode` 計算用的 4 位數字。
+
+```
+POST https://ssl.smse.com.tw/api/SPPayment_UpdateMid.asp
+```
+
+| 參數 | 必填 | 說明 |
+|------|------|------|
+| `Dcvc` | ● | 商店代號 |
+| `Rvg2c` | ● | 參數碼 |
+| `Verify_key` | ● | 驗證金鑰 |
+| `Mid_smilepay` | ● | 新的商家驗證參數，剛好 4 位數字，保留開頭的 `0` |
+
+- 回應是 XML：`Status` 為 `1`、`Desc` 為 `OK` 代表成功；負數見[錯誤代碼](#錯誤代碼)
+- 只收 POST；只能更新，不能查目前的值
+- **只對更新之後建立的訂單生效**。更新前的訂單，通知仍用舊值計算，接收端要依訂單取對應的值
+- 拿到 `Verify_key` 的人就能改這個值，金鑰外洩時兩種檢核都會失效
 
 ---
 
@@ -768,6 +931,19 @@ XML 回應的 `Status`：**只有 `1` 代表成功**（官方 WooCommerce 模組
 ```xml
 <?xml version="1.0" encoding="utf-8" ?><SmilePay><Status>-2003</Status><Desc>Pay_zg Error</Desc><Rvg2c></Rvg2c><Dcvc></Dcvc><SmilePayNO></SmilePayNO><PayEndDate></PayEndDate><Data_id></Data_id><Amount>0</Amount></SmilePay>
 ```
+
+### SPPayment_UpdateMid.asp 錯誤碼
+
+來源：商家後台說明（要登入，2026-12-24），未實測。
+
+| Status | Desc | 意思 | 處理 |
+|--------|------|------|------|
+| `-2001` | `Dcvc or Rvg2c or Verify_key Error` | 三個參數有缺，或 `Dcvc`、`Rvg2c` 不是數字 | 補齊參數 |
+| `-2002` | `Verify_key is Error` | `Verify_key` 錯誤 | 核對後台的金鑰 |
+| `-2007` | `Mid_smilepay Error` | 新值不是剛好 4 位數字 | 改成 4 位數字，前後不要有空白 |
+| `-2020` | `Request method must be POST` | 沒有用 POST | 改用 POST，參數放 body |
+| `-3001` | `Dcvc Fail` | 找不到商家帳號，或帳號已停用 | 核對 `Dcvc`、`Rvg2c`，仍不行就洽速買配 |
+| `-9998` | `Server Unknown` | 速買配端處理失敗 | 稍後再試 |
 
 ### Roturl 自訂錯誤訊息 (商家回給 SmilePay)
 
@@ -871,6 +1047,9 @@ order_id = f"ORD{int(time.time())}{secrets.token_hex(2).upper()}"  # 例如 ORD1
 - `mid` 是否為「金流 mid」，不是「商店 Dcvc」
 - `Amount` 是否從 `$_REQUEST` 帶入整數，沒有經過格式化
 - `Smseid` 末 4 碼是否含字母 (需替換為 `9`)
+- 訂單是否在更換商家驗證參數之前建立 (舊訂單要用舊值算)
+
+`SmilePay_VerifyCode` 對不上時另外檢查：`Process_date` 是否已轉成 8 碼、JSON 裡是否多了空白、`Amount` 是否加了引號、結果是否為大寫。
 
 ### 4. 中文亂碼 (`Errdesc` / `Process_time` / `Address`)
 

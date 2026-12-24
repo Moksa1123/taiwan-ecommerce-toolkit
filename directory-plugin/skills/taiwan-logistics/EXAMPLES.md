@@ -2554,11 +2554,12 @@ SmilePay 透過 `Pay_zg` 矩陣編碼涵蓋 7-11/全家 + 黑貓三大配送：
 
 完整範例見 [`examples/smilepay-logistics-cvs-example.py`](examples/smilepay-logistics-cvs-example.py)。
 
-### 三大要點
+### 四大要點
 
 1. **Pay_subzg**：`7NET` 對應 7-11、`FAMI` 對應全家。
 2. **回應是 XML**：用 `xml.etree.ElementTree` parse；取號回 `Status` / `Desc` / `SmilePayNO`，C2C 第二階段回 `paymentno` + `validationno`（根元素 `<SmilePayC2C>`），失敗時 `Status` 為負數。
 3. **電子地圖選店**：導轉到 `LogisticsEmap.asp?method=GET&TypesServer=…&TypesInterface=…&tempvar=…&url=…`，選完門市後 SmilePay 帶 `storeid`/`storename`/`storeaddress`/`typesserver`（全小寫）回到 `url`。
+4. **貨況通知要驗 `SmilePay_VerifyCode`**：HMAC-MD5，日期用速買配送出通知的當天；算法與範例程式在 `smilepay-logistics-api.md`。
 
 ---
 
